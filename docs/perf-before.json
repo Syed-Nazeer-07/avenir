@@ -1,0 +1,49 @@
+{
+  "measuredAt": "2026-12-19T15:01:48.600Z",
+  "results": [
+    {
+      "route": "/",
+      "wallLoadMs": 3126,
+      "jsTransferKb": 588.3,
+      "ttfbMs": 225,
+      "domContentLoadedMs": 1200,
+      "loadEventMs": 1588,
+      "fcpMs": 1500,
+      "lcpMs": 2016,
+      "cls": 0
+    },
+    {
+      "route": "/discover",
+      "wallLoadMs": 1550,
+      "jsTransferKb": 548.9,
+      "ttfbMs": 79,
+      "domContentLoadedMs": 356,
+      "loadEventMs": 374,
+      "fcpMs": 364,
+      "lcpMs": 420,
+      "cls": 0
+    },
+    {
+      "route": "/compare",
+      "wallLoadMs": 1408,
+      "jsTransferKb": 974.3,
+      "ttfbMs": 168,
+      "domContentLoadedMs": 276,
+      "loadEventMs": 431,
+      "fcpMs": 392,
+      "lcpMs": 392,
+      "cls": 0
+    },
+    {
+      "route": "/dashboard",
+      "wallLoadMs": 1372,
+      "jsTransferKb": 501.2,
+      "ttfbMs": 81,
+      "domContentLoadedMs": 214,
+      "loadEventMs": 216,
+      "fcpMs": 200,
+      "lcpMs": 200,
+      "cls": 0
+    }
+  ]
+}

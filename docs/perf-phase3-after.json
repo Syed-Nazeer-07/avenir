@@ -1,0 +1,209 @@
+{
+  "measuredAt": "2026-12-19T18:19:22.706Z",
+  "environment": "Windows local production build (next start)",
+  "throttlingProfile": "CDP Fast 3G (150ms RTT, 1.6 Mbps down / 750 Kbps up) + 4x CPU slowdown",
+  "desktop": [
+    {
+      "route": "/",
+      "wallLoadMs": 3780,
+      "jsTransferKb": 596.9,
+      "ttfbMs": 642,
+      "domContentLoadedMs": 1563,
+      "loadEventMs": 2259,
+      "fcpMs": 2220,
+      "lcpMs": 2652,
+      "cls": 0
+    },
+    {
+      "route": "/discover",
+      "wallLoadMs": 2107,
+      "jsTransferKb": 562.6,
+      "ttfbMs": 131,
+      "domContentLoadedMs": 216,
+      "loadEventMs": 591,
+      "fcpMs": 676,
+      "lcpMs": 676,
+      "cls": 0
+    },
+    {
+      "route": "/explore",
+      "wallLoadMs": 2252,
+      "jsTransferKb": 702.3,
+      "ttfbMs": 96,
+      "domContentLoadedMs": 187,
+      "loadEventMs": 486,
+      "fcpMs": 708,
+      "lcpMs": 892,
+      "cls": 0.0018
+    },
+    {
+      "route": "/compare",
+      "wallLoadMs": 2213,
+      "jsTransferKb": 548.5,
+      "ttfbMs": 104,
+      "domContentLoadedMs": 650,
+      "loadEventMs": 665,
+      "fcpMs": 476,
+      "lcpMs": 476,
+      "cls": 0
+    },
+    {
+      "route": "/programs/eth-msc-computer-science",
+      "wallLoadMs": 1814,
+      "jsTransferKb": 553.1,
+      "ttfbMs": 52,
+      "domContentLoadedMs": 113,
+      "loadEventMs": 303,
+      "fcpMs": 500,
+      "lcpMs": 500,
+      "cls": 0
+    },
+    {
+      "route": "/dashboard",
+      "wallLoadMs": 1799,
+      "jsTransferKb": 504.4,
+      "ttfbMs": 43,
+      "domContentLoadedMs": 128,
+      "loadEventMs": 413,
+      "fcpMs": 364,
+      "lcpMs": 364,
+      "cls": 0
+    },
+    {
+      "route": "/match",
+      "wallLoadMs": 2255,
+      "jsTransferKb": 522.9,
+      "ttfbMs": 202,
+      "domContentLoadedMs": 720,
+      "loadEventMs": 726,
+      "fcpMs": 516,
+      "lcpMs": 516,
+      "cls": 0
+    }
+  ],
+  "throttled": [
+    {
+      "route": "/",
+      "wallLoadMs": 5164,
+      "jsTransferKb": 596.9,
+      "ttfbMs": 150,
+      "domContentLoadedMs": 3008,
+      "loadEventMs": 3943,
+      "fcpMs": 2316,
+      "lcpMs": 2880,
+      "cls": 0.0004
+    },
+    {
+      "route": "/discover",
+      "wallLoadMs": 3802,
+      "jsTransferKb": 562.6,
+      "ttfbMs": 150,
+      "domContentLoadedMs": 1705,
+      "loadEventMs": 2583,
+      "fcpMs": 1216,
+      "lcpMs": 1748,
+      "cls": 0
+    },
+    {
+      "route": "/programs/eth-msc-computer-science",
+      "wallLoadMs": 3343,
+      "jsTransferKb": 553.1,
+      "ttfbMs": 150,
+      "domContentLoadedMs": 1917,
+      "loadEventMs": 2082,
+      "fcpMs": 1852,
+      "lcpMs": 1852,
+      "cls": 0
+    },
+    {
+      "route": "/dashboard",
+      "wallLoadMs": 1626,
+      "jsTransferKb": 504.4,
+      "ttfbMs": 152,
+      "domContentLoadedMs": 1282,
+      "loadEventMs": 1298,
+      "fcpMs": 820,
+      "lcpMs": 820,
+      "cls": 0
+    }
+  ],
+  "results": [
+    {
+      "route": "/",
+      "wallLoadMs": 3780,
+      "jsTransferKb": 596.9,
+      "ttfbMs": 642,
+      "domContentLoadedMs": 1563,
+      "loadEventMs": 2259,
+      "fcpMs": 2220,
+      "lcpMs": 2652,
+      "cls": 0
+    },
+    {
+      "route": "/discover",
+      "wallLoadMs": 2107,
+      "jsTransferKb": 562.6,
+      "ttfbMs": 131,
+      "domContentLoadedMs": 216,
+      "loadEventMs": 591,
+      "fcpMs": 676,
+      "lcpMs": 676,
+      "cls": 0
+    },
+    {
+      "route": "/explore",
+      "wallLoadMs": 2252,
+      "jsTransferKb": 702.3,
+      "ttfbMs": 96,
+      "domContentLoadedMs": 187,
+      "loadEventMs": 486,
+      "fcpMs": 708,
+      "lcpMs": 892,
+      "cls": 0.0018
+    },
+    {
+      "route": "/compare",
+      "wallLoadMs": 2213,
+      "jsTransferKb": 548.5,
+      "ttfbMs": 104,
+      "domContentLoadedMs": 650,
+      "loadEventMs": 665,
+      "fcpMs": 476,
+      "lcpMs": 476,
+      "cls": 0
+    },
+    {
+      "route": "/programs/eth-msc-computer-science",
+      "wallLoadMs": 1814,
+      "jsTransferKb": 553.1,
+      "ttfbMs": 52,
+      "domContentLoadedMs": 113,
+      "loadEventMs": 303,
+      "fcpMs": 500,
+      "lcpMs": 500,
+      "cls": 0
+    },
+    {
+      "route": "/dashboard",
+      "wallLoadMs": 1799,
+      "jsTransferKb": 504.4,
+      "ttfbMs": 43,
+      "domContentLoadedMs": 128,
+      "loadEventMs": 413,
+      "fcpMs": 364,
+      "lcpMs": 364,
+      "cls": 0
+    },
+    {
+      "route": "/match",
+      "wallLoadMs": 2255,
+      "jsTransferKb": 522.9,
+      "ttfbMs": 202,
+      "domContentLoadedMs": 720,
+      "loadEventMs": 726,
+      "fcpMs": 516,
+      "lcpMs": 516,
+      "cls": 0
+    }
+  ]
+}
