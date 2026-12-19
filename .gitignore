@@ -12,6 +12,9 @@
 
 # testing
 /coverage
+/test-results
+/playwright-report
+/blob-report
 
 # next.js
 /.next/
@@ -19,6 +22,14 @@
 
 # production
 /build
+
+# local database & private student document uploads
+/data/*.db*
+/data/e2e-*
+/data/perf-*
+/data/storage/*
+!/data/.gitkeep
+/tmp-test-*.db*
 
 # misc
 .DS_Store
@@ -30,8 +41,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files
 .env*
+!.env.example
 
 # vercel
 .vercel
