@@ -35,19 +35,26 @@ export function getPgPool(): Pool | null {
     return globalPg.__avenirPgPool;
   }
 
-  const isLocal =
-    connectionString.includes("localhost") ||
-    connectionString.includes("127.0.0.1") ||
-    connectionString.includes("sslmode=disable");
+  const url = new URL(connectionString);
+  const ca = process.env.AVENIR_PG_SSL_CA?.replace(/\\n/g, "\n").trim();
+  // pg connection-string SSL options would otherwise override the supplied CA.
+  if (ca) {
+    for (const key of ["sslmode", "sslcert", "sslkey", "sslrootcert", "ssl"]) {
+      url.searchParams.delete(key);
+    }
+  }
+  const isLocal = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
 
   const pool = new Pool({
-    connectionString,
+    connectionString: ca ? url.toString() : connectionString,
     max: 10,
     idleTimeoutMillis: 15_000,
     connectionTimeoutMillis: 8_000,
     ssl: isLocal
       ? undefined
-      : { rejectUnauthorized: process.env.AVENIR_PG_SSL_REJECT_UNAUTHORIZED !== "false" },
+      : ca
+        ? { ca, rejectUnauthorized: true }
+        : { rejectUnauthorized: process.env.AVENIR_PG_SSL_REJECT_UNAUTHORIZED !== "false" },
   });
 
   pool.on("error", () => {
