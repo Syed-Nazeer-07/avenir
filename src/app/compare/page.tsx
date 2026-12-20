@@ -1,4 +1,5 @@
 import React from "react";
+import { toComparisonItem } from "@/components/compare/comparison-types";
 import { ComparisonEngine } from "@/components/compare/ComparisonEngine";
 import { WorkspaceOrPublicShell } from "@/components/layout/WorkspaceOrPublicShell";
 import { getCurrentUser } from "@/lib/auth/session";
@@ -41,11 +42,12 @@ export default async function ComparePage({
       activePath="/compare"
     >
       <ComparisonEngine
-        allPrograms={allPrograms}
+        key={initialSelectedIds.join(",")}
+        allPrograms={allPrograms.map((item) => toComparisonItem(item, userProfile))}
         initialSelectedIds={initialSelectedIds}
-        scholarships={scholarships}
+        scholarships={scholarships.map(({ id, name }) => ({ id, name }))}
         rates={rates}
-        userProfile={userProfile}
+        hasProfile={Boolean(userProfile)}
         shortlistProgramIds={shortlistIds}
       />
     </WorkspaceOrPublicShell>

@@ -7,7 +7,6 @@ import {
   FolderLock,
   GitCompare,
   Globe2,
-  Lock,
   Map as MapIcon,
   SlidersHorizontal,
   Target,
@@ -47,9 +46,7 @@ export function WorkspacePreviewAndFaqSection({
             <div className="rounded-xl border border-[#CDCDCA] bg-[#F7F7F5] p-3 shadow-[0_12px_36px_rgba(24,24,24,0.06)] sm:p-5">
               <div className="mb-4 flex items-center justify-between border-b border-[#E2E2DF] px-1 pb-3">
                 <div className="flex items-center gap-2 text-xs text-[#626262]">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#CDCDCA]" aria-hidden="true" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#CDCDCA]" aria-hidden="true" />
-                  <span className="ml-1 font-mono">avenir.workspace / pipeline</span>
+                  <span className="font-semibold">Your workspace</span>
                 </div>
                 <div className="flex items-center gap-4 text-xs">
                   <Link href="/explore" className="font-medium text-[#494949] hover:text-[#242424] hover:underline">
@@ -71,62 +68,58 @@ export function WorkspacePreviewAndFaqSection({
                 <Card className="space-y-3 p-5">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold uppercase tracking-wider text-[#626262]">
-                      10-Stage Kanban &amp; Calendar
+                      Application tracking
                     </span>
                     <FileCheck2 className="h-4 w-4 text-[#242424]" aria-hidden="true" />
                   </div>
                   <p className="text-sm font-semibold text-[#191919]">
-                    Applications &amp; Journey Roadmap
+                    Track applications
                   </p>
                   <p className="text-xs leading-relaxed text-[#494949]">
-                    Move applications across 10 stages with custom deadlines, monthly calendar
-                    views, .ics exports, and configurable email reminders.
+                    Manage deadlines, tasks and calendar exports as your applications progress.
                   </p>
                 </Card>
 
                 <Card className="space-y-3 p-5">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold uppercase tracking-wider text-[#626262]">
-                      Explainable Compatibility
+                      Eligibility
                     </span>
                     <Target className="h-4 w-4 text-[#242424]" aria-hidden="true" />
                   </div>
-                  <p className="text-sm font-semibold text-[#191919]">Avenir Match Engine</p>
+                  <p className="text-sm font-semibold text-[#191919]">Find your fit</p>
                   <p className="text-xs leading-relaxed text-[#494949]">
-                    Ranks programs using GPA, IELTS/TOEFL, GRE policy, tuition ceiling, and target
-                    intake — without invented acceptance odds.
+                    Compare your academic profile and budget with published entry requirements.
                   </p>
                 </Card>
 
                 <Card className="space-y-3 p-5">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold uppercase tracking-wider text-[#626262]">
-                      Geographic Discovery
+                      University search
                     </span>
                     <MapIcon className="h-4 w-4 text-[#242424]" aria-hidden="true" />
                   </div>
                   <p className="text-sm font-semibold text-[#191919]">
-                    Avenir Explore &amp; Filters
+                    Explore universities
                   </p>
                   <p className="text-xs leading-relaxed text-[#494949]">
-                    Explore campus coordinates on an interactive map, SVG atlas fallback, or
-                    multi-facet filter workbench with saved URL queries.
+                    Find universities by destination, course, cost and other requirements.
                   </p>
                 </Card>
 
                 <Card className="space-y-3 p-5">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold uppercase tracking-wider text-[#626262]">
-                      Private Storage &amp; RLS
+                      Document management
                     </span>
                     <FolderLock className="h-4 w-4 text-[#242424]" aria-hidden="true" />
                   </div>
                   <p className="text-sm font-semibold text-[#191919]">
-                    Encrypted Student Document Vault
+                    Application documents
                   </p>
                   <p className="text-xs leading-relaxed text-[#494949]">
-                    Transcripts, SOPs, and score reports undergo magic-byte inspection and strict
-                    PostgreSQL Row-Level Security authorization.
+                    Organize application files when private storage is configured.
                   </p>
                 </Card>
               </div>
@@ -149,13 +142,13 @@ export function WorkspacePreviewAndFaqSection({
               {[
                 {
                   num: "01",
-                  title: "Calibrate academic profile",
+                  title: "Set up your profile",
                   copy: "Store your original grading scale, target intake, budget cap, and scores once.",
                   icon: Compass,
                 },
                 {
                   num: "02",
-                  title: "Discover verified options",
+                  title: "Explore programs",
                   copy: `Filter ${programCount} programs across study formats, interactive map views, and language policies.`,
                   icon: Globe2,
                 },
@@ -167,15 +160,15 @@ export function WorkspacePreviewAndFaqSection({
                 },
                 {
                   num: "04",
-                  title: "Audit fit & funding",
+                  title: "Check fit and funding",
                   copy: `Review explainable compatibility and ${scholarshipCount} official scholarships alongside INR budgets.`,
                   icon: Award,
                 },
                 {
                   num: "05",
-                  title: "Execute deadlines cleanly",
-                  copy: "Organize documents privately and clear milestones toward visa & departure.",
-                  icon: Lock,
+                  title: "Track deadlines",
+                  copy: "Keep track of application tasks and prepare for your next steps.",
+                  icon: FileCheck2,
                 },
               ].map((step) => {
                 const Icon = step.icon;
@@ -213,8 +206,7 @@ export function WorkspacePreviewAndFaqSection({
                 Frequently asked questions
               </h2>
               <p className="text-sm leading-relaxed text-[#494949]">
-                Admissions decisions carry high stakes. We prioritize verifiable primary sources
-                and honest missing-data boundaries over synthetic marketing metrics.
+                Learn how Avenir handles official admissions data, eligibility and privacy.
               </p>
               <div className="pt-2">
                 <Link
@@ -240,15 +232,12 @@ export function WorkspacePreviewAndFaqSection({
         <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
             <div className="max-w-2xl space-y-3">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E4E4E0]">
-                Avenir · Start Free
-              </p>
               <h2 className="font-serif text-3xl leading-tight sm:text-5xl">
                 Your next chapter starts here.
               </h2>
               <p className="text-sm leading-relaxed text-[#DCDCD8] sm:text-base">
                 Search verified universities across {countryCount} destinations, save your
-                shortlist, audit minimum requirements, and organize your private application vault.
+                shortlist, check requirements and track your applications.
               </p>
             </div>
 

@@ -40,7 +40,7 @@ const FAQ_ITEMS = [
     id: "faq-privacy",
     question: "Are uploaded transcripts, statements of purpose, and test reports kept private?",
     answer:
-      "Yes. Uploaded files are validated by file extension, MIME type, and file header signature, stored outside public web directories or inside private Supabase Storage buckets with Row-Level Security, and served solely via authenticated ownership checks.",
+      "When private document storage is configured, files are checked before upload and downloads require authenticated ownership. Cloud document uploads are not currently available in the hosted beta.",
   },
   {
     id: "faq-cost",
@@ -164,7 +164,7 @@ export function LandingShowcase({
                   <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-[#626262]">{country.overview}</p>
                   <div className="mt-auto pt-4 text-xs text-[#494949]">
                     <div className="flex flex-wrap justify-between gap-1 border-t border-[#E2E2DF] pt-3">
-                      <span>{country.universityCount} universities</span><span className="tabular-nums">{country.currency} {country.estimatedLivingMinMonthly.toLocaleString("en-US")}–{country.estimatedLivingMaxMonthly.toLocaleString("en-US")}/mo</span>
+                      <span>{country.universityCount} {country.universityCount === 1 ? "university" : "universities"}</span><span className="tabular-nums">{country.currency} {country.estimatedLivingMinMonthly.toLocaleString("en-US")}–{country.estimatedLivingMaxMonthly.toLocaleString("en-US")}/mo</span>
                     </div>
                   </div>
                 </div>

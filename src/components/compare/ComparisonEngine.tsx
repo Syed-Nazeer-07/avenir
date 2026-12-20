@@ -16,13 +16,11 @@ import { Card, Skeleton } from "@/components/ui/Card";
 import { NativeSelect } from "@/components/ui/Input";
 import { convertCurrency, formatMoney } from "@/lib/currency/converter";
 import { computeDeadlineState } from "@/lib/deadlines/calculator";
-import { assessEligibility } from "@/lib/eligibility/engine";
-import type { EnrichedProgram } from "@/lib/db/repositories/catalogue";
+import type { ComparisonItem } from "./comparison-types";
 import type {
   CurrencyCode,
   ExchangeRateSnapshot,
   ScholarshipRecord,
-  UserProfile,
 } from "@/types/domain";
 
 const ComparisonCostChart = dynamic(() => import("@/components/compare/ComparisonCostChart"), {
@@ -35,14 +33,14 @@ export function ComparisonEngine({
   initialSelectedIds,
   scholarships,
   rates,
-  userProfile,
+  hasProfile,
   shortlistProgramIds,
 }: {
-  allPrograms: EnrichedProgram[];
+  allPrograms: ComparisonItem[];
   initialSelectedIds: string[];
-  scholarships: ScholarshipRecord[];
+  scholarships: Pick<ScholarshipRecord, "id" | "name">[];
   rates: Record<CurrencyCode, ExchangeRateSnapshot>;
-  userProfile: UserProfile | null;
+  hasProfile: boolean;
   shortlistProgramIds: string[];
 }) {
   const programMap = useMemo(
@@ -72,7 +70,7 @@ export function ComparisonEngine({
     () =>
       selectedIds
         .map((id) => programMap.get(id))
-        .filter((x): x is EnrichedProgram => Boolean(x)),
+        .filter((x): x is ComparisonItem => Boolean(x)),
     [selectedIds, programMap],
   );
 
@@ -160,9 +158,6 @@ export function ComparisonEngine({
       {/* Header & Controls */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#E2E2DF] pb-5">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#515151]">
-            Side-by-Side Comparison Engine
-          </p>
           <h2 className="mt-1 font-serif text-3xl sm:text-4xl text-[#191919]">
             Compare 2 to 4 verified programs
           </h2>
@@ -351,8 +346,8 @@ export function ComparisonEngine({
               {/* Location */}
               <tr>
                 <td className="p-3.5 font-medium text-[#505050]">Location</td>
-                {selectedItems.map(({ university, country }) => (
-                  <td key={university.id} className="p-3.5 border-l border-[#E2E2DF]">
+                {selectedItems.map(({ program, university, country }) => (
+                  <td key={program.id} className="p-3.5 border-l border-[#E2E2DF]">
                     {university.city}, {country.name}
                   </td>
                 ))}
@@ -463,14 +458,13 @@ export function ComparisonEngine({
                 ))}
               </tr>
 
-              {userProfile ? (
+              {hasProfile ? (
                 <tr>
                   <td className="p-3.5 font-medium text-[#505050]">Your eligibility status</td>
-                  {selectedItems.map(({ program }) => {
-                    const assess = assessEligibility(userProfile, program);
+                  {selectedItems.map(({ program, eligibilityStatus }) => {
                     return (
                       <td key={program.id} className="p-3.5 border-l border-[#E2E2DF]">
-                        <EligibilityBadge status={assess.status} />
+                        {eligibilityStatus ? <EligibilityBadge status={eligibilityStatus} /> : "Not evaluated"}
                       </td>
                     );
                   })}
@@ -517,7 +511,7 @@ export function ComparisonEngine({
                 {selectedItems.map(({ program }) => {
                   const list = program.scholarshipIds
                     .map((id) => scholarshipMap.get(id))
-                    .filter((s): s is ScholarshipRecord => Boolean(s));
+                    .filter((s): s is Pick<ScholarshipRecord, "id" | "name"> => Boolean(s));
                   return (
                     <td key={program.id} className="p-3.5 border-l border-[#E2E2DF] text-xs">
                       {list.length === 0 ? (
@@ -539,8 +533,8 @@ export function ComparisonEngine({
               {/* Official Ranking Reference */}
               <tr>
                 <td className="p-3.5 font-medium text-[#505050]">Ranking reference</td>
-                {selectedItems.map(({ university }) => (
-                  <td key={university.id} className="p-3.5 border-l border-[#E2E2DF] text-xs text-[#505050]">
+                {selectedItems.map(({ program, university }) => (
+                  <td key={program.id} className="p-3.5 border-l border-[#E2E2DF] text-xs text-[#505050]">
                     {university.rankingSummary ?? "Not published"}
                   </td>
                 ))}
