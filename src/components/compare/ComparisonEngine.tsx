@@ -220,7 +220,7 @@ export function ComparisonEngine({
             aria-label="Select program to add"
             value={addCandidateId}
             onChange={(e) => setAddCandidateId(e.target.value)}
-            className="h-9 max-w-md text-xs"
+            className="h-9 w-full sm:max-w-md min-w-0 text-xs"
           >
             {allPrograms
               .filter((p) => !selectedIds.includes(p.program.id))
@@ -257,7 +257,11 @@ export function ComparisonEngine({
           Select at least two programs above to compare side by side.
         </Card>
       ) : (
-        <div className="overflow-x-auto rounded-lg border border-[#E2DFD7] bg-[#FFFFFF]">
+        <div className="space-y-2">
+          <p className="md:hidden text-xs font-medium text-[#5B645F]">
+            Swipe horizontally to compare all columns →
+          </p>
+          <div className="overflow-x-auto rounded-lg border border-[#E2DFD7] bg-[#FFFFFF]">
           <table className="w-full min-w-[780px] border-collapse text-left text-xs sm:text-sm">
             <thead>
               <tr className="border-b border-[#E2DFD7] bg-[#F7F6F2]">
@@ -564,6 +568,7 @@ export function ComparisonEngine({
               </tr>
             </tbody>
           </table>
+          </div>
         </div>
       )}
 

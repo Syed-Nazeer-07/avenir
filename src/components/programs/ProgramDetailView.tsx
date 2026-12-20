@@ -164,11 +164,11 @@ export function ProgramDetailView({
       <div className="grid gap-6 lg:grid-cols-12 items-stretch">
         <Card className="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-5">
           <div className="space-y-3">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
               <VerificationBadge status={program.verificationStatus} />
-              <Badge tone="neutral">{program.degreeLevel.toUpperCase()}</Badge>
-              <Badge tone="forest">{program.studyFormat}</Badge>
-              <Badge tone="neutral">Cycle {program.admissionsCycle}</Badge>
+              <span className="text-xs font-medium uppercase tracking-[0.08em] text-[#5B645F]">
+                {program.degreeLevel} · {program.studyFormat} · Cycle {program.admissionsCycle}
+              </span>
             </div>
 
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#705A34]">

@@ -1,26 +1,32 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, GitCompare, Map as MapIcon } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { Card } from "@/components/ui/Card";
 import type { LandingProgramRow } from "@/components/landing/landing-types";
+import { convertCurrency, formatMoney } from "@/lib/currency/converter";
 import type { CurrencyCode, ExchangeRateSnapshot } from "@/types/domain";
 
 export function InteractiveComparisonSection({
   comparisonSample,
-  compareCurrency,
-  onCurrencyChange,
-  formatSampleTuition,
   rates,
 }: {
   comparisonSample: LandingProgramRow[];
-  compareCurrency: "ORIGINAL" | CurrencyCode;
-  onCurrencyChange: (next: "ORIGINAL" | CurrencyCode) => void;
-  formatSampleTuition: (item: LandingProgramRow) => string;
   rates: Record<CurrencyCode, ExchangeRateSnapshot>;
 }) {
+  const [compareCurrency, setCompareCurrency] = useState<"ORIGINAL" | CurrencyCode>("USD");
+
+  function formatSampleTuition(item: LandingProgramRow): string {
+    const { tuitionAnnualAmount, currency } = item;
+    if (tuitionAnnualAmount === null) return "Variable / See source";
+    if (compareCurrency === "ORIGINAL" || compareCurrency === currency) {
+      return `${formatMoney(tuitionAnnualAmount, currency)}/yr`;
+    }
+    const conv = convertCurrency(tuitionAnnualAmount, currency, compareCurrency, rates);
+    return conv ? `${formatMoney(conv.amount, compareCurrency)}/yr` : "Rate unavailable";
+  }
   return (
     <section className="border-b border-[#E2DFD7] bg-[#FFFFFF]">
       <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
@@ -46,7 +52,7 @@ export function InteractiveComparisonSection({
               <select
                 id="landing-currency-select"
                 value={compareCurrency}
-                onChange={(e) => onCurrencyChange(e.target.value as "ORIGINAL" | CurrencyCode)}
+                onChange={(e) => setCompareCurrency(e.target.value as "ORIGINAL" | CurrencyCode)}
                 className="h-9 rounded-md border border-[#CCC8BD] bg-[#F7F6F2] px-3 text-xs font-medium text-[#171B19]"
               >
                 <option value="ORIGINAL">Original currency</option>

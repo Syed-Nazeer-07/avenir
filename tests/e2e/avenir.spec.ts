@@ -228,6 +228,49 @@ test.describe("Avenir Phase 3 end-to-end verification", () => {
       path: path.join(SCREENSHOT_DIR, "04-compare-1440.png"),
       fullPage: false,
     });
+
+    // Mobile responsive audit, drawer & keyboard focus checks (/compare, /discover, /auth)
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.getByText(/Swipe horizontally to compare/i)).toBeVisible();
+    await assertCleanPage(page, consoleErrors, failedResponses);
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "04-compare-mobile-390.png"),
+      fullPage: false,
+    });
+    await page.keyboard.press("Tab");
+    const compareFocusTag = await page.evaluate(() => document.activeElement?.tagName ?? "");
+    expect(["A", "BUTTON", "INPUT", "SELECT"]).toContain(compareFocusTag);
+
+    await page.goto("/discover", { waitUntil: "networkidle" });
+    await assertCleanPage(page, consoleErrors, failedResponses);
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "02-discover-mobile-390.png"),
+      fullPage: false,
+    });
+    await page.getByRole("button", { name: /^Filters/i }).click();
+    await expect(page.getByRole("button", { name: /Close filters/i })).toBeVisible();
+    await page.getByRole("button", { name: /Close filters/i }).click();
+    await page.keyboard.press("Tab");
+    const discoverFocusTag = await page.evaluate(() => document.activeElement?.tagName ?? "");
+    expect(["A", "BUTTON", "INPUT", "SELECT"]).toContain(discoverFocusTag);
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/auth", { waitUntil: "networkidle" });
+    await assertCleanPage(page, consoleErrors, failedResponses);
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "05-auth-1440.png"),
+      fullPage: false,
+    });
+    await page.keyboard.press("Tab");
+    const authFocusTag = await page.evaluate(() => document.activeElement?.tagName ?? "");
+    expect(["A", "BUTTON", "INPUT"]).toContain(authFocusTag);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await assertCleanPage(page, consoleErrors, failedResponses);
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "05-auth-mobile-390.png"),
+      fullPage: false,
+    });
   });
 
   test("Protected routes, CSP/CSRF headers, API access denial & rate limiting", async ({

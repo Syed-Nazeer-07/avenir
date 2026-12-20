@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
@@ -18,27 +18,97 @@ export interface RoadmapPhasePreview {
   deliverables: string[];
 }
 
+const ROADMAP_PHASES: RoadmapPhasePreview[] = [
+  {
+    id: "phase-discovery",
+    step: "01",
+    window: "12–14 months before entry",
+    title: "Discovery & shortlisting",
+    summary:
+      "Filter 12 destinations by curriculum focus, research vs. coursework format, and statutory tuition tiers before testing windows close.",
+    deliverables: [
+      "Audit language exemptions and prerequisite module requirements per program",
+      "Shortlist 6–8 balanced targets across tuition bands and deadlines",
+      "Verify whether GRE or APS/uni-assist VPD pre-certification applies",
+    ],
+  },
+  {
+    id: "phase-testing",
+    step: "02",
+    window: "8–11 months before entry",
+    title: "Language & standardized exams",
+    summary:
+      "Schedule IELTS Academic, TOEFL iBT, or GRE General windows early enough to account for official institutional score reporting.",
+    deliverables: [
+      "Clear published minimum subscore thresholds (e.g., speaking/writing requirements for TA roles)",
+      "Dispatch official test codes well ahead of December and January cutoffs",
+      "Record verified scores inside your profile for real-time eligibility audits",
+    ],
+  },
+  {
+    id: "phase-dossier",
+    step: "03",
+    window: "4–7 months before entry",
+    title: "Academic dossier & funding",
+    summary:
+      "Compile transcripts, academic CV, statements of purpose, and separate scholarship applications (Gates Cambridge, ESOP, DAAD, Fulbright).",
+    deliverables: [
+      "Note early November/December scholarship deadlines that precede regular admission",
+      "Organize faculty references and module descriptions cleanly in your Document Vault",
+      "Confirm certified translation requirements for non-English transcripts",
+    ],
+  },
+  {
+    id: "phase-submission",
+    step: "04",
+    window: "2–4 months before entry",
+    title: "Application submission & interviews",
+    summary:
+      "Track portal credentials, application fees, and faculty interview stages across unified list and Kanban pipelines.",
+    deliverables: [
+      "Submit early-round cohorts ahead of priority scholarship windows",
+      "Log official application fee payments and submission confirmations",
+      "Prepare technical or portfolio interviews for research-intensive degrees",
+    ],
+  },
+  {
+    id: "phase-visa",
+    step: "05",
+    window: "1–3 months before entry",
+    title: "Financial proof & visa authorization",
+    summary:
+      "Prepare confirmed financial maintenance proof (I-20, UKVI, blocked account, or GIC) and accommodation before departure.",
+    deliverables: [
+      "Reconcile confirmed tuition minus verified scholarship offsets in the Cost Estimator",
+      "Gather official visa financial maintenance documents linked from Destination guides",
+      "Review post-study work authorization rules (OPT, Graduate Route, PGWP)",
+    ],
+  },
+];
+
 export function JourneyAndScholarshipsSection({
   isAuthenticated,
-  phases,
-  activePhase,
-  onSelectPhase,
   scholarships,
   totalScholarships,
-  scholarshipTab,
-  onScholarshipTabChange,
 }: {
   isAuthenticated: boolean;
-  phases: RoadmapPhasePreview[];
-  activePhase: RoadmapPhasePreview;
-  onSelectPhase: (id: string) => void;
   scholarships: LandingScholarshipRow[];
   totalScholarships: number;
-  scholarshipTab: "all" | "fully_funded" | "partially_funded" | "tuition_only";
-  onScholarshipTabChange: (
-    next: "all" | "fully_funded" | "partially_funded" | "tuition_only",
-  ) => void;
 }) {
+  const [activePhaseId, setActivePhaseId] = useState<string>(ROADMAP_PHASES[0].id);
+  const [scholarshipTab, setScholarshipTab] = useState<
+    "all" | "fully_funded" | "partially_funded" | "tuition_only"
+  >("all");
+
+  const activePhase =
+    ROADMAP_PHASES.find((phase) => phase.id === activePhaseId) ?? ROADMAP_PHASES[0];
+
+  const visibleScholarships = useMemo(() => {
+    return scholarships
+      .filter((s) => scholarshipTab === "all" || s.fundingCoverage === scholarshipTab)
+      .slice(0, 6);
+  }, [scholarships, scholarshipTab]);
+
   return (
     <>
       {/* =====================================================================
@@ -67,13 +137,13 @@ export function JourneyAndScholarshipsSection({
 
           <div className="grid gap-6 lg:grid-cols-12">
             <div className="space-y-2 lg:col-span-5">
-              {phases.map((phase) => {
+              {ROADMAP_PHASES.map((phase) => {
                 const isSelected = phase.id === activePhase.id;
                 return (
                   <button
                     key={phase.id}
                     type="button"
-                    onClick={() => onSelectPhase(phase.id)}
+                    onClick={() => setActivePhaseId(phase.id)}
                     aria-pressed={isSelected}
                     className={cn(
                       "flex w-full items-center justify-between gap-3 rounded-lg border px-4 py-3.5 text-left transition-all",
@@ -169,7 +239,7 @@ export function JourneyAndScholarshipsSection({
                     key={tab.id}
                     type="button"
                     aria-pressed={scholarshipTab === tab.id}
-                    onClick={() => onScholarshipTabChange(tab.id)}
+                    onClick={() => setScholarshipTab(tab.id)}
                     className={cn(
                       "rounded-md border px-3 py-1.5 text-xs font-medium transition-colors",
                       scholarshipTab === tab.id
@@ -186,7 +256,7 @@ export function JourneyAndScholarshipsSection({
 
           <Card className="overflow-hidden">
             <div className="divide-y divide-[#E2DFD7]">
-              {scholarships.map((s) => (
+              {visibleScholarships.map((s) => (
                 <div
                   key={s.id}
                   className="flex flex-col justify-between gap-4 px-5 py-4 transition-colors hover:bg-[#F7F6F2]/70 md:flex-row md:items-center"

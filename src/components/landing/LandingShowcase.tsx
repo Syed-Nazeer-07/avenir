@@ -1,59 +1,21 @@
-"use client";
-
-import React, { useMemo, useState } from "react";
-import dynamic from "next/dynamic";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  CheckCircle2,
-  Search,
-  ShieldCheck,
-} from "lucide-react";
-import { Badge, VerificationBadge } from "@/components/ui/Badge";
+import { ArrowRight, ArrowUpRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
-
-const InteractiveComparisonSection = dynamic(
-  () =>
-    import("@/components/landing/InteractiveComparisonSection").then(
-      (m) => m.InteractiveComparisonSection,
-    ),
-  { ssr: true },
-);
-const EligibilityAndCostSection = dynamic(
-  () =>
-    import("@/components/landing/EligibilityAndCostSection").then(
-      (m) => m.EligibilityAndCostSection,
-    ),
-  { ssr: true },
-);
-const JourneyAndScholarshipsSection = dynamic(
-  () =>
-    import("@/components/landing/JourneyAndScholarshipsSection").then(
-      (m) => m.JourneyAndScholarshipsSection,
-    ),
-  { ssr: true },
-);
-const WorkspacePreviewAndFaqSection = dynamic(
-  () =>
-    import("@/components/landing/WorkspacePreviewAndFaqSection").then(
-      (m) => m.WorkspacePreviewAndFaqSection,
-    ),
-  { ssr: true },
-);
+import { HeroSearchBar } from "@/components/landing/HeroSearchBar";
+import { CatalogPreviewSection } from "@/components/landing/CatalogPreviewSection";
+import { InteractiveComparisonSection } from "@/components/landing/InteractiveComparisonSection";
+import { EligibilityAndCostSection } from "@/components/landing/EligibilityAndCostSection";
+import { JourneyAndScholarshipsSection } from "@/components/landing/JourneyAndScholarshipsSection";
+import { WorkspacePreviewAndFaqSection } from "@/components/landing/WorkspacePreviewAndFaqSection";
 import type {
   LandingCountryCard,
   LandingProgramRow,
   LandingScholarshipRow,
   LandingTypeaheadEntry,
 } from "@/components/landing/landing-types";
-import { convertCurrency, formatMoney } from "@/lib/currency/converter";
-import { computeDeadlineState } from "@/lib/deadlines/calculator";
-import { cn } from "@/lib/utils/cn";
 import type { CurrencyCode, ExchangeRateSnapshot } from "@/types/domain";
 
 const FAQ_ITEMS = [
@@ -89,72 +51,11 @@ const FAQ_ITEMS = [
   },
 ];
 
-const ROADMAP_PHASES = [
-  {
-    id: "phase-discovery",
-    step: "01",
-    window: "12–14 months before entry",
-    title: "Discovery & shortlisting",
-    summary:
-      "Filter 12 destinations by curriculum focus, research vs. coursework format, and statutory tuition tiers before testing windows close.",
-    deliverables: [
-      "Audit language exemptions and prerequisite module requirements per program",
-      "Shortlist 6–8 balanced targets across tuition bands and deadlines",
-      "Verify whether GRE or APS/uni-assist VPD pre-certification applies",
-    ],
-  },
-  {
-    id: "phase-testing",
-    step: "02",
-    window: "8–11 months before entry",
-    title: "Language & standardized exams",
-    summary:
-      "Schedule IELTS Academic, TOEFL iBT, or GRE General windows early enough to account for official institutional score reporting.",
-    deliverables: [
-      "Clear published minimum subscore thresholds (e.g., speaking/writing requirements for TA roles)",
-      "Dispatch official test codes well ahead of December and January cutoffs",
-      "Record verified scores inside your profile for real-time eligibility audits",
-    ],
-  },
-  {
-    id: "phase-dossier",
-    step: "03",
-    window: "4–7 months before entry",
-    title: "Academic dossier & funding",
-    summary:
-      "Compile transcripts, academic CV, statements of purpose, and separate scholarship applications (Gates Cambridge, ESOP, DAAD, Fulbright).",
-    deliverables: [
-      "Note early November/December scholarship deadlines that precede regular admission",
-      "Organize faculty references and module descriptions cleanly in your Document Vault",
-      "Confirm certified translation requirements for non-English transcripts",
-    ],
-  },
-  {
-    id: "phase-submission",
-    step: "04",
-    window: "2–4 months before entry",
-    title: "Application submission & interviews",
-    summary:
-      "Track portal credentials, application fees, and faculty interview stages across unified list and Kanban pipelines.",
-    deliverables: [
-      "Submit early-round cohorts ahead of priority scholarship windows",
-      "Log official application fee payments and submission confirmations",
-      "Prepare technical or portfolio interviews for research-intensive degrees",
-    ],
-  },
-  {
-    id: "phase-visa",
-    step: "05",
-    window: "1–3 months before entry",
-    title: "Financial proof & visa authorization",
-    summary:
-      "Prepare confirmed financial maintenance proof (I-20, UKVI, blocked account, or GIC) and accommodation before departure.",
-    deliverables: [
-      "Reconcile confirmed tuition minus verified scholarship offsets in the Cost Estimator",
-      "Gather official visa financial maintenance documents linked from Destination guides",
-      "Review post-study work authorization rules (OPT, Graduate Route, PGWP)",
-    ],
-  },
+const POPULAR_TRACKS = [
+  { label: "Machine Learning", href: "/discover?subject=Machine+Learning" },
+  { label: "Cybersecurity", href: "/discover?subject=Cybersecurity" },
+  { label: "Zero-tuition Germany", href: "/discover?country=germany&maxTuitionUsd=1500" },
+  { label: "Switzerland", href: "/destinations/switzerland" },
 ];
 
 export function LandingShowcase({
@@ -182,99 +83,6 @@ export function LandingShowcase({
   scholarshipCount: number;
   referenceDateIso: string;
 }) {
-  const referenceDate = useMemo(
-    () => new Date(`${referenceDateIso}T12:00:00Z`),
-    [referenceDateIso],
-  );
-  const router = useRouter();
-  const [heroQuery, setHeroQuery] = useState("");
-  const [heroDegree, setHeroDegree] = useState("all");
-  const [searchFocused, setSearchFocused] = useState(false);
-
-  const [programFilterDegree, setProgramFilterDegree] = useState<
-    "all" | "bachelor" | "master" | "phd"
-  >("master");
-  const [programFilterSubject, setProgramFilterSubject] = useState<string>("all");
-  const [compareCurrency, setCompareCurrency] = useState<"ORIGINAL" | CurrencyCode>("USD");
-  const [activePhaseId, setActivePhaseId] = useState<string>(ROADMAP_PHASES[0].id);
-  const [scholarshipTab, setScholarshipTab] = useState<
-    "all" | "fully_funded" | "partially_funded" | "tuition_only"
-  >("all");
-
-  const typeaheadMatches = useMemo(() => {
-    const q = heroQuery.trim().toLowerCase();
-    if (q.length < 2) return [];
-    const results: LandingTypeaheadEntry[] = [];
-    for (const entry of typeaheadItems) {
-      if (
-        heroDegree !== "all" &&
-        entry.degreeLevel !== "university" &&
-        entry.degreeLevel !== heroDegree
-      ) {
-        continue;
-      }
-      if (entry.searchText.includes(q)) {
-        results.push(entry);
-        if (results.length >= 6) break;
-      }
-    }
-    return results;
-  }, [heroQuery, heroDegree, typeaheadItems]);
-
-  const previewSubjects = useMemo(
-    () => [
-      "all",
-      "Computer Science",
-      "Artificial Intelligence",
-      "Machine Learning",
-      "Cybersecurity",
-      "Software Engineering",
-    ],
-    [],
-  );
-
-  const previewPrograms = useMemo(() => {
-    return previewCatalog
-      .filter((item) => {
-        if (programFilterDegree !== "all" && item.degreeLevel !== programFilterDegree) {
-          return false;
-        }
-        if (programFilterSubject !== "all" && item.subject !== programFilterSubject) {
-          return false;
-        }
-        return true;
-      })
-      .slice(0, 6);
-  }, [previewCatalog, programFilterDegree, programFilterSubject]);
-
-  const visibleScholarships = useMemo(() => {
-    return scholarships
-      .filter((s) => scholarshipTab === "all" || s.fundingCoverage === scholarshipTab)
-      .slice(0, 6);
-  }, [scholarships, scholarshipTab]);
-
-  const activePhase =
-    ROADMAP_PHASES.find((phase) => phase.id === activePhaseId) ?? ROADMAP_PHASES[0];
-
-  function handleHeroSearch(e: React.FormEvent) {
-    e.preventDefault();
-    const params = new URLSearchParams();
-    if (heroQuery.trim()) params.set("q", heroQuery.trim());
-    if (heroDegree !== "all") params.set("degree", heroDegree);
-    const qs = params.toString();
-    router.push(qs ? `/discover?${qs}` : "/discover");
-  }
-
-  function formatSampleTuition(item: LandingProgramRow): string {
-    const { tuitionAnnualAmount, currency } = item;
-    if (tuitionAnnualAmount === null) return "Variable / See source";
-    if (compareCurrency === "ORIGINAL" || compareCurrency === currency) {
-      return `${formatMoney(tuitionAnnualAmount, currency)}/yr`;
-    }
-    const conv = convertCurrency(tuitionAnnualAmount, currency, compareCurrency, rates);
-    return conv ? `${formatMoney(conv.amount, compareCurrency)}/yr` : "Rate unavailable";
-  }
-
   const featuredDestination = countries.find((c) => c.slug === "switzerland") ?? countries[0];
   const secondaryDestinations = countries
     .filter((c) => c.slug !== featuredDestination?.slug)
@@ -306,80 +114,11 @@ export function LandingShowcase({
 
               {/* Functional University & Program Search + Live Typeahead */}
               <div className="relative max-w-2xl">
-                <form
-                  onSubmit={handleHeroSearch}
-                  role="search"
-                  aria-label="University and program discovery"
-                  className="rounded-lg border border-[#CCC8BD] bg-[#FFFFFF] p-2 shadow-[0_6px_20px_rgba(23,27,25,0.05)] focus-within:border-[#183D32]"
-                >
-                  <div className="flex flex-col sm:flex-row gap-2">
-                    <div className="relative flex-1 flex items-center">
-                      <Search
-                        className="h-4 w-4 text-[#5B645F] absolute left-3 pointer-events-none"
-                        aria-hidden="true"
-                      />
-                      <input
-                        type="search"
-                        aria-label="Search universities, programs, or subjects"
-                        placeholder="Search universities, ML, CS..."
-                        value={heroQuery}
-                        onFocus={() => setSearchFocused(true)}
-                        onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
-                        onChange={(e) => setHeroQuery(e.target.value)}
-                        className="h-10 w-full rounded-md bg-transparent pl-9 pr-3 text-sm text-[#171B19] placeholder:text-[#5B645F] focus:outline-none"
-                      />
-                    </div>
-                    <select
-                      aria-label="Preferred degree level"
-                      value={heroDegree}
-                      onChange={(e) => setHeroDegree(e.target.value)}
-                      className="h-10 rounded-md border border-[#E2DFD7] bg-[#F7F6F2] px-3 text-sm text-[#171B19] focus:border-[#183D32]"
-                    >
-                      <option value="all">All degrees</option>
-                      <option value="bachelor">Bachelor&apos;s</option>
-                      <option value="master">Master&apos;s</option>
-                      <option value="phd">Doctoral (PhD)</option>
-                    </select>
-                    <Button type="submit" size="md" className="sm:px-5 shrink-0">
-                      Search directory
-                    </Button>
-                  </div>
-                </form>
-
-                {searchFocused && typeaheadMatches.length > 0 ? (
-                  <div
-                    role="listbox"
-                    aria-label="Quick directory suggestions"
-                    className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 rounded-lg border border-[#CCC8BD] bg-[#FFFFFF] p-1.5 shadow-[0_14px_32px_rgba(23,27,25,0.12)]"
-                  >
-                    {typeaheadMatches.map((match) => (
-                      <Link
-                        key={match.key}
-                        href={match.href}
-                        role="option"
-                        aria-selected={false}
-                        className="flex items-center justify-between gap-3 rounded-md px-3 py-2 text-left hover:bg-[#F7F6F2] transition-colors"
-                      >
-                        <div className="min-w-0">
-                          <p className="text-sm font-medium text-[#171B19] truncate">
-                            {match.title}
-                          </p>
-                          <p className="text-xs text-[#5B645F] truncate">{match.subtitle}</p>
-                        </div>
-                        <Badge tone="neutral">{match.tag}</Badge>
-                      </Link>
-                    ))}
-                  </div>
-                ) : null}
+                <HeroSearchBar typeaheadItems={typeaheadItems} />
 
                 <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-[#5B645F]">
                   <span className="font-medium text-[#434B47]">Popular tracks:</span>
-                  {[
-                    { label: "Machine Learning", href: "/discover?subject=Machine+Learning" },
-                    { label: "Cybersecurity", href: "/discover?subject=Cybersecurity" },
-                    { label: "Zero-tuition Germany", href: "/discover?country=germany&maxTuitionUsd=1500" },
-                    { label: "Switzerland", href: "/destinations/switzerland" },
-                  ].map((chip) => (
+                  {POPULAR_TRACKS.map((chip) => (
                     <Link
                       key={chip.href}
                       href={chip.href}
@@ -422,7 +161,7 @@ export function LandingShowcase({
               <div className="relative aspect-[4/3] lg:aspect-[5/6] w-full overflow-hidden rounded-xl border border-[#E2DFD7] bg-[#EFEDE7] shadow-[0_14px_38px_rgba(23,27,25,0.08)]">
                 <Image
                   src="/images/editorial/hero-campus.jpg"
-                  alt="Neoclassical university campus architecture in Cambridge, Massachusetts"
+                  alt="Sandstone Romanesque arches at Stanford University Main Quad in California"
                   fill
                   priority
                   fetchPriority="high"
@@ -441,7 +180,7 @@ export function LandingShowcase({
                       </p>
                     </div>
                     <Link
-                      href="/universities/mit"
+                      href="/universities/stanford"
                       className="shrink-0 rounded border border-[#F7F6F2]/35 bg-[#171B19]/50 px-2.5 py-1 text-[11px] font-medium text-[#F7F6F2] hover:bg-[#183D32]"
                     >
                       Inspect profile
@@ -481,7 +220,6 @@ export function LandingShowcase({
 
           {featuredDestination ? (
             <div className="grid gap-6 lg:grid-cols-12">
-              {/* Spotlight Asymmetric Destination */}
               <Reveal className="lg:col-span-5">
                 <Link
                   href={`/destinations/${featuredDestination.slug}`}
@@ -531,7 +269,6 @@ export function LandingShowcase({
                 </Link>
               </Reveal>
 
-              {/* Compact Multi-Country Grid */}
               <div className="lg:col-span-7 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
                 {secondaryDestinations.map((country, idx) => (
                   <Reveal key={country.id} delay={Math.min(idx * 0.03, 0.2)}>
@@ -582,156 +319,17 @@ export function LandingShowcase({
       {/* =====================================================================
           SECTION 2: Discover Academic Programs — Live Filterable Ledger
          ===================================================================== */}
-      <section className="border-b border-[#E2DFD7] bg-[#F7F6F2]">
-        <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
-          <Reveal>
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#705A34]">
-                  02 · Academic Catalogue ({programCount} Programs)
-                </p>
-                <h2 className="mt-2 font-serif text-3xl sm:text-4xl text-[#171B19]">
-                  Structured curriculum &amp; requirement data
-                </h2>
-              </div>
-
-              <div
-                role="group"
-                aria-label="Filter directory preview by degree level"
-                className="inline-flex flex-wrap items-center gap-1 rounded-md border border-[#E2DFD7] bg-[#FFFFFF] p-1"
-              >
-                {[
-                  { id: "master", label: "Master's" },
-                  { id: "bachelor", label: "Bachelor's" },
-                  { id: "phd", label: "Doctoral" },
-                  { id: "all", label: "All" },
-                ].map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    aria-pressed={programFilterDegree === opt.id}
-                    onClick={() =>
-                      setProgramFilterDegree(opt.id as typeof programFilterDegree)
-                    }
-                    className={cn(
-                      "rounded px-3 py-1.5 text-xs font-medium transition-colors",
-                      programFilterDegree === opt.id
-                        ? "bg-[#183D32] text-[#F7F6F2]"
-                        : "text-[#434B47] hover:text-[#171B19]",
-                    )}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="mb-5 flex flex-wrap gap-1.5">
-              {previewSubjects.map((subject) => (
-                <button
-                  key={subject}
-                  type="button"
-                  onClick={() => setProgramFilterSubject(subject)}
-                  className={cn(
-                    "rounded-md border px-3 py-1.5 text-xs font-medium transition-colors",
-                    programFilterSubject === subject
-                      ? "border-[#183D32] bg-[#183D32] text-[#F7F6F2]"
-                      : "border-[#E2DFD7] bg-[#FFFFFF] text-[#434B47] hover:border-[#CCC8BD]",
-                  )}
-                >
-                  {subject === "all" ? "All disciplines" : subject}
-                </button>
-              ))}
-            </div>
-          </Reveal>
-
-          <Card className="overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[780px] text-left text-sm">
-                <thead className="border-b border-[#E2DFD7] bg-[#EFEDE7]/70 text-[11px] font-semibold uppercase tracking-wider text-[#434B47]">
-                  <tr>
-                    <th className="px-4 py-3">University &amp; Program</th>
-                    <th className="px-4 py-3">Format</th>
-                    <th className="px-4 py-3">Annual Tuition</th>
-                    <th className="px-4 py-3">Next Deadline</th>
-                    <th className="px-4 py-3">Verification</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#E2DFD7]">
-                  {previewPrograms.map((program) => {
-                    const deadline = computeDeadlineState(
-                      program.applicationDeadline,
-                      program.applicationStatus,
-                      referenceDate,
-                    );
-                    return (
-                      <tr
-                        key={program.id}
-                        className="hover:bg-[#F7F6F2]/70 transition-colors"
-                      >
-                        <td className="px-4 py-3.5">
-                          <Link
-                            href={`/programs/${program.slug}`}
-                            className="font-medium text-[#171B19] hover:text-[#183D32]"
-                          >
-                            {program.name}
-                          </Link>
-                          <p className="mt-0.5 text-xs text-[#5B645F]">
-                            <Link
-                              href={`/universities/${program.universitySlug}`}
-                              className="hover:underline"
-                            >
-                              {program.universityName}
-                            </Link>{" "}
-                            · {program.city}, {program.countryName}
-                          </p>
-                        </td>
-                        <td className="px-4 py-3.5 text-xs text-[#434B47] capitalize">
-                          {program.studyFormat} · {program.durationMonths} mo
-                        </td>
-                        <td className="px-4 py-3.5 font-medium text-[#171B19] tabular-nums">
-                          {program.tuitionAnnualAmount === null
-                            ? "Variable"
-                            : formatMoney(program.tuitionAnnualAmount, program.currency)}
-                        </td>
-                        <td className="px-4 py-3.5 text-xs text-[#434B47] tabular-nums">
-                          {deadline.urgency === "passed"
-                            ? "Cycle closed · verify next cycle"
-                            : deadline.label}
-                        </td>
-                        <td className="px-4 py-3.5">
-                          <VerificationBadge status={program.verificationStatus} />
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-            <div className="flex items-center justify-between border-t border-[#E2DFD7] bg-[#F7F6F2] px-4 py-3 text-xs">
-              <span className="text-[#5B645F]">
-                Showing {previewPrograms.length} curated rows from the {programCount}-program verified database.
-              </span>
-              <Link
-                href="/discover"
-                className="inline-flex items-center gap-1 font-semibold text-[#183D32] hover:underline"
-              >
-                Open full filter workbench
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-            </div>
-          </Card>
-        </div>
-      </section>
+      <CatalogPreviewSection
+        previewCatalog={previewCatalog}
+        programCount={programCount}
+        referenceDateIso={referenceDateIso}
+      />
 
       {/* =====================================================================
           SECTION 3: Interactive 3-University Comparison Matrix
          ===================================================================== */}
       <InteractiveComparisonSection
         comparisonSample={comparisonSample}
-        compareCurrency={compareCurrency}
-        onCurrencyChange={setCompareCurrency}
-        formatSampleTuition={formatSampleTuition}
         rates={rates}
       />
 
@@ -745,13 +343,8 @@ export function LandingShowcase({
          ===================================================================== */}
       <JourneyAndScholarshipsSection
         isAuthenticated={isAuthenticated}
-        phases={ROADMAP_PHASES}
-        activePhase={activePhase}
-        onSelectPhase={setActivePhaseId}
-        scholarships={visibleScholarships}
+        scholarships={scholarships}
         totalScholarships={scholarshipCount}
-        scholarshipTab={scholarshipTab}
-        onScholarshipTabChange={setScholarshipTab}
       />
 
       {/* =====================================================================
