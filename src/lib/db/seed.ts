@@ -46,7 +46,7 @@ function getSeedScopeKey(driver: "postgres" | "sqlite"): string {
 
 async function seedCatalogue(db: DbClient): Promise<void> {
   const rates = Object.values(DEFAULT_EXCHANGE_RATES);
-  const currencies = rates.map((_, i) => `${i + 1}`).join(", ");
+  const currencies = rates.map((_, i) => "$" + (i + 1)).join(", ");
   const state = await db.queryOne<{ cnt: number | string; version: string | null; rate_count: number | string }>(
     `SELECT (SELECT COUNT(*) FROM countries) AS cnt,
       (SELECT value FROM schema_meta WHERE key = 'catalogue_version') AS version,
@@ -262,7 +262,7 @@ async function seedCatalogue(db: DbClient): Promise<void> {
 
   // Only initialize missing currencies; never overwrite rates refreshed by the cron job.
   if (toNumber(state?.rate_count, 0) < rates.length) {
-    const tuples = rates.map((_, i) => `(${Array.from({ length: 5 }, (_, j) => `${i * 5 + j + 1}`).join(", ")})`);
+    const tuples = rates.map((_, i) => `(${Array.from({ length: 5 }, (_, j) => "$" + (i * 5 + j + 1)).join(", ")})`);
     await db.execute(
       `INSERT INTO exchange_rates (target_currency, base_currency, rate_from_usd, rate_date, source_name)
        VALUES ${tuples.join(", ")} ON CONFLICT(target_currency) DO NOTHING`,
