@@ -17,27 +17,39 @@ export default function InteractiveUniversityMap({
   selectedUniversityId,
   onSelectUniversity,
   onTileWarning,
+  onAutoFallback,
 }: {
   points: ExploreMapPoint[];
   selectedUniversityId: string | null;
   onSelectUniversity: (id: string) => void;
   onTileWarning?: () => void;
+  onAutoFallback?: () => void;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
   const warnedRef = useRef(false);
+  const fallbackTriggeredRef = useRef(false);
+  const loadedTilesRef = useRef(0);
+  const failedTilesRef = useRef(0);
   const onTileWarningRef = useRef(onTileWarning);
+  const onAutoFallbackRef = useRef(onAutoFallback);
   const onSelectUniversityRef = useRef(onSelectUniversity);
 
   useEffect(() => {
     onTileWarningRef.current = onTileWarning;
+    onAutoFallbackRef.current = onAutoFallback;
     onSelectUniversityRef.current = onSelectUniversity;
-  }, [onTileWarning, onSelectUniversity]);
+  }, [onTileWarning, onAutoFallback, onSelectUniversity]);
 
   useEffect(() => {
     const el = containerRef.current;
     if (!el || mapRef.current) return;
+
+    loadedTilesRef.current = 0;
+    failedTilesRef.current = 0;
+    warnedRef.current = false;
+    fallbackTriggeredRef.current = false;
 
     const map = L.map(el, {
       center: [34, 10],
@@ -48,29 +60,48 @@ export default function InteractiveUniversityMap({
       attributionControl: true,
     });
 
-    const tileLayer = L.tileLayer(
-      "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-      {
-        maxZoom: 19,
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-      },
-    );
+    const tileLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    });
+
+    const triggerFallbackIfBlocked = () => {
+      if (fallbackTriggeredRef.current) return;
+      if (loadedTilesRef.current === 0 && failedTilesRef.current >= 2) {
+        fallbackTriggeredRef.current = true;
+        onAutoFallbackRef.current?.();
+      }
+    };
+
+    tileLayer.on("tileload", () => {
+      loadedTilesRef.current += 1;
+    });
 
     tileLayer.on("tileerror", () => {
+      failedTilesRef.current += 1;
       if (!warnedRef.current) {
         warnedRef.current = true;
         onTileWarningRef.current?.();
       }
+      triggerFallbackIfBlocked();
     });
 
     tileLayer.addTo(map);
+
+    const safetyTimer = window.setTimeout(() => {
+      if (!fallbackTriggeredRef.current && loadedTilesRef.current === 0 && failedTilesRef.current > 0) {
+        fallbackTriggeredRef.current = true;
+        onAutoFallbackRef.current?.();
+      }
+    }, 2500);
 
     const group = L.layerGroup().addTo(map);
     mapRef.current = map;
     layerGroupRef.current = group;
 
     return () => {
+      window.clearTimeout(safetyTimer);
       map.remove();
       mapRef.current = null;
       layerGroupRef.current = null;

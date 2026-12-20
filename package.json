@@ -9,7 +9,9 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:pg-native": "vitest run tests/integration/postgres-native.integration.test.ts",
     "test:e2e": "playwright test",
+    "catalogue:audit": "node scripts/audit-catalogue.mjs",
     "media:fetch": "node scripts/fetch-verified-media.mjs"
   },
   "dependencies": {

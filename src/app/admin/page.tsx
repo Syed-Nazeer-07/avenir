@@ -7,8 +7,13 @@ import { AppShell } from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { getCurrentUser } from "@/lib/auth/session";
+import { getLatestFxSyncRun } from "@/lib/currency/sync";
 import { getAdminDashboardStats } from "@/lib/db/repositories/admin";
-import { getAllEnrichedPrograms, getAllUniversities } from "@/lib/db/repositories/catalogue";
+import {
+  getAllEnrichedPrograms,
+  getAllUniversities,
+  getExchangeRates,
+} from "@/lib/db/repositories/catalogue";
 
 export default async function AdminPage() {
   const user = await getCurrentUser();
@@ -36,10 +41,12 @@ export default async function AdminPage() {
     );
   }
 
-  const [stats, universities, programs] = await Promise.all([
+  const [stats, universities, programs, rates, latestFxSync] = await Promise.all([
     getAdminDashboardStats(),
     getAllUniversities(),
     getAllEnrichedPrograms(),
+    getExchangeRates(),
+    getLatestFxSyncRun(),
   ]);
 
   return (
@@ -52,6 +59,8 @@ export default async function AdminPage() {
         initialStats={stats}
         universities={universities}
         initialPrograms={programs}
+        initialRateDate={rates.USD.rateDate}
+        initialFxSync={latestFxSync}
       />
     </AppShell>
   );

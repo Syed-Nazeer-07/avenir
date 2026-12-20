@@ -1,11 +1,7 @@
 "use client";
 
-import { InteractiveComparisonSection } from "@/components/landing/InteractiveComparisonSection";
-import { EligibilityAndCostSection } from "@/components/landing/EligibilityAndCostSection";
-import { JourneyAndScholarshipsSection } from "@/components/landing/JourneyAndScholarshipsSection";
-import { WorkspacePreviewAndFaqSection } from "@/components/landing/WorkspacePreviewAndFaqSection";
-
 import React, { useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -20,16 +16,45 @@ import { Badge, VerificationBadge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
+
+const InteractiveComparisonSection = dynamic(
+  () =>
+    import("@/components/landing/InteractiveComparisonSection").then(
+      (m) => m.InteractiveComparisonSection,
+    ),
+  { ssr: true },
+);
+const EligibilityAndCostSection = dynamic(
+  () =>
+    import("@/components/landing/EligibilityAndCostSection").then(
+      (m) => m.EligibilityAndCostSection,
+    ),
+  { ssr: true },
+);
+const JourneyAndScholarshipsSection = dynamic(
+  () =>
+    import("@/components/landing/JourneyAndScholarshipsSection").then(
+      (m) => m.JourneyAndScholarshipsSection,
+    ),
+  { ssr: true },
+);
+const WorkspacePreviewAndFaqSection = dynamic(
+  () =>
+    import("@/components/landing/WorkspacePreviewAndFaqSection").then(
+      (m) => m.WorkspacePreviewAndFaqSection,
+    ),
+  { ssr: true },
+);
+import type {
+  LandingCountryCard,
+  LandingProgramRow,
+  LandingScholarshipRow,
+  LandingTypeaheadEntry,
+} from "@/components/landing/landing-types";
 import { convertCurrency, formatMoney } from "@/lib/currency/converter";
 import { computeDeadlineState } from "@/lib/deadlines/calculator";
-import type { EnrichedProgram } from "@/lib/db/repositories/catalogue";
-import type {
-  CountryRecord,
-  CurrencyCode,
-  ExchangeRateSnapshot,
-  ScholarshipRecord,
-} from "@/types/domain";
 import { cn } from "@/lib/utils/cn";
+import type { CurrencyCode, ExchangeRateSnapshot } from "@/types/domain";
 
 const FAQ_ITEMS = [
   {
@@ -60,7 +85,7 @@ const FAQ_ITEMS = [
     id: "faq-cost",
     question: "Do I need a paid subscription or external AI key to use Avenir?",
     answer:
-      "No. Discovery across 200 programs, side-by-side comparison, shortlisting, eligibility checking, application tracking, cost estimation, scholarships, and roadmap planning all run natively without paid external subscriptions.",
+      "No. Discovery across 210 verified programs, side-by-side comparison, shortlisting, eligibility checking, application tracking, cost estimation, scholarships, and roadmap planning all run natively without paid external subscriptions.",
   },
 ];
 
@@ -135,18 +160,26 @@ const ROADMAP_PHASES = [
 export function LandingShowcase({
   isAuthenticated,
   countries,
-  programs,
+  typeaheadItems,
+  previewCatalog,
+  comparisonSample,
   scholarships,
   rates,
   universityCount,
+  programCount,
+  scholarshipCount,
   referenceDateIso,
 }: {
   isAuthenticated: boolean;
-  countries: CountryRecord[];
-  programs: EnrichedProgram[];
-  scholarships: ScholarshipRecord[];
+  countries: LandingCountryCard[];
+  typeaheadItems: LandingTypeaheadEntry[];
+  previewCatalog: LandingProgramRow[];
+  comparisonSample: LandingProgramRow[];
+  scholarships: LandingScholarshipRow[];
   rates: Record<CurrencyCode, ExchangeRateSnapshot>;
   universityCount: number;
+  programCount: number;
+  scholarshipCount: number;
   referenceDateIso: string;
 }) {
   const referenceDate = useMemo(
@@ -168,67 +201,25 @@ export function LandingShowcase({
     "all" | "fully_funded" | "partially_funded" | "tuition_only"
   >("all");
 
-  // Count universities per country from programs map
-  const uniCountByCountry = useMemo(() => {
-    const map = new Map<string, Set<string>>();
-    for (const item of programs) {
-      if (!map.has(item.country.slug)) {
-        map.set(item.country.slug, new Set());
-      }
-      map.get(item.country.slug)!.add(item.university.id);
-    }
-    return map;
-  }, [programs]);
-
-  // Live typeahead suggestions across the 50 universities / 200 programs
   const typeaheadMatches = useMemo(() => {
     const q = heroQuery.trim().toLowerCase();
     if (q.length < 2) return [];
-    const seen = new Set<string>();
-    const results: {
-      key: string;
-      title: string;
-      subtitle: string;
-      href: string;
-      tag: string;
-    }[] = [];
-
-    for (const item of programs) {
-      if (heroDegree !== "all" && item.program.degreeLevel !== heroDegree) continue;
-      const matchesUni =
-        item.university.name.toLowerCase().includes(q) ||
-        item.university.shortName.toLowerCase().includes(q) ||
-        item.university.city.toLowerCase().includes(q) ||
-        item.country.name.toLowerCase().includes(q);
-      const matchesProg =
-        item.program.name.toLowerCase().includes(q) ||
-        item.program.subject.toLowerCase().includes(q) ||
-        item.program.specialization.toLowerCase().includes(q);
-
-      if (matchesUni && !seen.has(`uni:${item.university.id}`)) {
-        seen.add(`uni:${item.university.id}`);
-        results.push({
-          key: `uni:${item.university.id}`,
-          title: item.university.name,
-          subtitle: `${item.university.city}, ${item.country.name}`,
-          href: `/universities/${item.university.slug}`,
-          tag: "University",
-        });
+    const results: LandingTypeaheadEntry[] = [];
+    for (const entry of typeaheadItems) {
+      if (
+        heroDegree !== "all" &&
+        entry.degreeLevel !== "university" &&
+        entry.degreeLevel !== heroDegree
+      ) {
+        continue;
       }
-      if (matchesProg && !seen.has(`prog:${item.program.id}`)) {
-        seen.add(`prog:${item.program.id}`);
-        results.push({
-          key: `prog:${item.program.id}`,
-          title: item.program.name,
-          subtitle: `${item.university.shortName} · ${item.program.studyFormat}`,
-          href: `/discover?q=${encodeURIComponent(item.program.name)}`,
-          tag: item.program.degreeLevel.toUpperCase(),
-        });
+      if (entry.searchText.includes(q)) {
+        results.push(entry);
+        if (results.length >= 6) break;
       }
-      if (results.length >= 6) break;
     }
-    return results.slice(0, 6);
-  }, [heroQuery, heroDegree, programs]);
+    return results;
+  }, [heroQuery, heroDegree, typeaheadItems]);
 
   const previewSubjects = useMemo(
     () => [
@@ -243,29 +234,18 @@ export function LandingShowcase({
   );
 
   const previewPrograms = useMemo(() => {
-    return programs
+    return previewCatalog
       .filter((item) => {
-        if (programFilterDegree !== "all" && item.program.degreeLevel !== programFilterDegree) {
+        if (programFilterDegree !== "all" && item.degreeLevel !== programFilterDegree) {
           return false;
         }
-        if (programFilterSubject !== "all" && item.program.subject !== programFilterSubject) {
+        if (programFilterSubject !== "all" && item.subject !== programFilterSubject) {
           return false;
         }
         return true;
       })
       .slice(0, 6);
-  }, [programs, programFilterDegree, programFilterSubject]);
-
-  const comparisonSample = useMemo(() => {
-    const slugs = [
-      "eth-msc-computer-science",
-      "cmu-ms-computer-science",
-      "cambridge-mphil-advanced-computer-science",
-    ];
-    return slugs
-      .map((slug) => programs.find((item) => item.program.slug === slug))
-      .filter((item): item is EnrichedProgram => Boolean(item));
-  }, [programs]);
+  }, [previewCatalog, programFilterDegree, programFilterSubject]);
 
   const visibleScholarships = useMemo(() => {
     return scholarships
@@ -285,8 +265,8 @@ export function LandingShowcase({
     router.push(qs ? `/discover?${qs}` : "/discover");
   }
 
-  function formatSampleTuition(item: EnrichedProgram): string {
-    const { tuitionAnnualAmount, currency } = item.program;
+  function formatSampleTuition(item: LandingProgramRow): string {
+    const { tuitionAnnualAmount, currency } = item;
     if (tuitionAnnualAmount === null) return "Variable / See source";
     if (compareCurrency === "ORIGINAL" || compareCurrency === currency) {
       return `${formatMoney(tuitionAnnualAmount, currency)}/yr`;
@@ -429,11 +409,11 @@ export function LandingShowcase({
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#E2DFD7] pt-5 text-xs text-[#434B47]">
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="h-3.5 w-3.5 text-[#183D32]" aria-hidden="true" />
-                  {countries.length} destinations · {universityCount} universities · {programs.length} programs
+                  {countries.length} destinations · {universityCount} universities · {programCount} programs
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <ShieldCheck className="h-3.5 w-3.5 text-[#183D32]" aria-hidden="true" />
-                  Official source URLs & verification dates stored per record
+                  Official source URLs &amp; verification dates stored per record
                 </span>
               </div>
             </div>
@@ -445,6 +425,8 @@ export function LandingShowcase({
                   alt="Neoclassical university campus architecture in Cambridge, Massachusetts"
                   fill
                   priority
+                  fetchPriority="high"
+                  quality={82}
                   sizes="(max-width: 1024px) 100vw, 42vw"
                   className="object-cover"
                 />
@@ -455,7 +437,7 @@ export function LandingShowcase({
                         Verified Institutional Directory
                       </p>
                       <p className="mt-0.5 text-sm font-medium">
-                        Cross-border tuition, eligibility rules & intake timelines
+                        Cross-border tuition, eligibility rules &amp; intake timelines
                       </p>
                     </div>
                     <Link
@@ -524,7 +506,7 @@ export function LandingShowcase({
                           {featuredDestination.name}
                         </h3>
                         <span className="font-mono text-xs text-[#5B645F] tabular-nums">
-                          {uniCountByCountry.get(featuredDestination.slug)?.size ?? 0} universities
+                          {featuredDestination.universityCount} universities
                         </span>
                       </div>
                       <p className="mt-2.5 text-sm text-[#434B47] leading-relaxed">
@@ -551,49 +533,46 @@ export function LandingShowcase({
 
               {/* Compact Multi-Country Grid */}
               <div className="lg:col-span-7 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-                {secondaryDestinations.map((country, idx) => {
-                  const uniCount = uniCountByCountry.get(country.slug)?.size ?? 0;
-                  return (
-                    <Reveal key={country.id} delay={Math.min(idx * 0.03, 0.2)}>
-                      <Link
-                        href={`/destinations/${country.slug}`}
-                        className="group flex flex-col justify-between h-full rounded-lg border border-[#E2DFD7] bg-[#FFFFFF] overflow-hidden transition-all hover:border-[#183D32] hover:shadow-[0_4px_14px_rgba(23,27,25,0.05)]"
-                      >
-                        <div className="relative h-28 w-full overflow-hidden bg-[#EFEDE7]">
-                          <Image
-                            src={country.heroImage}
-                            alt={country.name}
-                            fill
-                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 22vw"
-                            className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                          />
-                        </div>
-                        <div className="p-3.5 flex-1 flex flex-col justify-between">
-                          <div>
-                            <div className="flex items-center justify-between gap-2">
-                              <h3 className="text-sm font-semibold text-[#171B19] truncate">
-                                {country.name}
-                              </h3>
-                              <span className="font-mono text-[11px] text-[#5B645F]">
-                                {country.currency}
-                              </span>
-                            </div>
-                            <p className="mt-1 text-xs text-[#434B47] line-clamp-2">
-                              {country.overview}
-                            </p>
-                          </div>
-                          <div className="mt-3 pt-2 border-t border-[#E2DFD7] flex items-center justify-between text-[11px] text-[#5B645F] tabular-nums">
-                            <span>{uniCount} universities</span>
-                            <span>
-                              {country.estimatedLivingMinMonthly.toLocaleString("en-US")}–
-                              {country.estimatedLivingMaxMonthly.toLocaleString("en-US")}/mo
+                {secondaryDestinations.map((country, idx) => (
+                  <Reveal key={country.id} delay={Math.min(idx * 0.03, 0.2)}>
+                    <Link
+                      href={`/destinations/${country.slug}`}
+                      className="group flex flex-col justify-between h-full rounded-lg border border-[#E2DFD7] bg-[#FFFFFF] overflow-hidden transition-all hover:border-[#183D32] hover:shadow-[0_4px_14px_rgba(23,27,25,0.05)]"
+                    >
+                      <div className="relative h-28 w-full overflow-hidden bg-[#EFEDE7]">
+                        <Image
+                          src={country.heroImage}
+                          alt={country.name}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 22vw"
+                          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                      </div>
+                      <div className="p-3.5 flex-1 flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <h3 className="text-sm font-semibold text-[#171B19] truncate">
+                              {country.name}
+                            </h3>
+                            <span className="font-mono text-[11px] text-[#5B645F]">
+                              {country.currency}
                             </span>
                           </div>
+                          <p className="mt-1 text-xs text-[#434B47] line-clamp-2">
+                            {country.overview}
+                          </p>
                         </div>
-                      </Link>
-                    </Reveal>
-                  );
-                })}
+                        <div className="mt-3 pt-2 border-t border-[#E2DFD7] flex items-center justify-between text-[11px] text-[#5B645F] tabular-nums">
+                          <span>{country.universityCount} universities</span>
+                          <span>
+                            {country.estimatedLivingMinMonthly.toLocaleString("en-US")}–
+                            {country.estimatedLivingMaxMonthly.toLocaleString("en-US")}/mo
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  </Reveal>
+                ))}
               </div>
             </div>
           ) : null}
@@ -609,10 +588,10 @@ export function LandingShowcase({
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#705A34]">
-                  02 · Academic Catalogue ({programs.length} Programs)
+                  02 · Academic Catalogue ({programCount} Programs)
                 </p>
                 <h2 className="mt-2 font-serif text-3xl sm:text-4xl text-[#171B19]">
-                  Structured curriculum & requirement data
+                  Structured curriculum &amp; requirement data
                 </h2>
               </div>
 
@@ -671,7 +650,7 @@ export function LandingShowcase({
               <table className="w-full min-w-[780px] text-left text-sm">
                 <thead className="border-b border-[#E2DFD7] bg-[#EFEDE7]/70 text-[11px] font-semibold uppercase tracking-wider text-[#434B47]">
                   <tr>
-                    <th className="px-4 py-3">University & Program</th>
+                    <th className="px-4 py-3">University &amp; Program</th>
                     <th className="px-4 py-3">Format</th>
                     <th className="px-4 py-3">Annual Tuition</th>
                     <th className="px-4 py-3">Next Deadline</th>
@@ -679,7 +658,7 @@ export function LandingShowcase({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E2DFD7]">
-                  {previewPrograms.map(({ program, university, country }) => {
+                  {previewPrograms.map((program) => {
                     const deadline = computeDeadlineState(
                       program.applicationDeadline,
                       program.applicationStatus,
@@ -692,13 +671,19 @@ export function LandingShowcase({
                       >
                         <td className="px-4 py-3.5">
                           <Link
-                            href={`/universities/${university.slug}?program=${program.slug}`}
+                            href={`/programs/${program.slug}`}
                             className="font-medium text-[#171B19] hover:text-[#183D32]"
                           >
                             {program.name}
                           </Link>
                           <p className="mt-0.5 text-xs text-[#5B645F]">
-                            {university.name} · {university.city}, {country.name}
+                            <Link
+                              href={`/universities/${program.universitySlug}`}
+                              className="hover:underline"
+                            >
+                              {program.universityName}
+                            </Link>{" "}
+                            · {program.city}, {program.countryName}
                           </p>
                         </td>
                         <td className="px-4 py-3.5 text-xs text-[#434B47] capitalize">
@@ -710,7 +695,9 @@ export function LandingShowcase({
                             : formatMoney(program.tuitionAnnualAmount, program.currency)}
                         </td>
                         <td className="px-4 py-3.5 text-xs text-[#434B47] tabular-nums">
-                          {deadline.label}
+                          {deadline.urgency === "passed"
+                            ? "Cycle closed · verify next cycle"
+                            : deadline.label}
                         </td>
                         <td className="px-4 py-3.5">
                           <VerificationBadge status={program.verificationStatus} />
@@ -723,7 +710,7 @@ export function LandingShowcase({
             </div>
             <div className="flex items-center justify-between border-t border-[#E2DFD7] bg-[#F7F6F2] px-4 py-3 text-xs">
               <span className="text-[#5B645F]">
-                Showing {previewPrograms.length} curated rows from the {programs.length}-program verified database.
+                Showing {previewPrograms.length} curated rows from the {programCount}-program verified database.
               </span>
               <Link
                 href="/discover"
@@ -762,7 +749,7 @@ export function LandingShowcase({
         activePhase={activePhase}
         onSelectPhase={setActivePhaseId}
         scholarships={visibleScholarships}
-        totalScholarships={scholarships.length}
+        totalScholarships={scholarshipCount}
         scholarshipTab={scholarshipTab}
         onScholarshipTabChange={setScholarshipTab}
       />
@@ -773,8 +760,8 @@ export function LandingShowcase({
       <WorkspacePreviewAndFaqSection
         isAuthenticated={isAuthenticated}
         countryCount={countries.length}
-        programCount={programs.length}
-        scholarshipCount={scholarships.length}
+        programCount={programCount}
+        scholarshipCount={scholarshipCount}
         faqItems={FAQ_ITEMS}
       />
     </div>

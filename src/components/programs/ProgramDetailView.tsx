@@ -205,7 +205,9 @@ export function ProgramDetailView({
             <div>
               <p className="text-[#5B645F]">Application Cutoff</p>
               <p className="font-mono text-base font-semibold text-[#171B19] mt-0.5">
-                {deadlineCalc.formattedDate}
+                {deadlineCalc.urgency === "passed"
+                  ? `${deadlineCalc.formattedDate} (cycle closed)`
+                  : deadlineCalc.formattedDate}
               </p>
             </div>
           </div>

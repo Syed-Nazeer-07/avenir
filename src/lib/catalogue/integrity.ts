@@ -30,6 +30,15 @@ export interface LinkSyntaxIssue {
   url: string;
 }
 
+export interface ExpiredDeadlineIssue {
+  entityType: "program" | "scholarship";
+  id: string;
+  name: string;
+  deadline: string;
+  academicYear: string;
+  sourceUrl: string;
+}
+
 export interface CatalogueIntegrityReport {
   checkedAt: string;
   counts: {
@@ -43,6 +52,7 @@ export interface CatalogueIntegrityReport {
   duplicates: DuplicateIssue[];
   staleRecords: StaleRecordIssue[];
   missingDataQueue: MissingFieldIssue[];
+  expiredDeadlines: ExpiredDeadlineIssue[];
   invalidLinks: LinkSyntaxIssue[];
 }
 
@@ -177,6 +187,37 @@ export function auditCatalogueIntegrity(params: {
     }
   }
 
+  const todayIso = ref.toISOString().slice(0, 10);
+  const expiredDeadlines: ExpiredDeadlineIssue[] = [];
+  for (const p of params.programs) {
+    if (
+      p.applicationDeadline &&
+      p.applicationDeadline < todayIso &&
+      p.applicationStatus !== "closed"
+    ) {
+      expiredDeadlines.push({
+        entityType: "program",
+        id: p.id,
+        name: p.name,
+        deadline: p.applicationDeadline,
+        academicYear: p.academicYear,
+        sourceUrl: p.sourceUrl,
+      });
+    }
+  }
+  for (const s of params.scholarships) {
+    if (s.deadline && s.deadline < todayIso) {
+      expiredDeadlines.push({
+        entityType: "scholarship",
+        id: s.id,
+        name: s.name,
+        deadline: s.deadline,
+        academicYear: s.academicYear,
+        sourceUrl: s.sourceUrl,
+      });
+    }
+  }
+
   return {
     checkedAt: ref.toISOString(),
     counts: {
@@ -190,6 +231,7 @@ export function auditCatalogueIntegrity(params: {
     duplicates,
     staleRecords,
     missingDataQueue,
+    expiredDeadlines,
     invalidLinks,
   };
 }

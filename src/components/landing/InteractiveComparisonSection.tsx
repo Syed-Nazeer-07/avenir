@@ -5,8 +5,8 @@ import Link from "next/link";
 import { ArrowRight, GitCompare, Map as MapIcon } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { Card } from "@/components/ui/Card";
+import type { LandingProgramRow } from "@/components/landing/landing-types";
 import type { CurrencyCode, ExchangeRateSnapshot } from "@/types/domain";
-import type { EnrichedProgram } from "@/lib/db/repositories/catalogue";
 
 export function InteractiveComparisonSection({
   comparisonSample,
@@ -15,10 +15,10 @@ export function InteractiveComparisonSection({
   formatSampleTuition,
   rates,
 }: {
-  comparisonSample: EnrichedProgram[];
+  comparisonSample: LandingProgramRow[];
   compareCurrency: "ORIGINAL" | CurrencyCode;
   onCurrencyChange: (next: "ORIGINAL" | CurrencyCode) => void;
-  formatSampleTuition: (item: EnrichedProgram) => string;
+  formatSampleTuition: (item: LandingProgramRow) => string;
   rates: Record<CurrencyCode, ExchangeRateSnapshot>;
 }) {
   return (
@@ -50,16 +50,16 @@ export function InteractiveComparisonSection({
                 className="h-9 rounded-md border border-[#CCC8BD] bg-[#F7F6F2] px-3 text-xs font-medium text-[#171B19]"
               >
                 <option value="ORIGINAL">Original currency</option>
-                <option value="USD">USD (Snapshot 2026-12-01)</option>
-                <option value="INR">INR (Snapshot 2026-12-01)</option>
-                <option value="GBP">GBP (Snapshot 2026-12-01)</option>
-                <option value="EUR">EUR (Snapshot 2026-12-01)</option>
-                <option value="CHF">CHF (Snapshot 2026-12-01)</option>
-                <option value="CAD">CAD (Snapshot 2026-12-01)</option>
-                <option value="AUD">AUD (Snapshot 2026-12-01)</option>
-                <option value="SGD">SGD (Snapshot 2026-12-01)</option>
-                <option value="SEK">SEK (Snapshot 2026-12-01)</option>
-                <option value="JPY">JPY (Snapshot 2026-12-01)</option>
+                <option value="USD">USD (Snapshot {rates.USD.rateDate})</option>
+                <option value="INR">INR (Snapshot {rates.INR.rateDate})</option>
+                <option value="GBP">GBP (Snapshot {rates.GBP.rateDate})</option>
+                <option value="EUR">EUR (Snapshot {rates.EUR.rateDate})</option>
+                <option value="CHF">CHF (Snapshot {rates.CHF.rateDate})</option>
+                <option value="CAD">CAD (Snapshot {rates.CAD.rateDate})</option>
+                <option value="AUD">AUD (Snapshot {rates.AUD.rateDate})</option>
+                <option value="SGD">SGD (Snapshot {rates.SGD.rateDate})</option>
+                <option value="SEK">SEK (Snapshot {rates.SEK.rateDate})</option>
+                <option value="JPY">JPY (Snapshot {rates.JPY.rateDate})</option>
               </select>
             </div>
           </div>
@@ -74,18 +74,18 @@ export function InteractiveComparisonSection({
                     Metric
                   </th>
                   {comparisonSample.map((item) => (
-                    <th key={item.program.id} className="px-5 py-4 align-top">
+                    <th key={item.id} className="px-5 py-4 align-top">
                       <Link
-                        href={`/universities/${item.university.slug}`}
+                        href={`/universities/${item.universitySlug}`}
                         className="text-base font-semibold text-[#171B19] hover:text-[#183D32]"
                       >
-                        {item.university.shortName}
+                        {item.universityShortName}
                       </Link>
                       <Link
-                        href={`/programs/${item.program.slug}`}
+                        href={`/programs/${item.slug}`}
                         className="mt-0.5 block text-xs font-normal text-[#434B47] hover:text-[#183D32] hover:underline"
                       >
-                        {item.program.name}
+                        {item.name}
                       </Link>
                     </th>
                   ))}
@@ -96,12 +96,12 @@ export function InteractiveComparisonSection({
                   <td className="px-5 py-3.5 text-xs font-medium text-[#5B645F]">Tuition Fee</td>
                   {comparisonSample.map((item) => (
                     <td
-                      key={item.program.id}
+                      key={item.id}
                       className="px-5 py-3.5 font-semibold text-[#171B19] tabular-nums"
                     >
                       {formatSampleTuition(item)}
                       <span className="block text-[11px] font-normal text-[#5B645F]">
-                        {item.program.feeCategory}
+                        {item.feeCategory}
                       </span>
                     </td>
                   ))}
@@ -109,25 +109,25 @@ export function InteractiveComparisonSection({
                 <tr>
                   <td className="px-5 py-3.5 text-xs font-medium text-[#5B645F]">Study Format</td>
                   {comparisonSample.map((item) => (
-                    <td key={item.program.id} className="px-5 py-3.5 capitalize text-[#434B47]">
-                      {item.program.studyFormat} · {item.program.durationMonths} months
+                    <td key={item.id} className="px-5 py-3.5 capitalize text-[#434B47]">
+                      {item.studyFormat} · {item.durationMonths} months
                     </td>
                   ))}
                 </tr>
                 <tr>
                   <td className="px-5 py-3.5 text-xs font-medium text-[#5B645F]">Language Floor</td>
                   {comparisonSample.map((item) => (
-                    <td key={item.program.id} className="px-5 py-3.5 text-[#434B47] tabular-nums">
-                      {item.program.ieltsMin ? `IELTS ${item.program.ieltsMin}` : "IELTS N/A"} ·{" "}
-                      {item.program.toeflMin ? `TOEFL ${item.program.toeflMin}` : "TOEFL N/A"}
+                    <td key={item.id} className="px-5 py-3.5 text-[#434B47] tabular-nums">
+                      {item.ieltsMin ? `IELTS ${item.ieltsMin}` : "IELTS N/A"} ·{" "}
+                      {item.toeflMin ? `TOEFL ${item.toeflMin}` : "TOEFL N/A"}
                     </td>
                   ))}
                 </tr>
                 <tr>
                   <td className="px-5 py-3.5 text-xs font-medium text-[#5B645F]">GRE Policy</td>
                   {comparisonSample.map((item) => (
-                    <td key={item.program.id} className="px-5 py-3.5 capitalize text-[#434B47]">
-                      {item.program.grePolicy.replaceAll("_", " ")}
+                    <td key={item.id} className="px-5 py-3.5 capitalize text-[#434B47]">
+                      {item.grePolicy.replaceAll("_", " ")}
                     </td>
                   ))}
                 </tr>
@@ -136,8 +136,8 @@ export function InteractiveComparisonSection({
                     Published Deadline
                   </td>
                   {comparisonSample.map((item) => (
-                    <td key={item.program.id} className="px-5 py-3.5 text-[#434B47] tabular-nums">
-                      {item.program.applicationDeadline ?? "Check official window"}
+                    <td key={item.id} className="px-5 py-3.5 text-[#434B47] tabular-nums">
+                      {item.applicationDeadline ?? "Check official window"}
                     </td>
                   ))}
                 </tr>

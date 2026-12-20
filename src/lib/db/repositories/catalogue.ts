@@ -405,10 +405,10 @@ export async function searchProgramsPaginated(
   }
 
   const whereSql = clauses.length > 0 ? `WHERE ${clauses.join(" AND ")}` : "";
+  const countParams = [...params];
 
   const sortMode = options.sort ?? "deadline_asc";
-  let orderBySql =
-    "CASE WHEN p.application_deadline IS NULL THEN 1 ELSE 0 END ASC, CAST(p.application_deadline AS TEXT) ASC, u.name ASC";
+  let orderBySql = "";
 
   if (sortMode === "name_asc") {
     orderBySql = "u.name ASC, p.name ASC";
@@ -418,6 +418,9 @@ export async function searchProgramsPaginated(
     orderBySql = `CASE WHEN p.tuition_annual_amount IS NULL THEN 1 ELSE 0 END ASC, COALESCE(${usdExpr}, 999999999) ASC, u.name ASC`;
   } else if (sortMode === "tuition_desc") {
     orderBySql = `CASE WHEN p.tuition_annual_amount IS NULL THEN 1 ELSE 0 END ASC, COALESCE(${usdExpr}, 0) DESC, u.name ASC`;
+  } else {
+    const todayParam = pushParam(new Date().toISOString().slice(0, 10));
+    orderBySql = `CASE WHEN p.application_deadline IS NOT NULL AND CAST(p.application_deadline AS TEXT) >= ${todayParam} THEN 0 WHEN p.application_deadline IS NULL THEN 1 ELSE 2 END ASC, CAST(p.application_deadline AS TEXT) ASC, u.name ASC`;
   }
 
   const baseFrom = `
@@ -436,7 +439,7 @@ export async function searchProgramsPaginated(
   const offsetParam = `$${params.length + 2}`;
 
   const [countRow, rows, countryList, universityList] = await Promise.all([
-    db.queryOne<{ total: number | string }>(`SELECT COUNT(*) AS total ${baseFrom}`, params),
+    db.queryOne<{ total: number | string }>(`SELECT COUNT(*) AS total ${baseFrom}`, countParams),
     db.query<Record<string, unknown>>(
       `SELECT p.* ${baseFrom} ORDER BY ${orderBySql} LIMIT ${limitParam} OFFSET ${offsetParam}`,
       [...params, safePageSize, offset],
@@ -596,6 +599,7 @@ export async function filterPrograms(options: ProgramFilterOptions = {}): Promis
   });
 
   const sortMode = options.sort ?? "deadline_asc";
+  const todayIso = new Date().toISOString().slice(0, 10);
   filtered.sort((a, b) => {
     if (sortMode === "name_asc") {
       return a.university.name.localeCompare(b.university.name) || a.program.name.localeCompare(b.program.name);
@@ -612,9 +616,12 @@ export async function filterPrograms(options: ProgramFilterOptions = {}): Promis
         Number.MAX_SAFE_INTEGER;
       return sortMode === "tuition_asc" ? aUsd - bUsd : bUsd - aUsd;
     }
-    const ad = a.program.applicationDeadline ?? "9999-12-31";
-    const bd = b.program.applicationDeadline ?? "9999-12-31";
-    return ad.localeCompare(bd) || a.university.name.localeCompare(b.university.name);
+    const ad = a.program.applicationDeadline;
+    const bd = b.program.applicationDeadline;
+    const aBucket = ad ? (ad >= todayIso ? 0 : 2) : 1;
+    const bBucket = bd ? (bd >= todayIso ? 0 : 2) : 1;
+    if (aBucket !== bBucket) return aBucket - bBucket;
+    return (ad ?? "9999-12-31").localeCompare(bd ?? "9999-12-31") || a.university.name.localeCompare(b.university.name);
   });
 
   return filtered;

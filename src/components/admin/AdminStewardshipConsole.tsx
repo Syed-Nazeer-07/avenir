@@ -8,12 +8,14 @@ import {
   ExternalLink,
   Link2,
   Plus,
+  RefreshCw,
   ShieldAlert,
 } from "lucide-react";
 import { Badge, VerificationBadge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Input, NativeSelect, Textarea } from "@/components/ui/Input";
+import type { FxSyncRunRecord } from "@/lib/currency/sync";
 import type {
   AdminVerificationSummary,
   SourceLinkCheckItem,
@@ -31,14 +33,25 @@ export function AdminStewardshipConsole({
   initialStats,
   universities,
   initialPrograms,
+  initialRateDate = "2026-12-01",
+  initialFxSync = null,
 }: {
   initialStats: AdminVerificationSummary;
   universities: UniversityRecord[];
   initialPrograms: EnrichedProgram[];
+  initialRateDate?: string;
+  initialFxSync?: FxSyncRunRecord | null;
 }) {
   const [stats, setStats] = useState(initialStats);
   const [programs, setPrograms] = useState(initialPrograms);
   const [activeTab, setActiveTab] = useState<"stewardship" | "queue">("stewardship");
+  const [fxRateDate, setFxRateDate] = useState(initialRateDate);
+  const [fxStatus, setFxStatus] = useState<string | null>(
+    initialFxSync
+      ? `${initialFxSync.provider} (${initialFxSync.status})`
+      : null,
+  );
+  const [syncingFx, setSyncingFx] = useState(false);
 
   const [universityId, setUniversityId] = useState(universities[0]?.id ?? "");
   const [name, setName] = useState("");
@@ -150,6 +163,22 @@ export function AdminStewardshipConsole({
     }
   }
 
+  async function handleRefreshFxRates() {
+    setSyncingFx(true);
+    try {
+      const res = await fetch("/api/cron/exchange-rates", { method: "POST" });
+      const data = await res.json();
+      if (data.rateDate) setFxRateDate(data.rateDate);
+      setFxStatus(
+        data.ok
+          ? `Synced ${data.ratesUpdated} currencies from ${data.provider}`
+          : `Fallback retained (${data.error ?? "upstream unreachable"})`,
+      );
+    } finally {
+      setSyncingFx(false);
+    }
+  }
+
   async function handleMarkVerified(programId: string) {
     setVerifyingId(programId);
     try {
@@ -217,9 +246,20 @@ export function AdminStewardshipConsole({
                 activeTab === "queue" ? "bg-[#183D32] text-[#F7F6F2]" : "text-[#4A524E]"
               }`}
             >
-              Verification Queue ({report.missingDataQueue.length})
+              Verification Queue ({report.missingDataQueue.length + report.expiredDeadlines.length})
             </button>
           </div>
+
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            loading={syncingFx}
+            onClick={handleRefreshFxRates}
+          >
+            <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+            Refresh FX ({fxRateDate})
+          </Button>
 
           <Button type="button" variant="secondary" size="sm" onClick={handleExportJson}>
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
@@ -227,6 +267,12 @@ export function AdminStewardshipConsole({
           </Button>
         </div>
       </div>
+
+      {fxStatus ? (
+        <p className="rounded-md border border-[#E2DFD7] bg-[#FFFFFF] px-3.5 py-2 text-xs text-[#4A524E]">
+          Exchange rate feed: <strong className="text-[#171B19]">{fxStatus}</strong>
+        </p>
+      ) : null}
 
       {/* Metrics */}
       <div className="grid gap-4 sm:grid-cols-4">
@@ -265,7 +311,8 @@ export function AdminStewardshipConsole({
               </h3>
               <p className="text-xs text-[#4A524E]">
                 Duplicates: {report.duplicates.length} · Stale (&gt;180d):{" "}
-                {report.staleRecords.length} · Partial/missing fields:{" "}
+                {report.staleRecords.length} · Expired cutoffs:{" "}
+                {report.expiredDeadlines.length} · Partial/missing fields:{" "}
                 {report.missingDataQueue.length} · Invalid link syntax:{" "}
                 {report.invalidLinks.length}
               </p>
@@ -305,6 +352,42 @@ export function AdminStewardshipConsole({
               </div>
             </Card>
           ) : null}
+
+          <Card className="p-5 space-y-3">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#171B19]">
+              <ShieldAlert className="h-4 w-4 text-[#7E5514]" aria-hidden="true" />
+              <span>Expired Cycle Deadlines Requiring Rollover ({report.expiredDeadlines.length})</span>
+            </div>
+            <div className="max-h-[300px] overflow-y-auto divide-y divide-[#E2DFD7] text-xs">
+              {report.expiredDeadlines.slice(0, 40).map((item) => (
+                <div
+                  key={`${item.entityType}-${item.id}`}
+                  className="py-2.5 flex flex-wrap items-center justify-between gap-3"
+                >
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <Badge tone="partial" className="uppercase font-mono">
+                        {item.entityType}
+                      </Badge>
+                      <span className="font-semibold text-[#171B19]">{item.name}</span>
+                    </div>
+                    <p className="text-[#4A524E] mt-0.5">
+                      Cutoff {item.deadline} passed ({item.academicYear}) — review next cycle dates
+                    </p>
+                  </div>
+                  <a
+                    href={item.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[#183D32] hover:underline shrink-0"
+                  >
+                    Source
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                </div>
+              ))}
+            </div>
+          </Card>
 
           <Card className="p-5 space-y-3">
             <div className="flex items-center gap-2 text-sm font-semibold text-[#171B19]">

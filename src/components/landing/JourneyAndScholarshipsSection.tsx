@@ -7,7 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils/cn";
-import type { ScholarshipRecord } from "@/types/domain";
+import type { LandingScholarshipRow } from "@/components/landing/landing-types";
 
 export interface RoadmapPhasePreview {
   id: string;
@@ -32,7 +32,7 @@ export function JourneyAndScholarshipsSection({
   phases: RoadmapPhasePreview[];
   activePhase: RoadmapPhasePreview;
   onSelectPhase: (id: string) => void;
-  scholarships: ScholarshipRecord[];
+  scholarships: LandingScholarshipRow[];
   totalScholarships: number;
   scholarshipTab: "all" | "fully_funded" | "partially_funded" | "tuition_only";
   onScholarshipTabChange: (

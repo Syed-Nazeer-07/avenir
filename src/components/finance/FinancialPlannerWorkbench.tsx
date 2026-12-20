@@ -482,7 +482,7 @@ export function FinancialPlannerWorkbench({
                   className={`rounded px-2.5 py-1 font-medium transition-colors ${
                     costHorizon === "annual"
                       ? "bg-[#183D32] text-[#F7F6F2]"
-                      : "text-[#4A524E]"
+                      : "text-[#2F3733] hover:text-[#171B19]"
                   }`}
                 >
                   Year 1 Annual

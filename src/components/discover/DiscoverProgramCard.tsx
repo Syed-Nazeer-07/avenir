@@ -93,10 +93,12 @@ export function DiscoverProgramCard({
                     ? "text-[#9E342D]"
                     : deadline.urgency === "upcoming"
                       ? "text-[#7E5514]"
-                      : "text-[#171B19]"
+                      : deadline.urgency === "passed"
+                        ? "text-[#5B645F]"
+                        : "text-[#171B19]"
                 }`}
               >
-                {deadline.label}
+                {deadline.urgency === "passed" ? "Cycle closed · verify next" : deadline.label}
               </span>
               <span className="block text-[10px] text-[#5B645F] truncate">
                 {program.intakeTerms[0] ?? "See portal"}

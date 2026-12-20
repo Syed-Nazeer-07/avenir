@@ -82,7 +82,7 @@ export function DiscoverProgramTable({
                     </span>
                   </td>
                   <td className="px-4 py-3 text-xs tabular-nums text-[#434B47]">
-                    {deadline.label}
+                    {deadline.urgency === "passed" ? "Cycle closed · verify next" : deadline.label}
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex justify-end gap-1.5">

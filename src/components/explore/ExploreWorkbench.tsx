@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
@@ -60,6 +60,15 @@ export function ExploreWorkbench({
   const [viewMode, setViewMode] = useState<"map" | "grid" | "table">("map");
   const [mapEngine, setMapEngine] = useState<"leaflet" | "fallback">("leaflet");
   const [tileNotice, setTileNotice] = useState(false);
+
+  const handleTileWarning = useCallback(() => {
+    setTileNotice(true);
+  }, []);
+
+  const handleAutoFallback = useCallback(() => {
+    setTileNotice(true);
+    setMapEngine("fallback");
+  }, []);
 
   const [query, setQuery] = useState("");
   const [countryFilter, setCountryFilter] = useState("all");
@@ -349,19 +358,20 @@ export function ExploreWorkbench({
               <div className="flex items-center gap-2">
                 {tileNotice ? (
                   <span className="text-[#7E5514]">
-                    External map tiles throttled/offline — coordinate fallback available:
+                    External OpenStreetMap tiles unavailable — showing built-in WGS84 vector atlas:
                   </span>
                 ) : null}
                 <button
                   type="button"
-                  onClick={() =>
-                    setMapEngine((prev) => (prev === "leaflet" ? "fallback" : "leaflet"))
-                  }
+                  onClick={() => {
+                    if (mapEngine === "fallback") setTileNotice(false);
+                    setMapEngine((prev) => (prev === "leaflet" ? "fallback" : "leaflet"));
+                  }}
                   className="text-xs font-medium text-[#183D32] underline underline-offset-2"
                 >
                   {mapEngine === "leaflet"
                     ? "Switch to zero-tile vector map"
-                    : "Switch to interactive OpenStreetMap tiles"}
+                    : "Retry OpenStreetMap tiles"}
                 </button>
               </div>
             </div>
@@ -371,7 +381,8 @@ export function ExploreWorkbench({
                 points={mapPoints}
                 selectedUniversityId={selectedBundle?.university.id ?? null}
                 onSelectUniversity={setSelectedUniId}
-                onTileWarning={() => setTileNotice(true)}
+                onTileWarning={handleTileWarning}
+                onAutoFallback={handleAutoFallback}
               />
             ) : (
               <GeographicFallbackView
