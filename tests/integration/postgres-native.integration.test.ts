@@ -199,13 +199,9 @@ describe.skipIf(!nativePgUrl)("Native PostgreSQL pg.Pool TCP integration suite",
     expect((await getUserProfile(alice.id))?.gpaValue).toBe(9.1);
 
     // Concurrent writes across pg.Pool connections
-    const concurrentPrograms = [
-      "prog-eth-msc-cs",
-      "prog-tum-msc-cs",
-      "prog-epfl-msc-cs",
-      "prog-oxford-msc-acs",
-      "prog-cmu-mscs",
-    ];
+    const sampleBatch = await searchProgramsPaginated({}, 1, 5);
+    const concurrentPrograms = sampleBatch.items.map((entry) => entry.program.id);
+    expect(concurrentPrograms).toHaveLength(5);
     const concurrentShortlists = await Promise.all(
       concurrentPrograms.map((programId) =>
         upsertShortlistItem(alice.id, { programId, priority: "high", notes: `Concurrent ${programId}` }),
