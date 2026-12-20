@@ -9,7 +9,7 @@
 ## Key Capabilities & Product Modules
 
 ### Discovery, Mapping & Program Intelligence
-- **Editorial Landing Showcase (`/`)**: Decomposed RSC-to-DTO landing experience with `next/dynamic` code splitting below the fold, WebP hero optimization (`fetchPriority="high"`), sticky responsive navigation, accessible typeahead search (`role="listbox"`), 12 country spotlights, interactive multi-currency fee comparison preview (including `INR`), eligibility & cost examples, roadmap phase scrubber, scholarship ledger, and FAQ accordion (`prefers-reduced-motion` compliant).
+- **Editorial Landing Showcase (`/`)**: Server-Component landing architecture with isolated interactive client islands (`HeroSearchBar`, `CatalogPreviewSection`, `InteractiveComparisonSection`, `JourneyAndScholarshipsSection`, and `FaqAccordion`), WebP hero optimization (`fetchPriority="high"`), sticky responsive navigation, accessible typeahead search (`role="listbox"`), 12 country spotlights, multi-currency fee comparison preview (including `INR`), eligibility & cost examples, roadmap phase scrubber, scholarship ledger, and `prefers-reduced-motion` support.
 - **Server-Paginated Program Workbench (`/discover`)**: Modular filter sidebar and mobile drawer filtering across `12` destinations, cities, degree levels (`bachelor`, `master`, `phd`), disciplines, specializations, study format (`coursework` / `research` / `hybrid`), duration bounds, USD tuition ceilings, intakes, GPA/IELTS/TOEFL floors, GRE policy, scholarships, deadlines, and shortlist status — backed by SQL server-side pagination (`searchProgramsPaginated()`, `24` rows/page, sorting active upcoming deadlines first), Card Grid vs. Dense Table views, saved presets, and shareable filter URLs.
 - **Avenir Explore Geographic Discovery (`/explore`)**: Interactive university campus discovery powered by dynamically loaded Leaflet (`https://tile.openstreetmap.org`) over `50` verified institutional WGS84 coordinates, with **automatic tile-failure / timeout detection (`2.5s`)** that switches seamlessly to the built-in **zero-tile vector SVG world atlas** (`GeographicFallbackView`), Grid view, Table view, budget/degree filters, and one-click shortlisting & comparison launch.
 - **Individual Program Detail Pages (`/programs/[slug]`)**: Dedicated academic curriculum profiles separating department, admissions cycle, official format/duration, published academic & language prerequisites, GRE policy, active vs. expired cycle deadline labels (`Cycle closed · verify next`), linked scholarships, field-level source references (`fieldSources`), explicit unavailable-data notices, and inline eligibility checks.
@@ -38,9 +38,9 @@
 
 - **Study Destinations**: `12` verified national guides with grading scale and post-study work rules
 - **Universities**: `50` institutions enriched with verified WGS84 geographic coordinates and Wikimedia Commons photography (`64` licensed local images catalogued in `public/images/ATTRIBUTION.md`)
-- **Academic Programs**: `210` verified programs (`146` verified, `64` partial, `0` unverified) spanning Computer Science, AI, Machine Learning, Software Engineering, Cybersecurity, Data Science, and ECE (`bachelor`, `master`, `phd`) with departmental provenance, admissions cycles, and field-level source links
+- **Academic Programs**: `210` verified programs (`153` verified, `57` partial, `0` unverified) spanning Computer Science, AI, Machine Learning, Software Engineering, Cybersecurity, Data Science, and ECE (`bachelor`, `master`, `phd`) with departmental provenance, admissions cycles, and field-level source links
 - **Scholarships**: `64` unique verified funding opportunities separating `fully_funded`, `partially_funded`, and `tuition_only` awards
-- **Integrity Audit**: `0` duplicates, `0` invalid link syntaxes, `0` currency mismatches, `0` stale (`>180d`) records; `62` past cycle deadlines (`53` programs, `9` scholarships) sorted below active upcoming cycles (`deadline_asc`) and flagged in `/admin` for next-cycle rollover; `11/12` sampled links reachable (`1` HTTP 404 on `https://msande.stanford.edu/admissions/graduate/ms-admissions` flagged for steward review)
+- **Integrity Audit (`npm run catalogue:audit -- --check-links`)**: `0` duplicates, `0` invalid link syntaxes, `0` currency mismatches, `0` stale (`>180d`) records; `62` past cycle deadlines (`53` programs, `9` scholarships) sorted below active upcoming cycles (`deadline_asc`) and flagged in `/admin` for next-cycle rollover; **`448` unique URLs verified (`391` HTTP 2xx, `57` WAF HTTP 403, `0` HTTP 404/410, `0` DNS `ENOTFOUND`)**
 - **Currencies**: `10` supported currencies (`USD`, `EUR`, `GBP`, `CAD`, `CHF`, `AUD`, `SGD`, `SEK`, `JPY`, `INR`) anchored to `2026-12-01` seed rates and updatable via `/api/cron/exchange-rates`
 
 ---
@@ -51,7 +51,7 @@
 - **Unified Database Abstraction (`src/lib/db/adapter.ts`)**:
   - Single async `DbClient` powering all catalogue, user, workspace, notification, FX sync, admin, and security repositories across both **PostgreSQL (`pg.Pool` / `@electric-sql/pglite`)** and **SQLite (`node:sqlite`)**.
   - Fail-fast production guard (`src/lib/config/env.ts`): production server runtime requires `DATABASE_URL` and refuses silent fallback to SQLite unless `AVENIR_ALLOW_SQLITE_IN_PRODUCTION=true` is set explicitly.
-  - Forward migrations `0001`–`0007` under `supabase/migrations/` across `23` tables validated against PostgreSQL execution including Row-Level Security (`0002_rls_policies.sql`, `0007_notifications_and_fx_sync.sql`) and server-only `rate_limit_entries`.
+  - Forward migrations `0001`–`0008` under `supabase/migrations/` across `23` tables validated against PostgreSQL execution including Row-Level Security (`0002_rls_policies.sql`, `0007_notifications_and_fx_sync.sql`), forward catalogue remediation (`0008_catalogue_accuracy_and_urls.sql`), and server-only `rate_limit_entries`.
 - **Authentication, OAuth PKCE, CSRF & Cron Security**:
   - Same-origin CSRF check (`src/lib/security/csrf.ts` in `src/proxy.ts`) rejecting mismatched origins on mutating `/api/*` requests (`403`)
   - Strict `Content-Security-Policy` (`tile.openstreetmap.org`), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, and `Strict-Transport-Security`
@@ -100,28 +100,28 @@ For PostgreSQL / Supabase deployment, copy `.env.example` to `.env.local` and fo
 - **TypeScript (`npm run typecheck`)**: `0` errors
 - **ESLint (`npm run lint`)**: `0` errors, `0` warnings
 - **Unit & Database Integration Suite**:
-  - Local (`npm run test`): `34` passed (`8` suites passing: unit + SQLite + PGlite/RLS across `0001..0007`), `3` native-PG tests cleanly skipped when `AVENIR_NATIVE_PG_URL` is unset (host runs on `win32`/`arm64` without local Postgres).
-  - CI (`.github/workflows/ci.yml` on `ubuntu-latest` + `postgres:16-alpine`): runs `npm run typecheck`, `npm run lint`, `npm run catalogue:audit`, `npm run test`, **`npm run test:pg-native`** (all `23` tables, concurrent `pg.Pool` TCP writes, notifications, FX sync, transactions, and non-superuser RLS isolation), and `npm run build`.
-- **Playwright E2E & Accessibility (`npm run test:e2e`)**: `5/5` suites passing across all 6 viewports (`390x844` to `2560x1440`), `prefers-reduced-motion`, keyboard navigation, zero console/first-party HTTP errors, automatic `/explore` OSM tile-failure fallback, CSP/CSRF rejection, rate limiting, full authenticated student lifecycle (`Register` -> `Onboard` -> `Match` -> `Shortlist` -> `Applications` -> `Documents` -> `INR Finance` -> `Roadmap` digest alerts), Admin Verification Queue + Expired Deadlines, and Axe WCAG 2.1 AA audits across `9` public and authenticated routes.
-- **Measured Production Performance (`docs/perf-phase4-after.json`, Next.js `start`, isolated Cold context + 3-run Warm median)**:
+  - Local (`npm run test`): unit + SQLite + PGlite/RLS suites across `0001..0008` (`3` native-PG tests cleanly skipped locally when `AVENIR_NATIVE_PG_URL` is unset on hosts without local PostgreSQL).
+  - CI (`.github/workflows/ci.yml` on `ubuntu-latest` + `postgres:16-alpine`): runs `npm run typecheck`, `npm run lint`, `npm run catalogue:audit`, `npm run test`, **`npm run test:pg-native`** (all `23` tables, concurrent `pg.Pool` TCP writes, notifications, FX sync, transactions, and non-superuser RLS isolation across `0001..0008`), and `npm run build`.
+- **Playwright E2E & Accessibility (`npm run test:e2e`)**: `5/5` suites passing across all 6 viewports (`390x844` to `2560x1440`), `prefers-reduced-motion`, keyboard `Tab` focus traversal (`/`, `/compare`, `/discover`, `/auth`), mobile filter drawer + comparison scroll cue, zero console/first-party HTTP errors, automatic `/explore` OSM tile-failure fallback, CSP/CSRF rejection, rate limiting, full authenticated student lifecycle (`Register` -> `Onboard` -> `Match` -> `Shortlist` -> `Applications` -> `Documents` -> `INR Finance` -> `Roadmap` digest alerts), Admin Verification Queue + Expired Deadlines, and Axe WCAG 2.1 AA audits across `9` public and authenticated routes.
+- **Measured Production Performance (`docs/perf-phase5-after.json`, Next.js `start`, isolated Cold context + 3-run Warm median)**:
 
 | Route | Desktop Cold LCP | Desktop Warm Median LCP | Throttled Mobile Cold LCP (`390x844`, Fast 3G + 4x CPU) | Mobile Warm Median LCP | JS Transfer (KB) | Warm CLS |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `/` | `2024ms` | **`492ms`** | `2280ms` | `1092ms` | `603.3 KB` | `0` |
-| `/discover` | `636ms` | `400ms` | `1848ms` | `848ms` | `562.9 KB` | `0` |
-| `/explore` | `896ms` | `356ms` | — | — | `702.9 KB` | `0` |
-| `/compare` | `524ms` | `472ms` | — | — | `548.6 KB` | `0` |
-| `/programs/eth-msc-computer-science` | `608ms` | `288ms` | `1208ms` | `896ms` | `553.3 KB` | `0` |
-| `/dashboard` | `352ms` | `264ms` | `548ms` | `1024ms` | `508.3 KB` | `0` |
-| `/match` | `808ms` | `432ms` | — | — | `523.1 KB` | `0` |
+| `/` | `1876ms` | **`456ms`** | **`1772ms`** | **`564ms`** | `568.9 KB` | `0` |
+| `/discover` | `672ms` | `376ms` | `1732ms` | `1908ms` | `562.8 KB` | `0` |
+| `/explore` | `716ms` | `432ms` | — | — | `702.7 KB` | `0` |
+| `/compare` | `408ms` | `388ms` | — | — | `548.4 KB` | `0` |
+| `/programs/eth-msc-computer-science` | `380ms` | `264ms` | `1636ms` | `708ms` | `553.0 KB` | `0` |
+| `/dashboard` | `308ms` | `232ms` | `584ms` | `1160ms` | `508.1 KB` | `0` |
+| `/match` | `464ms` | `420ms` | — | — | `522.8 KB` | `0` |
 
-> `/` warm median LCP recovered from Phase 3's `2652ms` regression to **`492ms` (-81.4%)** after switching hero delivery to compact landing DTOs, WebP-first images, and `next/dynamic` below-the-fold code splitting.
+> `/` Client JS transfer dropped `-34.4 KB` (`603.3 KB` -> `568.9 KB`), Desktop cold LCP improved `2024ms` -> `1876ms` (`492ms` -> `456ms` warm), and Throttled Mobile `/` cold LCP improved `2280ms` -> `1772ms` (`1092ms` -> `564ms` warm, `-48.4%`) with `CLS = 0` after extracting Server Components on `/`.
 
 ---
 
 ## Known Limitations & External Deployment Prerequisites
 
-1. **External Cloud Provisioning**: Zero-config SQLite (`node:sqlite`), in-process PostgreSQL (`PGlite`), and GitHub Actions PostgreSQL 16 CI (`postgres:16-alpine`) are verified; live remote deployment to **Vercel**, **Supabase Cloud** (DB + Storage bucket), **Google Cloud OAuth 2.0**, and **SMTP email delivery** require supplying your own credentials ([docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
+1. **External Cloud Provisioning**: Zero-config SQLite (`node:sqlite`), in-process PostgreSQL (`PGlite`), and GitHub Actions PostgreSQL 16 CI (`postgres:16-alpine`) are verified; live remote deployment to **Vercel**, **Supabase Cloud** (DB + Storage bucket), **Google Cloud OAuth 2.0**, and **SMTP email delivery** require supplying your own credentials ([docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)). Note Vercel Hobby tier limits legacy `vercel.json` crons to daily schedules (`06:00 UTC` FX sync and `08:00 UTC` deadline notifications).
 2. **External Map Tile Availability**: `/explore` queries public OpenStreetMap tiles (`tile.openstreetmap.org`); offline or rate-limited networks trigger automatic switch-over (`2.5s` / tile error handler) to the built-in zero-tile WGS84 SVG atlas (`GeographicFallbackView`).
-3. **Past Cycle Rollovers & Live Links**: `62` records carry past 2025/2026 application cutoffs sorted below active intakes and surfaced in `/admin` for next-cycle date rollover; `1` sampled department page (`msande.stanford.edu/admissions/graduate/ms-admissions`) returned HTTP 404 during link verification and requires steward URL update.
+3. **Past Cycle Rollovers & WAF Links**: `62` records carry past 2025/2026 application cutoffs sorted below active intakes and surfaced in `/admin` for next-cycle date rollover; `57` official university/government domains apply Cloudflare/Akamai bot filtering (`HTTP 403` to headless probes) while remaining live for browsers, and all `448` unique URLs returned `0` `404`/`ENOTFOUND` errors.
 4. **Catalogue Coverage**: Expanding beyond `50` universities / `210` programs requires steward verification in `/admin` or canonical official feeds rather than unverified scraping ([docs/DATA_INTEGRITY.md](docs/DATA_INTEGRITY.md)).
