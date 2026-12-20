@@ -9,20 +9,20 @@
 ## Key Capabilities & Product Modules
 
 ### Discovery, Mapping & Program Intelligence
-- **Editorial Landing Showcase (`/`)**: Decomposed landing experience featuring sticky responsive navigation, accessible typeahead search (`role="listbox"`), 12 country spotlights, interactive multi-currency fee comparison preview (including `INR`), eligibility & cost examples, roadmap phase scrubber, scholarship ledger, and FAQ accordion (`prefers-reduced-motion` compliant).
-- **Server-Paginated Program Workbench (`/discover`)**: Modular filter sidebar and mobile drawer filtering across `12` destinations, cities, degree levels (`bachelor`, `master`, `phd`), disciplines, specializations, study format (`coursework` / `research` / `hybrid`), duration bounds, USD tuition ceilings, intakes, GPA/IELTS/TOEFL floors, GRE policy, scholarships, deadlines, and shortlist status — backed by SQL server-side pagination (`searchProgramsPaginated()`, `24` rows/page), Card Grid vs. Dense Table views, saved presets, and shareable filter URLs.
-- **Avenir Explore Geographic Discovery (`/explore`)**: Interactive university campus discovery powered by dynamically loaded Leaflet (`tile.openstreetmap.org`) over `50` verified institutional WGS84 coordinates, complete with an instant **zero-tile vector SVG world atlas** fallback (`GeographicFallbackView`), Grid view, Table view, budget/degree filters, and one-click shortlisting & comparison launch.
-- **Individual Program Detail Pages (`/programs/[slug]`)**: Dedicated academic curriculum profiles separating department, admissions cycle, official format/duration, published academic & language prerequisites, GRE policy, deadlines, linked scholarships, field-level source references (`fieldSources`), explicit unavailable-data notices, and inline eligibility checks.
+- **Editorial Landing Showcase (`/`)**: Decomposed RSC-to-DTO landing experience with `next/dynamic` code splitting below the fold, WebP hero optimization (`fetchPriority="high"`), sticky responsive navigation, accessible typeahead search (`role="listbox"`), 12 country spotlights, interactive multi-currency fee comparison preview (including `INR`), eligibility & cost examples, roadmap phase scrubber, scholarship ledger, and FAQ accordion (`prefers-reduced-motion` compliant).
+- **Server-Paginated Program Workbench (`/discover`)**: Modular filter sidebar and mobile drawer filtering across `12` destinations, cities, degree levels (`bachelor`, `master`, `phd`), disciplines, specializations, study format (`coursework` / `research` / `hybrid`), duration bounds, USD tuition ceilings, intakes, GPA/IELTS/TOEFL floors, GRE policy, scholarships, deadlines, and shortlist status — backed by SQL server-side pagination (`searchProgramsPaginated()`, `24` rows/page, sorting active upcoming deadlines first), Card Grid vs. Dense Table views, saved presets, and shareable filter URLs.
+- **Avenir Explore Geographic Discovery (`/explore`)**: Interactive university campus discovery powered by dynamically loaded Leaflet (`https://tile.openstreetmap.org`) over `50` verified institutional WGS84 coordinates, with **automatic tile-failure / timeout detection (`2.5s`)** that switches seamlessly to the built-in **zero-tile vector SVG world atlas** (`GeographicFallbackView`), Grid view, Table view, budget/degree filters, and one-click shortlisting & comparison launch.
+- **Individual Program Detail Pages (`/programs/[slug]`)**: Dedicated academic curriculum profiles separating department, admissions cycle, official format/duration, published academic & language prerequisites, GRE policy, active vs. expired cycle deadline labels (`Cycle closed · verify next`), linked scholarships, field-level source references (`fieldSources`), explicit unavailable-data notices, and inline eligibility checks.
 - **University & Country Guides (`/universities/[slug]`, `/destinations`, `/destinations/[slug]`)**: Institutional profiles and grading/work-visa summaries across **United States, United Kingdom, Canada, Germany, Switzerland, Australia, Netherlands, Singapore, Sweden, France, Japan, and Ireland**.
 
 ### Decision Engines & Student Workspace
 - **Avenir Match (`/match`)**: Explainable profile-to-program compatibility scoring across academic standing, language/GRE rules, budget alignment (`USD` / `INR`), preferred degree, specialization, target countries, intake, and experience. Compatibility scores strictly measure fit against published criteria — **never fabricated admission odds or guarantees**.
-- **Side-by-Side Comparison Engine (`/compare`)**: Compare 2–4 programs across `10` reference currencies (`USD`, `EUR`, `GBP`, `CAD`, `CHF`, `AUD`, `SGD`, `SEK`, `JPY`, `INR`) with dated FX disclosures (`2026-12-01`), difference highlighting, methodology warnings, and a lightweight custom SVG comparison chart (eliminating Recharts client bloat).
+- **Side-by-Side Comparison Engine (`/compare`)**: Compare 2–4 programs across `10` reference currencies (`USD`, `EUR`, `GBP`, `CAD`, `CHF`, `AUD`, `SGD`, `SEK`, `JPY`, `INR`) with dated FX disclosures and live Exchange Rate sync support, difference highlighting, methodology warnings, and a custom SVG comparison chart (zero Recharts dependency bloat).
 - **Explainable Eligibility (`/eligibility`)**: Rule-based status across `meets_minimum`, `partially_satisfied`, `does_not_meet`, and `insufficient_information` with grading-scale conversion caveats.
 - **Multi-Year Study-Abroad Cost Estimator (`/financial-planner`)**: Separates `Confirmed institutional tuition` from user-overrideable accommodation, food, transit, insurance, visa, initial travel, and contingency lines across **Year 1 Annual** vs. **Full Program Duration** (`programDurationMonths`), adds `INR` currency conversion, custom SVG cost chart, and multi-scenario comparison tables.
-- **Avenir Journey (`/roadmap`)**: Interactive 10-phase admissions timeline generated backwards from shortlisted deadlines, scholarship cutoffs, and application stages — with a monthly **Calendar view**, `.ics` calendar export, and configurable in-app / SMTP deadline reminder preferences.
-- **Shortlist, Applications & Private Document Vault (`/shortlist`, `/applications`, `/documents`)**: Custom shortlist categories & notes, 10-stage Kanban + List application tracker with per-application checklist tasks, and encrypted-access document storage (magic-byte inspection, 10 MB cap, private owner-only download authorization).
-- **Admin Data Stewardship & Verification Queue (`/admin`)**: Role-gated (`admin`) governance console with an automated integrity scanner (`auditCatalogueIntegrity()`), Verification Queue missing-data audit, one-click verification updates, SSRF-safe live HTTPS source checking, audit logs, and verified JSON export.
+- **Avenir Journey & Deadline Notifications (`/roadmap`, `/dashboard`)**: Interactive 10-phase admissions timeline generated backwards from shortlisted deadlines, scholarship cutoffs, and application stages — with monthly **Calendar view**, `.ics` export, persisted in-app notification delivery ledger (`notification_deliveries`, `dedupe_key` deduplication, `Mark read`), SMTP email digest delivery with exponential backoff (`2^(attempt-1)*15m`, max 3 attempts), and Vercel Cron support (`/api/cron/deadline-notifications`).
+- **Shortlist, Applications & Private Document Vault (`/shortlist`, `/applications`, `/documents`)**: Custom shortlist categories & notes, 10-stage Kanban + List application tracker with per-application checklist tasks, and private document storage (extension + MIME + magic-byte inspection, 10 MB cap, private owner-only download authorization).
+- **Admin Data Stewardship & Verification Queue (`/admin`)**: Role-gated (`app_metadata.role === "admin"`) governance console with an automated integrity scanner (`auditCatalogueIntegrity()`), Verification Queue missing-data audit, **Expired Cycle Deadlines Requiring Rollover** queue, manual `Refresh FX` sync trigger (`Frankfurter / ECB` + `Open ER-API` fallback), SSRF-safe live HTTPS source checking, audit logs, and verified JSON export.
 
 | Avenir Explore (Vector Atlas) | Program Detail (`/programs/[slug]`) |
 | :---: | :---: |
@@ -34,13 +34,14 @@
 
 ---
 
-## Verified Dataset Statistics
+## Verified Dataset Statistics (`npm run catalogue:audit`)
 
 - **Study Destinations**: `12` verified national guides with grading scale and post-study work rules
 - **Universities**: `50` institutions enriched with verified WGS84 geographic coordinates and Wikimedia Commons photography (`64` licensed local images catalogued in `public/images/ATTRIBUTION.md`)
-- **Academic Programs**: `210` verified programs spanning Computer Science, AI, Machine Learning, Software Engineering, Cybersecurity, Data Science, and ECE (`bachelor`, `master`, `phd`) with departmental provenance, admissions cycles, and field-level source links
+- **Academic Programs**: `210` verified programs (`146` verified, `64` partial, `0` unverified) spanning Computer Science, AI, Machine Learning, Software Engineering, Cybersecurity, Data Science, and ECE (`bachelor`, `master`, `phd`) with departmental provenance, admissions cycles, and field-level source links
 - **Scholarships**: `64` unique verified funding opportunities separating `fully_funded`, `partially_funded`, and `tuition_only` awards
-- **Currencies**: `10` supported currencies (`USD`, `EUR`, `GBP`, `CAD`, `CHF`, `AUD`, `SGD`, `SEK`, `JPY`, `INR`) anchored to explicit `2026-12-01` reference rates
+- **Integrity Audit**: `0` duplicates, `0` invalid link syntaxes, `0` currency mismatches, `0` stale (`>180d`) records; `62` past cycle deadlines (`53` programs, `9` scholarships) sorted below active upcoming cycles (`deadline_asc`) and flagged in `/admin` for next-cycle rollover; `11/12` sampled links reachable (`1` HTTP 404 on `https://msande.stanford.edu/admissions/graduate/ms-admissions` flagged for steward review)
+- **Currencies**: `10` supported currencies (`USD`, `EUR`, `GBP`, `CAD`, `CHF`, `AUD`, `SGD`, `SEK`, `JPY`, `INR`) anchored to `2026-12-01` seed rates and updatable via `/api/cron/exchange-rates`
 
 ---
 
@@ -48,14 +49,14 @@
 
 - **Framework**: Next.js `16.5.3` (App Router, Turbopack, React `19.3.1`), TypeScript `5` (`strict: true`), Tailwind CSS `4`, Zod `4`
 - **Unified Database Abstraction (`src/lib/db/adapter.ts`)**:
-  - Single async `DbClient` powering all catalogue, user, workspace, admin, and security repositories across both **PostgreSQL (`pg.Pool` / `@electric-sql/pglite`)** and **SQLite (`node:sqlite`)**.
+  - Single async `DbClient` powering all catalogue, user, workspace, notification, FX sync, admin, and security repositories across both **PostgreSQL (`pg.Pool` / `@electric-sql/pglite`)** and **SQLite (`node:sqlite`)**.
   - Fail-fast production guard (`src/lib/config/env.ts`): production server runtime requires `DATABASE_URL` and refuses silent fallback to SQLite unless `AVENIR_ALLOW_SQLITE_IN_PRODUCTION=true` is set explicitly.
-  - Migrations `0001`–`0006` under `supabase/migrations/` validated against real PostgreSQL execution including Row-Level Security policies (`0002_rls_policies.sql`) and distributed rate limiting (`rate_limit_entries`).
-- **Authentication, CSRF & Security Hardening**:
+  - Forward migrations `0001`–`0007` under `supabase/migrations/` across `23` tables validated against PostgreSQL execution including Row-Level Security (`0002_rls_policies.sql`, `0007_notifications_and_fx_sync.sql`) and server-only `rate_limit_entries`.
+- **Authentication, OAuth PKCE, CSRF & Cron Security**:
   - Same-origin CSRF check (`src/lib/security/csrf.ts` in `src/proxy.ts`) rejecting mismatched origins on mutating `/api/*` requests (`403`)
-  - Strict `Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, and `Strict-Transport-Security`
-  - Scrypt password hashing, single-use reset tokens, HMAC/SHA-256 session cookies (`>=32`-char secret required in production), Google OAuth (`/api/auth/google`, `/auth/callback`), and DB-backed sliding-window `429` rate limiting
-  - Demo accounts and dev reset URLs strictly disabled in real production runtime (`isProductionRuntime()`)
+  - Strict `Content-Security-Policy` (`tile.openstreetmap.org`), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, and `Strict-Transport-Security`
+  - Scrypt password hashing, single-use reset tokens, HMAC-SHA256 session cookies (`>=32`-char secret required in production) with prior-session rotation on login, server-controlled `app_metadata.role` admin checks (never `user_metadata.role`), RFC 7636 `S256` PKCE + `timingSafeEqual` OAuth state (`/api/auth/google`, `/auth/callback`), constant-time `CRON_SECRET` cron authorization, and DB-backed sliding-window `429` rate limiting
+  - Smooth client navigation (`router.replace` + `router.refresh`) without full-page reloads on login/registration, and strict demo-account lockout in production runtime (`isProductionRuntime()`)
 
 ---
 
@@ -82,34 +83,45 @@ For PostgreSQL / Supabase deployment, copy `.env.example` to `.env.local` and fo
 | Command | Purpose |
 | :--- | :--- |
 | `npm run dev` | Start Next.js development server |
-| `npm run build` | Compile optimized Next.js production bundle |
+| `npm run build` | Compile optimized Next.js production bundle (`49` routes) |
 | `npm run start` | Serve production build (requires `DATABASE_URL` or `AVENIR_ALLOW_SQLITE_IN_PRODUCTION=true`) |
 | `npm run typecheck` | Run TypeScript `tsc --noEmit` |
-| `npm run lint` | Run ESLint across workspace |
-| `npm run test` | Run Vitest unit + SQLite integration + real PostgreSQL (`PGlite` + RLS) integration suites |
-| `npm run test:e2e` | Run Playwright end-to-end, security, visual, and Axe WCAG 2.1 AA audits |
+| `npm run lint` | Run ESLint across workspace (`0` errors, `0` warnings) |
+| `npm run catalogue:audit` | Validate integrity counts, duplicates, link syntax, expired deadlines (`--check-links` for HTTP reachability) |
+| `npm run test` | Run Vitest unit + SQLite + PGlite/RLS suites (and native PG suite when `AVENIR_NATIVE_PG_URL` is set) |
+| `npm run test:pg-native` | Run `tests/integration/postgres-native.integration.test.ts` directly against PostgreSQL 16 TCP (`pg.Pool`) |
+| `npm run test:e2e` | Run Playwright end-to-end, security, visual, auto-fallback, keyboard nav, and Axe WCAG 2.1 AA audits |
 
 ---
 
 ## Verification & Performance Benchmarks
 
+- **Security Dependency Audit (`npm audit --audit-level=moderate`)**: `0` vulnerabilities across `513` packages
 - **TypeScript (`npm run typecheck`)**: `0` errors
-- **ESLint (`npm run lint`)**: `0` errors (`1` pre-existing warning on `window.location.assign` reload helper in `AuthWorkspace.tsx`)
-- **Unit & Database Integration Suite (`npm run test`)**: `8` test files, `31/31` tests passing (6 unit suites + real SQLite CRUD/ownership integration + real PostgreSQL `@electric-sql/pglite` migrations `0001..0006`, full repo CRUD, atomic rollback, CHECK constraints, distributed rate limits, and non-superuser PostgreSQL RLS isolation)
-- **Playwright E2E & Accessibility (`npm run test:e2e`)**: `5/5` suites passing across desktop, 2K (`2560x1440`), mobile (`390x844`), zero console/first-party network errors, CSP/CSRF rejection, rate limiting, full authenticated lifecycle, Admin Verification Queue, and Axe WCAG 2.1 AA audits across `9` public and authenticated routes
-- **Measured Browser Performance (`docs/perf-after.json` → `docs/perf-phase3-after.json`)**:
-  - **Comparison Engine JS Bundle (`/compare`)**: reduced from `982.4 KB` → **`548.5 KB`** (-44.2%) after replacing Recharts with custom SVG visualizations (`CLS: 0`, Desktop `LCP: 476ms`)
-  - **Desktop Discovery (`/discover`)**: `562.6 KB` JS, `LCP: 676ms`, `CLS: 0`
-  - **Program Detail (`/programs/eth-msc-computer-science`)**: `553.1 KB` JS, Desktop `LCP: 500ms` (`1852ms` under CDP Fast 3G + 4x CPU throttling), `CLS: 0`
-  - **Dashboard (`/dashboard`)**: `504.4 KB` JS, Desktop `LCP: 364ms` (`820ms` under CDP Fast 3G + 4x CPU throttling), `CLS: 0`
-  - **Avenir Explore (`/explore`)**: dynamically loads Leaflet (`702.3 KB` JS total), Desktop `LCP: 892ms`, `CLS: 0.0018`, with instant zero-tile SVG world atlas fallback
-- **CI Workflow**: `.github/workflows/ci.yml` executes `typecheck`, `lint`, `test`, and `build` automatically on push/PR.
+- **ESLint (`npm run lint`)**: `0` errors, `0` warnings
+- **Unit & Database Integration Suite**:
+  - Local (`npm run test`): `34` passed (`8` suites passing: unit + SQLite + PGlite/RLS across `0001..0007`), `3` native-PG tests cleanly skipped when `AVENIR_NATIVE_PG_URL` is unset (host runs on `win32`/`arm64` without local Postgres).
+  - CI (`.github/workflows/ci.yml` on `ubuntu-latest` + `postgres:16-alpine`): runs `npm run typecheck`, `npm run lint`, `npm run catalogue:audit`, `npm run test`, **`npm run test:pg-native`** (all `23` tables, concurrent `pg.Pool` TCP writes, notifications, FX sync, transactions, and non-superuser RLS isolation), and `npm run build`.
+- **Playwright E2E & Accessibility (`npm run test:e2e`)**: `5/5` suites passing across all 6 viewports (`390x844` to `2560x1440`), `prefers-reduced-motion`, keyboard navigation, zero console/first-party HTTP errors, automatic `/explore` OSM tile-failure fallback, CSP/CSRF rejection, rate limiting, full authenticated student lifecycle (`Register` -> `Onboard` -> `Match` -> `Shortlist` -> `Applications` -> `Documents` -> `INR Finance` -> `Roadmap` digest alerts), Admin Verification Queue + Expired Deadlines, and Axe WCAG 2.1 AA audits across `9` public and authenticated routes.
+- **Measured Production Performance (`docs/perf-phase4-after.json`, Next.js `start`, isolated Cold context + 3-run Warm median)**:
+
+| Route | Desktop Cold LCP | Desktop Warm Median LCP | Throttled Mobile Cold LCP (`390x844`, Fast 3G + 4x CPU) | Mobile Warm Median LCP | JS Transfer (KB) | Warm CLS |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `/` | `2024ms` | **`492ms`** | `2280ms` | `1092ms` | `603.3 KB` | `0` |
+| `/discover` | `636ms` | `400ms` | `1848ms` | `848ms` | `562.9 KB` | `0` |
+| `/explore` | `896ms` | `356ms` | — | — | `702.9 KB` | `0` |
+| `/compare` | `524ms` | `472ms` | — | — | `548.6 KB` | `0` |
+| `/programs/eth-msc-computer-science` | `608ms` | `288ms` | `1208ms` | `896ms` | `553.3 KB` | `0` |
+| `/dashboard` | `352ms` | `264ms` | `548ms` | `1024ms` | `508.3 KB` | `0` |
+| `/match` | `808ms` | `432ms` | — | — | `523.1 KB` | `0` |
+
+> `/` warm median LCP recovered from Phase 3's `2652ms` regression to **`492ms` (-81.4%)** after switching hero delivery to compact landing DTOs, WebP-first images, and `next/dynamic` below-the-fold code splitting.
 
 ---
 
 ## Known Limitations & External Deployment Prerequisites
 
-1. **External Cloud Provisioning**: Local SQLite and PostgreSQL (`@electric-sql/pglite` + RLS) execution are fully tested locally; live remote deployment to Vercel + Supabase/Neon, live Google OAuth 2.0 client secrets, and external SMTP delivery require configuring your own free-tier cloud credentials ([docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
-2. **External Map Tile Availability**: `/explore` queries public OpenStreetMap tiles (`tile.openstreetmap.org`); offline, corporate-firewalled, or rate-limited environments seamlessly switch to the built-in zero-tile WGS84 SVG atlas (`GeographicFallbackView`).
-3. **FX Snapshot Rates**: Currency conversions reference the dated `2026-12-01` reference table; live daily institutional exchange rates are not fetched from paid FX APIs.
+1. **External Cloud Provisioning**: Zero-config SQLite (`node:sqlite`), in-process PostgreSQL (`PGlite`), and GitHub Actions PostgreSQL 16 CI (`postgres:16-alpine`) are verified; live remote deployment to **Vercel**, **Supabase Cloud** (DB + Storage bucket), **Google Cloud OAuth 2.0**, and **SMTP email delivery** require supplying your own credentials ([docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
+2. **External Map Tile Availability**: `/explore` queries public OpenStreetMap tiles (`tile.openstreetmap.org`); offline or rate-limited networks trigger automatic switch-over (`2.5s` / tile error handler) to the built-in zero-tile WGS84 SVG atlas (`GeographicFallbackView`).
+3. **Past Cycle Rollovers & Live Links**: `62` records carry past 2025/2026 application cutoffs sorted below active intakes and surfaced in `/admin` for next-cycle date rollover; `1` sampled department page (`msande.stanford.edu/admissions/graduate/ms-admissions`) returned HTTP 404 during link verification and requires steward URL update.
 4. **Catalogue Coverage**: Expanding beyond `50` universities / `210` programs requires steward verification in `/admin` or canonical official feeds rather than unverified scraping ([docs/DATA_INTEGRITY.md](docs/DATA_INTEGRITY.md)).

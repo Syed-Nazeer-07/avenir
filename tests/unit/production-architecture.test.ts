@@ -150,6 +150,10 @@ describe("Production hardening, demo gating, rate limits, and migrations", () =>
       path.join(process.cwd(), "supabase", "migrations", "0006_phase3_features.sql"),
       "utf8",
     );
+    const phase4Sql = fs.readFileSync(
+      path.join(process.cwd(), "supabase", "migrations", "0007_notifications_and_fx_sync.sql"),
+      "utf8",
+    );
 
     expect(seedSql).toContain("INSERT INTO public.programs");
     expect(seedSql).toContain("uni-cmu");
@@ -162,5 +166,7 @@ describe("Production hardening, demo gating, rate limits, and migrations", () =>
     expect(phase3Sql).toContain("program_duration_months");
     expect(phase3Sql).toContain("field_sources");
     expect(phase3Sql).toContain("INR");
+    expect(phase4Sql).toContain("notification_deliveries");
+    expect(phase4Sql).toContain("fx_sync_runs");
   });
 });

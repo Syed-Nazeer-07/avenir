@@ -10,22 +10,24 @@ Every country (`12`), university (`50`), academic program (`210`), and scholarsh
 - `fieldSources` — field-level JSON provenance linking `tuition`, `eligibility`, `language`, and `deadlines` to sub-pages where applicable
 - `lastVerifiedDate` — explicit `YYYY-MM-DD` audit date
 - `academicYear` — applicable tuition/curriculum cohort year
-- `verificationStatus` — `verified`, `partial`, or `unverified`
+- `verificationStatus` — `verified` (`146` programs), `partial` (`64` programs), or `unverified` (`0` programs)
 - `feeCategory`, `currency`, & `studyFormat` — distinguishes international vs. EEA/EU tuition tiers, per-credit billing vs. flat annual tuition, tuition-free German/Swedish doctoral tracks, and `coursework` / `research` / `hybrid` study formats
 
-## 2. Handling Missing or Non-Comparable Data
+## 2. Handling Missing, Non-Comparable, or Expired Data
 
 - **Holistic Admissions**: Programs without rigid minimum 4.0 GPA cutoffs store `minGpa4Scale: null` with explicit prose rather than fabricated thresholds.
 - **Variable & Per-Credit Tuition**: Variable or per-credit billing models store `tuitionAnnualAmount: null` alongside the official billing formula in `tuitionNotes`.
-- **Rolling vs. Fixed Deadlines**: Rolling admissions store `applicationDeadline: null` and `applicationStatus: "rolling"`.
+- **Rolling vs. Past Cycle Deadlines**: Rolling admissions store `applicationDeadline: null` and `applicationStatus: "rolling"`. Records whose published `2025–2026`/`2026` cutoff precedes the current UTC date (`62` items: `53` programs, `9` scholarships) remain clearly marked `"Cycle closed · verify next"`, sort behind upcoming deadlines under `deadline_asc`, and appear in the `/admin` **Expired Cycle Deadlines Requiring Rollover** queue rather than silently masquerading as open deadlines.
 - **Grading Scales**: Non-4.0 scales (`10.0` CGPA, `100%`, UK Honours, German `1.0–5.0`) surface explicit methodological notes when normalized for 4.0-based comparisons.
 - **Living Costs vs. Confirmed Fees**: Fixed institutional tuition is clearly tagged `Confirmed institutional fee`; housing, food, transit, health cover, visa fees, and initial travel remain clearly marked `Estimated` and user-overrideable.
 
 ## 3. Stewardship & Automated Audit Pipeline
 
-- **Automated Integrity Scanner (`src/lib/catalogue/integrity.ts`)**: Surfaces duplicate slugs/program tuples, invalid URLs, stale records exceeding verification thresholds, and unpublished required attributes inside the `/admin` **Verification Queue** tab.
+- **CLI Integrity Audit (`npm run catalogue:audit` / `--check-links`)**: Executes `auditCatalogueIntegrity()` directly against `src/data/*.json` via `scripts/audit-catalogue.mjs`, confirming `12 / 50 / 210 / 64` counts, `0` duplicates, `0` invalid link syntaxes, `0` currency mismatches, `0` stale (`>180d`) records, `62` expired cycle deadlines flagged for rollover, and sampling official URL reachability (`11/12` reachable on sample run, flagging `https://msande.stanford.edu/admissions/graduate/ms-admissions` HTTP 404 for steward follow-up).
+- **Automated Admin Integrity Scanner (`src/lib/catalogue/integrity.ts`)**: Surfaces duplicate slugs/program tuples, invalid URLs, stale records, expired deadlines, and missing-data queues inside the `/admin` **Verification Queue** tab.
 - **Live HTTPS Source Checker (`GET /api/admin/catalogue?action=check_links`)**: Restricted to authenticated admins using `isPublicHttpsHostname()` SSRF filtering (blocking localhost/private IPv4 ranges) to sample official university source links.
-- **Verification Logging**: Steward reviews (`PATCH /api/admin/catalogue`) write timestamped entries into `audit_logs` and immediately clear cached catalogue entries.
+- **Live FX Rate Synchronization (`src/lib/currency/sync.ts`)**: Fetches `Frankfurter / ECB Reference Feed` with `Open ExchangeRate-API` fallback, validates all 10 currencies via Zod, updates `exchange_rates` + `fx_sync_runs` transactionally, and logs timestamped run results cleanly.
+- **Verification Logging**: Steward reviews (`PATCH /api/admin/catalogue`) write timestamped entries into `audit_logs` and immediately invalidate cached catalogue entries.
 
 ## 4. Media Licensing
 

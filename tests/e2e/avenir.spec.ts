@@ -114,6 +114,18 @@ test.describe("Avenir Phase 3 end-to-end verification", () => {
     expect(reducedOverflow).toBeLessThanOrEqual(2);
     await reducedCtx.close();
 
+    // Manual keyboard navigation check on landing page
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page.keyboard.press("Tab");
+    const firstFocusedTag = await page.evaluate(() => document.activeElement?.tagName ?? "");
+    expect(["A", "BUTTON", "INPUT"]).toContain(firstFocusedTag);
+    for (let i = 0; i < 12; i++) {
+      const activeName = await page.evaluate(() => document.activeElement?.getAttribute("type") || document.activeElement?.tagName);
+      if (activeName === "search") break;
+      await page.keyboard.press("Tab");
+    }
+
     // Live typeahead search & routing to /discover
     await page.setViewportSize({ width: 1440, height: 900 });
     const heroSearchInput = page.getByRole("searchbox", {
@@ -143,15 +155,20 @@ test.describe("Avenir Phase 3 end-to-end verification", () => {
       fullPage: false,
     });
 
-    // Avenir Explore (/explore): interactive Leaflet map, SVG fallback, Grid & Table views
+    // Avenir Explore (/explore): interactive Leaflet map, automatic tile-failure fallback, SVG, Grid & Table views
     await page.goto("/explore", { waitUntil: "load" });
     await page.waitForLoadState("networkidle", { timeout: 6000 }).catch(() => {});
-    await page.locator('[data-testid="leaflet-explore-map"]').waitFor({ state: "visible", timeout: 15_000 });
-    await page.screenshot({
-      path: path.join(SCREENSHOT_DIR, "11-explore-1440.png"),
-      fullPage: false,
-    });
-    await page.getByRole("button", { name: /Switch to zero-tile vector map/i }).click();
+    const mapOrFallback = page.locator(
+      '[data-testid="leaflet-explore-map"], [data-testid="svg-explore-fallback"]',
+    );
+    await mapOrFallback.first().waitFor({ state: "visible", timeout: 15_000 });
+    if (await page.locator('[data-testid="leaflet-explore-map"]').isVisible()) {
+      await page.screenshot({
+        path: path.join(SCREENSHOT_DIR, "11-explore-1440.png"),
+        fullPage: false,
+      });
+      await page.getByRole("button", { name: /Switch to zero-tile vector map/i }).click();
+    }
     await expect(page.locator('[data-testid="svg-explore-fallback"]')).toBeVisible();
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, "11b-explore-vector-1440.png"),
@@ -162,6 +179,16 @@ test.describe("Avenir Phase 3 end-to-end verification", () => {
     await viewGroup.getByRole("button", { name: "Table", exact: true }).click();
     await expect(page.locator("table")).toBeVisible();
     await viewGroup.getByRole("button", { name: "Map", exact: true }).click();
+
+    // Verify Explore automatically activates SVG atlas without manual click when OSM tiles fail
+    const offlineTilesCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const offlineExplorePage = await offlineTilesCtx.newPage();
+    await offlineExplorePage.route("**/*tile.openstreetmap.org/**", (route) => route.abort());
+    await offlineExplorePage.goto("http://127.0.0.1:3000/explore", { waitUntil: "load" });
+    await offlineExplorePage
+      .locator('[data-testid="svg-explore-fallback"]')
+      .waitFor({ state: "visible", timeout: 15_000 });
+    await offlineTilesCtx.close();
 
     // University profile detail page (university-wide vs program-specific separation)
     await page.goto("/universities/eth-zurich", { waitUntil: "networkidle" });
@@ -437,8 +464,21 @@ test.describe("Avenir Phase 3 end-to-end verification", () => {
     await roadmapModes.getByRole("button", { name: "Calendar", exact: true }).click();
     await expect(page.getByRole("button", { name: /Export \.ics/i })).toBeVisible();
     await roadmapModes.getByRole("button", { name: "Notifications", exact: true }).click();
+    await page.getByLabel("Alert lead window").selectOption("60");
     await page.getByRole("button", { name: /Save preferences/i }).click();
     await expect(page.getByText(/Deadline notification preferences saved/i)).toBeVisible();
+    const [notifyRes] = await Promise.all([
+      page.waitForResponse(
+        (res) => res.url().includes("/api/roadmap/notify") && res.request().method() === "POST",
+      ),
+      page.getByRole("button", { name: /Run digest check now/i }).click(),
+    ]);
+    expect(notifyRes.status()).toBe(200);
+    await expect(page.getByText(/Delivered Alert History/i)).toBeVisible();
+    const markReadBtn = page.getByRole("button", { name: /Mark read/i });
+    if ((await markReadBtn.count()) > 0) {
+      await markReadBtn.first().click();
+    }
 
     // Student blocked from admin RBAC
     await page.goto("/admin", { waitUntil: "networkidle" });
@@ -510,6 +550,7 @@ test.describe("Avenir Phase 3 end-to-end verification", () => {
 
     await page.goto("/admin", { waitUntil: "networkidle" });
     await expect(page.getByRole("heading", { name: /Verified Catalogue Governance/i })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Refresh FX/i })).toBeVisible();
 
     await page.getByLabel("Program title").fill("MSc in Quantum Engineering");
     await page
@@ -523,6 +564,7 @@ test.describe("Avenir Phase 3 end-to-end verification", () => {
 
     // Inspect Verification Queue tab and mark an entry verified
     await page.getByRole("button", { name: /Verification Queue/i }).click();
+    await expect(page.getByText(/Expired Cycle Deadlines Requiring Rollover/i)).toBeVisible();
     await expect(page.getByText(/Steward Verification & Missing-Data Queue/i)).toBeVisible();
     const [patchRes] = await Promise.all([
       page.waitForResponse(

@@ -8,9 +8,24 @@ on:
 
 jobs:
   verify:
-    name: Typecheck, Lint, Unit & Integration Tests, Production Build
+    name: Typecheck, Lint, Catalogue Audit, Tests (SQLite, PGlite, Native PG 16), Build
     runs-on: ubuntu-latest
     timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: avenir_ci_password
+          POSTGRES_DB: avenir_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d avenir_ci"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
 
     steps:
       - name: Check out repository
@@ -31,8 +46,16 @@ jobs:
       - name: ESLint check
         run: npm run lint
 
+      - name: Verified catalogue integrity audit
+        run: npm run catalogue:audit
+
       - name: Unit, SQLite & PostgreSQL (PGlite + RLS) integration tests
         run: npm run test
+
+      - name: Native PostgreSQL 16 pg.Pool TCP & RLS integration tests
+        env:
+          AVENIR_NATIVE_PG_URL: postgresql://postgres:avenir_ci_password@127.0.0.1:5432/avenir_ci?sslmode=disable
+        run: npm run test:pg-native
 
       - name: Production Next.js build
         run: npm run build
