@@ -112,12 +112,12 @@ export function ProfileSettingsForm({
 
   return (
     <form onSubmit={handleSubmit} className="max-w-4xl space-y-6">
-      <div className="border-b border-[#DEE4ED] pb-5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3555A8]">
+      <div className="border-b border-[#E2E2DF] pb-5">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#515151]">
           Student Record & Preferences
         </p>
-        <h2 className="mt-1 font-serif text-3xl text-[#111827]">Profile & Settings</h2>
-        <p className="mt-1 text-sm text-[#46546A]">
+        <h2 className="mt-1 font-serif text-3xl text-[#191919]">Profile & Settings</h2>
+        <p className="mt-1 text-sm text-[#494949]">
           Keep your grading scale, target intake, and test scores current to power honest eligibility rules.
         </p>
       </div>
@@ -137,7 +137,7 @@ export function ProfileSettingsForm({
 
         <TabsContent value="academic">
           <Card className="p-6 space-y-4">
-            <h3 className="text-base font-semibold text-[#111827]">Account & Academic Record</h3>
+            <h3 className="text-base font-semibold text-[#191919]">Account & Academic Record</h3>
             <div className="grid gap-4 sm:grid-cols-2">
               <Input
                 label="Full name"
@@ -186,7 +186,7 @@ export function ProfileSettingsForm({
 
         <TabsContent value="targets">
           <Card className="p-6 space-y-5">
-            <h3 className="text-base font-semibold text-[#111827]">Admissions Targets & Budget</h3>
+            <h3 className="text-base font-semibold text-[#191919]">Admissions Targets & Budget</h3>
             <div className="grid gap-4 sm:grid-cols-3">
               <NativeSelect
                 label="Preferred degree"
@@ -211,7 +211,7 @@ export function ProfileSettingsForm({
             </div>
 
             <div>
-              <p className="mb-2 text-xs font-medium text-[#46546A]">
+              <p className="mb-2 text-xs font-medium text-[#494949]">
                 Target destinations ({targetCountries.length} selected)
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -224,8 +224,8 @@ export function ProfileSettingsForm({
                       onClick={() => toggleCountry(c.slug)}
                       className={`flex items-center justify-between rounded-md border px-3 py-2 text-xs font-medium transition-colors ${
                         active
-                          ? "border-[#244FD1] bg-[#EDF2FF] text-[#244FD1]"
-                          : "border-[#DEE4ED] bg-[#FFFFFF] text-[#46546A] hover:border-[#C9D2E0]"
+                          ? "border-[#242424] bg-[#EBEBE8] text-[#242424]"
+                          : "border-[#E2E2DF] bg-[#FFFFFF] text-[#494949] hover:border-[#CDCDCA]"
                       }`}
                     >
                       <span>{c.name}</span>
@@ -240,7 +240,7 @@ export function ProfileSettingsForm({
 
         <TabsContent value="tests">
           <Card className="p-6 space-y-4">
-            <h3 className="text-base font-semibold text-[#111827]">Test Scores & Experience</h3>
+            <h3 className="text-base font-semibold text-[#191919]">Test Scores & Experience</h3>
             <div className="grid gap-4 sm:grid-cols-3">
               <Input
                 label="IELTS overall"
@@ -290,8 +290,8 @@ export function ProfileSettingsForm({
         </TabsContent>
       </Tabs>
 
-      <div className="flex items-center justify-between rounded-lg border border-[#DEE4ED] bg-[#FFFFFF] px-5 py-3.5">
-        <span className="text-xs text-[#5D6B80]">
+      <div className="flex items-center justify-between rounded-lg border border-[#E2E2DF] bg-[#FFFFFF] px-5 py-3.5">
+        <span className="text-xs text-[#626262]">
           Changes across all three tabs are saved together cleanly.
         </span>
         <Button type="submit" loading={saving}>

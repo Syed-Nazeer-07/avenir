@@ -1,4 +1,5 @@
 import React from "react";
+import { toDiscoverProgram } from "@/components/discover/discover-types";
 import { DiscoverWorkbench } from "@/components/discover/DiscoverWorkbench";
 import { WorkspaceOrPublicShell } from "@/components/layout/WorkspaceOrPublicShell";
 import { getCurrentUser } from "@/lib/auth/session";
@@ -8,15 +9,8 @@ import {
   getDistinctCities,
   getDistinctSubjects,
   getExchangeRates,
-  searchProgramsPaginated,
 } from "@/lib/db/repositories/catalogue";
 import { listSavedFilters, listShortlists } from "@/lib/db/repositories/workspace";
-
-function parseOptNum(raw: string | undefined): number | undefined {
-  if (!raw || raw.trim() === "") return undefined;
-  const n = Number(raw);
-  return Number.isNaN(n) ? undefined : n;
-}
 
 export default async function DiscoverPage({
   searchParams,
@@ -33,7 +27,7 @@ export default async function DiscoverPage({
     getExchangeRates(),
   ]);
 
-  const page = Math.max(1, Number(params.page ?? 1) || 1);
+  const page = Math.max(1, Math.floor(Number(params.page ?? 1)) || 1);
   const sort =
     (params.sort as
       | "deadline_asc"
@@ -42,39 +36,9 @@ export default async function DiscoverPage({
       | "duration_asc"
       | "name_asc") ?? "deadline_asc";
 
-  const [paginated, userExtras] = await Promise.all([
-    searchProgramsPaginated(
-      {
-        q: params.q,
-        country: params.country,
-        city: params.city,
-        degree: params.degree,
-        subject: params.subject,
-        specialization: params.specialization,
-        studyFormat: params.studyFormat,
-        minDurationMonths: parseOptNum(params.minDurationMonths),
-        maxDurationMonths: parseOptNum(params.maxDurationMonths),
-        minTuitionUsd: parseOptNum(params.minTuitionUsd),
-        maxTuitionUsd: parseOptNum(params.maxTuitionUsd),
-        intake: params.intake,
-        maxMinGpa: parseOptNum(params.maxMinGpa),
-        maxIelts: parseOptNum(params.maxIelts),
-        maxToefl: parseOptNum(params.maxToefl),
-        grePolicy: params.gre,
-        hasScholarship: params.scholarship === "true",
-        status: params.status,
-        maxDeadlineDate: params.maxDeadlineDate,
-        sort,
-      },
-      page,
-      24,
-    ),
-    user
-      ? Promise.all([listShortlists(user.id), listSavedFilters(user.id)])
-      : Promise.resolve([[], []] as const),
-  ]);
-
-  const [shortlists, savedFilters] = userExtras;
+  const [shortlists, savedFilters] = user
+    ? await Promise.all([listShortlists(user.id), listSavedFilters(user.id)])
+    : [[], []];
 
   return (
     <WorkspaceOrPublicShell
@@ -83,12 +47,11 @@ export default async function DiscoverPage({
       activePath="/discover"
     >
       <DiscoverWorkbench
+        key={JSON.stringify(params)}
         isAuthenticated={Boolean(user)}
-        initialPrograms={paginated.items}
-        initialTotal={paginated.total}
-        totalCatalogueCount={allPrograms.length}
-        initialPage={paginated.page}
-        initialTotalPages={paginated.totalPages}
+        catalogue={allPrograms.map(toDiscoverProgram)}
+        initialPage={page}
+        referenceDateIso={new Date().toISOString().slice(0, 10)}
         countries={countries}
         subjects={subjects}
         cities={cities}

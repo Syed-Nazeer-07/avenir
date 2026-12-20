@@ -15,7 +15,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="w-full space-y-1.5">
         {label ? (
-          <label htmlFor={inputId} className="block text-xs font-medium tracking-wide text-[#4C5A70]">
+          <label htmlFor={inputId} className="block text-xs font-medium tracking-wide text-[#505050]">
             {label}
           </label>
         ) : null}
@@ -25,11 +25,11 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           aria-invalid={error ? "true" : undefined}
           aria-describedby={error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined}
           className={cn(
-            "w-full h-10 rounded-md border bg-[#FFFFFF] px-3 text-sm text-[#111827] placeholder:text-[#5D6B80] transition-colors duration-150",
+            "w-full h-10 rounded-md border bg-[#FFFFFF] px-3 text-sm text-[#191919] placeholder:text-[#626262] transition-colors duration-150",
             error
               ? "border-[#9E342D] focus:border-[#9E342D]"
-              : "border-[#DEE4ED] hover:border-[#C9D2E0] focus:border-[#244FD1]",
-            "disabled:bg-[#EFF3F8] disabled:text-[#5D6B80] disabled:cursor-not-allowed",
+              : "border-[#E2E2DF] hover:border-[#CDCDCA] focus:border-[#242424]",
+            "disabled:bg-[#F0F0EE] disabled:text-[#626262] disabled:cursor-not-allowed",
             className,
           )}
           {...props}
@@ -39,7 +39,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             {error}
           </p>
         ) : hint ? (
-          <p id={`${inputId}-hint`} className="text-xs text-[#5D6B80]">
+          <p id={`${inputId}-hint`} className="text-xs text-[#626262]">
             {hint}
           </p>
         ) : null}
@@ -63,7 +63,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <div className="w-full space-y-1.5">
         {label ? (
-          <label htmlFor={inputId} className="block text-xs font-medium tracking-wide text-[#4C5A70]">
+          <label htmlFor={inputId} className="block text-xs font-medium tracking-wide text-[#505050]">
             {label}
           </label>
         ) : null}
@@ -72,10 +72,10 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           id={inputId}
           aria-invalid={error ? "true" : undefined}
           className={cn(
-            "w-full min-h-[88px] rounded-md border bg-[#FFFFFF] px-3 py-2.5 text-sm text-[#111827] placeholder:text-[#5D6B80] transition-colors duration-150",
+            "w-full min-h-[88px] rounded-md border bg-[#FFFFFF] px-3 py-2.5 text-sm text-[#191919] placeholder:text-[#626262] transition-colors duration-150",
             error
               ? "border-[#9E342D] focus:border-[#9E342D]"
-              : "border-[#DEE4ED] hover:border-[#C9D2E0] focus:border-[#244FD1]",
+              : "border-[#E2E2DF] hover:border-[#CDCDCA] focus:border-[#242424]",
             className,
           )}
           {...props}
@@ -83,7 +83,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         {error ? (
           <p className="text-xs text-[#9E342D]">{error}</p>
         ) : hint ? (
-          <p className="text-xs text-[#5D6B80]">{hint}</p>
+          <p className="text-xs text-[#626262]">{hint}</p>
         ) : null}
       </div>
     );
@@ -108,11 +108,11 @@ export const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProp
         id={selectId}
         aria-invalid={error ? "true" : undefined}
         className={cn(
-          "w-full h-10 rounded-md border bg-[#FFFFFF] px-3 text-sm text-[#111827] transition-colors duration-150",
+          "w-full h-10 rounded-md border bg-[#FFFFFF] px-3 text-sm text-[#191919] transition-colors duration-150",
           error
             ? "border-[#9E342D] focus:border-[#9E342D]"
-            : "border-[#DEE4ED] hover:border-[#C9D2E0] focus:border-[#244FD1]",
-          "disabled:bg-[#EFF3F8] disabled:text-[#5D6B80] disabled:cursor-not-allowed",
+            : "border-[#E2E2DF] hover:border-[#CDCDCA] focus:border-[#242424]",
+          "disabled:bg-[#F0F0EE] disabled:text-[#626262] disabled:cursor-not-allowed",
           className,
         )}
         {...props}
@@ -128,7 +128,7 @@ export const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProp
     return (
       <div className="w-full space-y-1.5">
         {label ? (
-          <label htmlFor={selectId} className="block text-xs font-medium tracking-wide text-[#4C5A70]">
+          <label htmlFor={selectId} className="block text-xs font-medium tracking-wide text-[#505050]">
             {label}
           </label>
         ) : null}
@@ -136,7 +136,7 @@ export const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProp
         {error ? (
           <p className="text-xs text-[#9E342D]">{error}</p>
         ) : hint ? (
-          <p className="text-xs text-[#5D6B80]">{hint}</p>
+          <p className="text-xs text-[#626262]">{hint}</p>
         ) : null}
       </div>
     );

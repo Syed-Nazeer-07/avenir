@@ -1,5 +1,6 @@
 import React from "react";
 import { notFound } from "next/navigation";
+import { after } from "next/server";
 import { WorkspaceOrPublicShell } from "@/components/layout/WorkspaceOrPublicShell";
 import { ProgramDetailView } from "@/components/programs/ProgramDetailView";
 import { getCurrentUser } from "@/lib/auth/session";
@@ -30,7 +31,7 @@ export default async function ProgramDetailPage({
   ]);
 
   if (user) {
-    await recordRecentlyViewed(user.id, entry.program.id);
+    after(async () => { await recordRecentlyViewed(user.id, entry.program.id); });
   }
 
   return (

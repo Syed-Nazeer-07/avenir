@@ -45,15 +45,16 @@ function getSeedScopeKey(driver: "postgres" | "sqlite"): string {
 }
 
 async function seedCatalogue(db: DbClient): Promise<void> {
-  const countRow = await db.queryOne<{ cnt: number | string }>(
-    "SELECT COUNT(*) AS cnt FROM countries",
+  const rates = Object.values(DEFAULT_EXCHANGE_RATES);
+  const currencies = rates.map((_, i) => `${i + 1}`).join(", ");
+  const state = await db.queryOne<{ cnt: number | string; version: string | null; rate_count: number | string }>(
+    `SELECT (SELECT COUNT(*) FROM countries) AS cnt,
+      (SELECT value FROM schema_meta WHERE key = 'catalogue_version') AS version,
+      (SELECT COUNT(*) FROM exchange_rates WHERE target_currency IN (${currencies})) AS rate_count`,
+    rates.map((r) => r.targetCurrency),
   );
-  const existingCountriesCount = toNumber(countRow?.cnt, 0);
-
-  const versionRow = await db.queryOne<{ value: string }>(
-    "SELECT value FROM schema_meta WHERE key = 'catalogue_version'",
-  );
-  const currentVersion = versionRow?.value;
+  const existingCountriesCount = toNumber(state?.cnt, 0);
+  const currentVersion = state?.version;
 
   if (existingCountriesCount === 0 || currentVersion !== CATALOGUE_VERSION) {
     await db.transaction(async (tx) => {
@@ -259,15 +260,13 @@ async function seedCatalogue(db: DbClient): Promise<void> {
     invalidateCatalogueCache();
   }
 
-  for (const r of Object.values(DEFAULT_EXCHANGE_RATES)) {
+  // Only initialize missing currencies; never overwrite rates refreshed by the cron job.
+  if (toNumber(state?.rate_count, 0) < rates.length) {
+    const tuples = rates.map((_, i) => `(${Array.from({ length: 5 }, (_, j) => `${i * 5 + j + 1}`).join(", ")})`);
     await db.execute(
       `INSERT INTO exchange_rates (target_currency, base_currency, rate_from_usd, rate_date, source_name)
-       VALUES ($1, $2, $3, $4, $5)
-       ON CONFLICT(target_currency) DO UPDATE SET
-         rate_from_usd = EXCLUDED.rate_from_usd,
-         rate_date = EXCLUDED.rate_date,
-         source_name = EXCLUDED.source_name`,
-      [r.targetCurrency, r.baseCurrency, r.rateFromUsd, r.rateDate, r.sourceName],
+       VALUES ${tuples.join(", ")} ON CONFLICT(target_currency) DO NOTHING`,
+      rates.flatMap((r) => [r.targetCurrency, r.baseCurrency, r.rateFromUsd, r.rateDate, r.sourceName]),
     );
   }
 }

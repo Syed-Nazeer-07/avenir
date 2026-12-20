@@ -44,7 +44,7 @@ export default async function DestinationDetailPage({
         <div>
           <Link
             href="/destinations"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4C5A70] hover:text-[#244FD1]"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#505050] hover:text-[#242424]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             All study destinations
@@ -52,7 +52,7 @@ export default async function DestinationDetailPage({
         </div>
 
         <div className="grid gap-6 lg:grid-cols-12 items-stretch">
-          <div className="lg:col-span-7 relative min-h-[260px] rounded-xl overflow-hidden border border-[#DEE4ED]">
+          <div className="lg:col-span-7 relative min-h-[260px] rounded-xl overflow-hidden border border-[#E2E2DF]">
             <Image
               src={country.heroImage}
               alt={`${country.name} academic destination`}
@@ -67,22 +67,22 @@ export default async function DestinationDetailPage({
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <VerificationBadge status={country.verificationStatus} />
-                <span className="font-mono text-xs text-[#5D6B80]">
+                <span className="font-mono text-xs text-[#626262]">
                   Verified {country.lastVerifiedDate}
                 </span>
               </div>
-              <h2 className="font-serif text-4xl text-[#111827]">{country.name}</h2>
-              <p className="text-sm leading-relaxed text-[#4C5A70]">{country.overview}</p>
+              <h2 className="font-serif text-4xl text-[#191919]">{country.name}</h2>
+              <p className="text-sm leading-relaxed text-[#505050]">{country.overview}</p>
             </div>
 
-            <div className="space-y-2 border-t border-[#DEE4ED] pt-4 text-xs">
+            <div className="space-y-2 border-t border-[#E2E2DF] pt-4 text-xs">
               <div className="flex justify-between">
-                <span className="text-[#5D6B80]">Local currency</span>
-                <span className="font-mono font-semibold text-[#111827]">{country.currency}</span>
+                <span className="text-[#626262]">Local currency</span>
+                <span className="font-mono font-semibold text-[#191919]">{country.currency}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#5D6B80]">Est. monthly living range</span>
-                <span className="font-mono text-[#111827]">
+                <span className="text-[#626262]">Est. monthly living range</span>
+                <span className="font-mono text-[#191919]">
                   {country.currency} {country.estimatedLivingMinMonthly.toLocaleString("en-US")}–
                   {country.estimatedLivingMaxMonthly.toLocaleString("en-US")}
                 </span>
@@ -92,7 +92,7 @@ export default async function DestinationDetailPage({
                   href={country.officialStudyPortalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-[#244FD1] hover:underline"
+                  className="inline-flex items-center gap-1 font-medium text-[#242424] hover:underline"
                 >
                   Official study portal
                   <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -101,7 +101,7 @@ export default async function DestinationDetailPage({
                   href={country.visaGuideUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-[#244FD1] hover:underline"
+                  className="inline-flex items-center gap-1 font-medium text-[#242424] hover:underline"
                 >
                   Official visa rules
                   <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -113,17 +113,17 @@ export default async function DestinationDetailPage({
 
         <div className="grid gap-5 md:grid-cols-3">
           <Card className="p-5 space-y-2">
-            <h3 className="text-sm font-semibold text-[#111827]">Grading & Evaluation</h3>
-            <p className="text-xs leading-relaxed text-[#4C5A70]">{country.gradingSystemSummary}</p>
+            <h3 className="text-sm font-semibold text-[#191919]">Grading & Evaluation</h3>
+            <p className="text-xs leading-relaxed text-[#505050]">{country.gradingSystemSummary}</p>
           </Card>
           <Card className="p-5 space-y-2">
-            <h3 className="text-sm font-semibold text-[#111827]">Post-Study Work Pathway</h3>
-            <p className="text-xs leading-relaxed text-[#4C5A70]">{country.postStudyWorkSummary}</p>
+            <h3 className="text-sm font-semibold text-[#191919]">Post-Study Work Pathway</h3>
+            <p className="text-xs leading-relaxed text-[#505050]">{country.postStudyWorkSummary}</p>
           </Card>
           <Card className="p-5 space-y-2">
-            <h3 className="text-sm font-semibold text-[#111827]">Living Cost Assumptions</h3>
-            <p className="text-xs leading-relaxed text-[#4C5A70]">{country.livingCostNotes}</p>
-            <p className="text-[11px] font-mono text-[#5D6B80] pt-1">
+            <h3 className="text-sm font-semibold text-[#191919]">Living Cost Assumptions</h3>
+            <p className="text-xs leading-relaxed text-[#505050]">{country.livingCostNotes}</p>
+            <p className="text-[11px] font-mono text-[#626262] pt-1">
               Source: {country.sourceOrganization}
             </p>
           </Card>
@@ -131,7 +131,7 @@ export default async function DestinationDetailPage({
 
         <section className="space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="font-serif text-2xl text-[#111827]">
+            <h3 className="font-serif text-2xl text-[#191919]">
               Verified institutions in {country.name}
             </h3>
             <Link href={`/discover?country=${country.slug}`}>
@@ -147,7 +147,7 @@ export default async function DestinationDetailPage({
               const uniPrograms = programs.filter((p) => p.university.id === uni.id);
               return (
                 <Card key={uni.id} className="overflow-hidden flex flex-col">
-                  <div className="relative aspect-[16/9] w-full bg-[#EFF3F8]">
+                  <div className="relative aspect-[16/9] w-full bg-[#F0F0EE]">
                     <Image
                       src={uni.heroImage}
                       alt={uni.name}
@@ -158,16 +158,16 @@ export default async function DestinationDetailPage({
                   </div>
                   <div className="p-5 space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-medium text-[#3555A8]">{uni.city}</span>
+                      <span className="text-xs font-medium text-[#515151]">{uni.city}</span>
                       <VerificationBadge status={uni.verificationStatus} />
                     </div>
-                    <h4 className="text-lg font-semibold text-[#111827]">
-                      <Link href={`/universities/${uni.slug}`} className="hover:text-[#244FD1]">
+                    <h4 className="text-lg font-semibold text-[#191919]">
+                      <Link href={`/universities/${uni.slug}`} className="hover:text-[#242424]">
                         {uni.name}
                       </Link>
                     </h4>
-                    <p className="text-xs text-[#4C5A70] leading-relaxed">{uni.overview}</p>
-                    <div className="pt-2 border-t border-[#DEE4ED] space-y-1.5">
+                    <p className="text-xs text-[#505050] leading-relaxed">{uni.overview}</p>
+                    <div className="pt-2 border-t border-[#E2E2DF] space-y-1.5">
                       {uniPrograms.map(({ program }) => (
                         <div
                           key={program.id}
@@ -175,11 +175,11 @@ export default async function DestinationDetailPage({
                         >
                           <Link
                             href={`/programs/${program.slug}`}
-                            className="text-[#244FD1] hover:underline truncate"
+                            className="text-[#242424] hover:underline truncate"
                           >
                             {program.name}
                           </Link>
-                          <span className="font-mono text-[#111827] shrink-0">
+                          <span className="font-mono text-[#191919] shrink-0">
                             {formatMoney(program.tuitionAnnualAmount, program.currency)}
                           </span>
                         </div>
@@ -194,7 +194,7 @@ export default async function DestinationDetailPage({
 
         {scholarships.length > 0 ? (
           <section className="space-y-4">
-            <h3 className="font-serif text-2xl text-[#111827]">
+            <h3 className="font-serif text-2xl text-[#191919]">
               Scholarships tenable in {country.name}
             </h3>
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -204,17 +204,17 @@ export default async function DestinationDetailPage({
                     <Badge tone={sch.fundingCoverage === "fully_funded" ? "verified" : "gold"}>
                       {sch.fundingCoverage.replace("_", " ")}
                     </Badge>
-                    <span className="font-mono text-[11px] text-[#5D6B80]">
+                    <span className="font-mono text-[11px] text-[#626262]">
                       {sch.deadline ?? "Check cycle"}
                     </span>
                   </div>
-                  <h4 className="text-sm font-semibold text-[#111827]">{sch.name}</h4>
-                  <p className="text-xs text-[#4C5A70] leading-relaxed">{sch.amountSummary}</p>
+                  <h4 className="text-sm font-semibold text-[#191919]">{sch.name}</h4>
+                  <p className="text-xs text-[#505050] leading-relaxed">{sch.amountSummary}</p>
                   <a
                     href={sch.sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[#244FD1] hover:underline pt-1"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#242424] hover:underline pt-1"
                   >
                     Official instructions
                     <ArrowUpRight className="h-3 w-3" aria-hidden="true" />

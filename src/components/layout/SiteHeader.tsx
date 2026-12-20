@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { AvenirLogo } from "@/components/brand/AvenirLogo";
@@ -14,15 +14,7 @@ export function SiteHeader({
   user: { id: string; fullName: string; role: string } | null;
   activePath?: string;
 }) {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const navItems = [
     { label: "Discover", href: "/discover" },
@@ -33,20 +25,13 @@ export function SiteHeader({
   ];
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-40 w-full transition-all duration-200",
-        scrolled
-          ? "border-b border-[#DEE4ED] bg-[#FFFFFF]/94 backdrop-blur-md shadow-[0_1px_6px_rgba(17,24,39,0.03)]"
-          : "border-b border-[#DEE4ED]/50 bg-[#FFFFFF]/88 backdrop-blur-xs",
-      )}
-    >
-      <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+    <header className="sticky top-0 z-40 w-full border-b border-[#E2E2DF] bg-white">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
         <Link href="/" aria-label="Avenir home" className="shrink-0">
           <AvenirLogo size="md" />
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6">
           {navItems.map((item) => {
             const isActive =
               item.href !== "/#journey" &&
@@ -57,14 +42,14 @@ export function SiteHeader({
                 href={item.href}
                 className={cn(
                   "relative py-1 text-sm font-medium transition-colors",
-                  isActive ? "text-[#244FD1]" : "text-[#46546A] hover:text-[#111827]",
+                  isActive ? "text-[#242424]" : "text-[#494949] hover:text-[#191919]",
                 )}
               >
                 {item.label}
                 {isActive ? (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-[2px] h-[2px] rounded-full bg-[#244FD1]"
+                    className="absolute inset-x-0 -bottom-[2px] h-[2px] rounded-full bg-[#242424]"
                   />
                 ) : null}
               </Link>
@@ -81,7 +66,7 @@ export function SiteHeader({
             <>
               <Link
                 href="/auth"
-                className="px-3 py-2 text-sm font-medium text-[#111827] hover:text-[#244FD1] transition-colors"
+                className="px-3 py-2 text-sm font-medium text-[#191919] hover:text-[#242424] transition-colors"
               >
                 Sign in
               </Link>
@@ -97,27 +82,27 @@ export function SiteHeader({
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="lg:hidden rounded-md p-2 text-[#111827] hover:bg-[#EFF3F8]"
+          className="lg:hidden rounded-md p-2 text-[#191919] hover:bg-[#F0F0EE]"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {mobileOpen ? (
-        <div className="lg:hidden border-t border-[#DEE4ED] bg-[#F7F9FC] px-5 py-4 space-y-3">
+        <div className="lg:hidden border-t border-[#E2E2DF] bg-[#F7F7F5] px-5 py-4 space-y-3">
           <nav aria-label="Mobile navigation" className="flex flex-col space-y-1.5">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-md px-2.5 py-2 text-sm font-medium text-[#111827] hover:bg-[#EFF3F8]"
+                className="rounded-md px-2.5 py-2 text-sm font-medium text-[#191919] hover:bg-[#F0F0EE]"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
-          <div className="flex flex-col gap-2 pt-3 border-t border-[#DEE4ED]">
+          <div className="flex flex-col gap-2 pt-3 border-t border-[#E2E2DF]">
             {user ? (
               <Link href="/dashboard" onClick={() => setMobileOpen(false)}>
                 <Button className="w-full">Open workspace</Button>

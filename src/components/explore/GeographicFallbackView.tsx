@@ -51,14 +51,14 @@ export function GeographicFallbackView({
   return (
     <div
       data-testid="svg-explore-fallback"
-      className="rounded-lg border border-[#DEE4ED] bg-[#F7F9FC] p-4 space-y-3"
+      className="rounded-lg border border-[#E2E2DF] bg-[#F7F7F5] p-4 space-y-3"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#4C5A70]">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#505050]">
         <span>
           Coordinate projection grid ({points.length} institutions plotted by verified WGS84
           latitude &amp; longitude)
         </span>
-        <span className="font-mono text-[11px] text-[#5D6B80]">
+        <span className="font-mono text-[11px] text-[#626262]">
           Zero external tile dependency
         </span>
       </div>
@@ -67,7 +67,7 @@ export function GeographicFallbackView({
         viewBox="0 0 960 460"
         role="img"
         aria-label="Global coordinate map of verified universities"
-        className="w-full h-auto rounded-md border border-[#DEE4ED] bg-[#FFFFFF]"
+        className="w-full h-auto rounded-md border border-[#E2E2DF] bg-[#FFFFFF]"
       >
         {/* Equator & meridian graticule */}
         {[-120, -60, 0, 60, 120].map((lon) => (
@@ -77,7 +77,7 @@ export function GeographicFallbackView({
             x2={projectX(lon)}
             y1={0}
             y2={460}
-            stroke="#EFF3F8"
+            stroke="#F0F0EE"
             strokeWidth="1"
           />
         ))}
@@ -88,7 +88,7 @@ export function GeographicFallbackView({
             x2={960}
             y1={projectY(lat)}
             y2={projectY(lat)}
-            stroke={lat === 0 ? "#DEE4ED" : "#EFF3F8"}
+            stroke={lat === 0 ? "#E2E2DF" : "#F0F0EE"}
             strokeWidth="1"
           />
         ))}
@@ -121,14 +121,14 @@ export function GeographicFallbackView({
                 width={w}
                 height={h}
                 rx={8}
-                fill="#F7F9FC"
+                fill="#F7F7F5"
                 fillOpacity="0.65"
-                stroke="#DEE4ED"
+                stroke="#E2E2DF"
               />
               <text
                 x={x + 10}
                 y={y + 18}
-                fill="#3555A8"
+                fill="#515151"
                 fontSize="11"
                 fontWeight="600"
                 letterSpacing="0.06em"
@@ -160,13 +160,13 @@ export function GeographicFallbackView({
               }}
             >
               {isSelected ? (
-                <circle cx={cx} cy={cy} r={11} fill="#A4B8F4" fillOpacity="0.35" />
+                <circle cx={cx} cy={cy} r={11} fill="#D0D0CC" fillOpacity="0.35" />
               ) : null}
               <circle
                 cx={cx}
                 cy={cy}
                 r={isSelected ? 6.5 : 4.8}
-                fill={isSelected ? "#A4B8F4" : "#244FD1"}
+                fill={isSelected ? "#D0D0CC" : "#242424"}
                 stroke="#FFFFFF"
                 strokeWidth="1.5"
               >

@@ -9,5 +9,8 @@
       "path": "/api/cron/deadline-notifications",
       "schedule": "0 8 * * *"
     }
+  ],
+  "regions": [
+    "bom1"
   ]
 }

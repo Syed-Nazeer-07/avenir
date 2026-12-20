@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -24,12 +24,13 @@ import { DiscoverProgramTable } from "@/components/discover/DiscoverProgramTable
 import {
   buildDiscoverSearchParams,
   DEFAULT_DISCOVER_FILTERS,
+  filterDiscoverPrograms,
+  type DiscoverProgram,
   type DiscoverFilterState,
 } from "@/components/discover/discover-types";
 import { Button } from "@/components/ui/Button";
 import { Card, EmptyState } from "@/components/ui/Card";
 import { NativeSelect } from "@/components/ui/Input";
-import type { EnrichedProgram } from "@/lib/db/repositories/catalogue";
 import { cn } from "@/lib/utils/cn";
 import type {
   CountryRecord,
@@ -43,11 +44,9 @@ const PAGE_SIZE = 24;
 
 export function DiscoverWorkbench({
   isAuthenticated,
-  initialPrograms,
-  initialTotal = initialPrograms.length,
-  totalCatalogueCount = initialTotal,
+  catalogue,
   initialPage = 1,
-  initialTotalPages = 1,
+  referenceDateIso,
   countries,
   subjects,
   cities,
@@ -57,11 +56,9 @@ export function DiscoverWorkbench({
   initialSavedFilters,
 }: {
   isAuthenticated: boolean;
-  initialPrograms: EnrichedProgram[];
-  initialTotal?: number;
-  totalCatalogueCount?: number;
+  catalogue: DiscoverProgram[];
   initialPage?: number;
-  initialTotalPages?: number;
+  referenceDateIso: string;
   countries: CountryRecord[];
   subjects: string[];
   cities: string[];
@@ -76,11 +73,13 @@ export function DiscoverWorkbench({
     ...initialFilters,
   });
 
-  const [items, setItems] = useState<EnrichedProgram[]>(initialPrograms);
-  const [totalMatches, setTotalMatches] = useState<number>(initialTotal);
-  const [page, setPage] = useState<number>(initialPage);
-  const [totalPages, setTotalPages] = useState<number>(initialTotalPages);
-  const [loadingResults, setLoadingResults] = useState(false);
+  const [page, setPage] = useState(initialPage);
+  const matching = useMemo(() => filterDiscoverPrograms(catalogue, filters, rates, referenceDateIso), [catalogue, filters, rates, referenceDateIso]);
+  const totalMatches = matching.length;
+  const totalCatalogueCount = catalogue.length;
+  const totalPages = Math.max(1, Math.ceil(totalMatches / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const items = matching.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
 
   const [displayCurrency, setDisplayCurrency] = useState<"ORIGINAL" | CurrencyCode>("ORIGINAL");
   const [viewMode, setViewMode] = useState<"cards" | "table">("cards");
@@ -92,8 +91,6 @@ export function DiscoverWorkbench({
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [copiedLink, setCopiedLink] = useState(false);
   const [busyShortlistId, setBusyShortlistId] = useState<string | null>(null);
-
-  const isFirstRender = useRef(true);
 
   const shortlistByProgramId = useMemo(
     () => new Map(shortlists.map((item) => [item.programId, item])),
@@ -129,48 +126,9 @@ export function DiscoverWorkbench({
   }, [filters]);
 
   useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
-
-    const qs = buildDiscoverSearchParams(filters, page);
-    const browserUrl = qs ? `/discover?${qs}` : "/discover";
-    window.history.replaceState(null, "", browserUrl);
-
-    const controller = new AbortController();
-    const timer = setTimeout(async () => {
-      setLoadingResults(true);
-      try {
-        const apiQs = new URLSearchParams(qs);
-        apiQs.set("pageSize", String(PAGE_SIZE));
-        const res = await fetch(`/api/programs?${apiQs.toString()}`, {
-          signal: controller.signal,
-        });
-        if (!res.ok) return;
-        const data = (await res.json()) as {
-          items: EnrichedProgram[];
-          total: number;
-          page: number;
-          totalPages: number;
-        };
-        setItems(data.items);
-        setTotalMatches(data.total);
-        setTotalPages(data.totalPages);
-      } catch (err) {
-        if ((err as Error).name !== "AbortError") {
-          // keep previous visible results on transient error
-        }
-      } finally {
-        setLoadingResults(false);
-      }
-    }, 120);
-
-    return () => {
-      controller.abort();
-      clearTimeout(timer);
-    };
-  }, [filters, page]);
+    const qs = buildDiscoverSearchParams(filters, safePage);
+    window.history.replaceState(null, "", qs ? `/discover?${qs}` : "/discover");
+  }, [filters, safePage]);
 
   function updateFilter<K extends keyof DiscoverFilterState>(
     key: K,
@@ -225,7 +183,7 @@ export function DiscoverWorkbench({
   }
 
   async function handleCopyShareLink() {
-    const qs = buildDiscoverSearchParams(filters, page);
+    const qs = buildDiscoverSearchParams(filters, safePage);
     const shareUrl = `${window.location.origin}/discover${qs ? `?${qs}` : ""}`;
     try {
       await navigator.clipboard.writeText(shareUrl);
@@ -283,27 +241,22 @@ export function DiscoverWorkbench({
     onReset: resetFilters,
   };
 
-  const safePage = Math.min(page, Math.max(1, totalPages));
-
   return (
     <div className="space-y-6 pb-20">
       {/* Header & View Toggle */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#DEE4ED] pb-5">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#E2E2DF] pb-5">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3555A8]">
-            Verified Catalogue Workbench
-          </p>
-          <h2 className="mt-1 font-serif text-3xl sm:text-4xl text-[#111827]">
-            Discover universities &amp; programs
+          <h2 className="mt-1 font-serif text-3xl sm:text-4xl text-[#191919]">
+            Explore programs
           </h2>
-          <p className="mt-1 text-sm text-[#46546A]">
+          <p className="mt-1 text-sm text-[#494949]">
             {totalMatches} of {totalCatalogueCount} programs matching across {countries.length}{" "}
             study destinations.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-md border border-[#DEE4ED] bg-[#FFFFFF] p-0.5">
+          <div className="inline-flex rounded-md border border-[#E2E2DF] bg-[#FFFFFF] p-0.5">
             <button
               type="button"
               onClick={() => setViewMode("cards")}
@@ -312,8 +265,8 @@ export function DiscoverWorkbench({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded px-2.5 py-1.5 text-xs font-medium transition-colors",
                 viewMode === "cards"
-                  ? "bg-[#244FD1] text-[#F7F9FC]"
-                  : "text-[#46546A] hover:text-[#111827]",
+                  ? "bg-[#242424] text-[#F7F7F5]"
+                  : "text-[#494949] hover:text-[#191919]",
               )}
             >
               <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
@@ -327,8 +280,8 @@ export function DiscoverWorkbench({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded px-2.5 py-1.5 text-xs font-medium transition-colors",
                 viewMode === "table"
-                  ? "bg-[#244FD1] text-[#F7F9FC]"
-                  : "text-[#46546A] hover:text-[#111827]",
+                  ? "bg-[#242424] text-[#F7F7F5]"
+                  : "text-[#494949] hover:text-[#191919]",
               )}
             >
               <List className="h-3.5 w-3.5" aria-hidden="true" />
@@ -360,7 +313,7 @@ export function DiscoverWorkbench({
       <div className="flex flex-col xl:flex-row gap-6 items-start">
         <aside
           aria-label="Catalogue filters"
-          className="hidden xl:block w-72 shrink-0 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-lg border border-[#DEE4ED] bg-[#FFFFFF] p-5"
+          className="hidden xl:block w-72 shrink-0 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-lg border border-[#E2E2DF] bg-[#FFFFFF] p-5"
         >
           <DiscoverFilterSidebar {...sidebarProps} />
         </aside>
@@ -368,18 +321,18 @@ export function DiscoverWorkbench({
         {mobileDrawerOpen ? (
           <div className="fixed inset-0 z-50 xl:hidden flex">
             <div
-              className="fixed inset-0 bg-[#111827]/40"
+              className="fixed inset-0 bg-[#191919]/40"
               onClick={() => setMobileDrawerOpen(false)}
               aria-hidden="true"
             />
-            <aside className="relative z-10 w-80 max-w-[88vw] h-full overflow-y-auto bg-[#FFFFFF] border-r border-[#DEE4ED] p-5">
+            <aside className="relative z-10 w-80 max-w-[88vw] h-full overflow-y-auto bg-[#FFFFFF] border-r border-[#E2E2DF] p-5">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-sm font-semibold text-[#111827]">Filters</span>
+                <span className="text-sm font-semibold text-[#191919]">Filters</span>
                 <button
                   type="button"
                   aria-label="Close filters"
                   onClick={() => setMobileDrawerOpen(false)}
-                  className="rounded p-1.5 text-[#46546A] hover:bg-[#EFF3F8]"
+                  className="rounded p-1.5 text-[#494949] hover:bg-[#F0F0EE]"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -395,7 +348,7 @@ export function DiscoverWorkbench({
             <div className="grid gap-3 md:grid-cols-12 items-end">
               <div className="md:col-span-5 relative flex items-center">
                 <Search
-                  className="h-4 w-4 text-[#5D6B80] absolute left-3 pointer-events-none"
+                  className="h-4 w-4 text-[#626262] absolute left-3 pointer-events-none"
                   aria-hidden="true"
                 />
                 <input
@@ -404,7 +357,7 @@ export function DiscoverWorkbench({
                   placeholder="Search ETH Zurich, ML, Cybersecurity..."
                   value={filters.q}
                   onChange={(e) => updateFilter("q", e.target.value)}
-                  className="h-10 w-full rounded-md border border-[#C9D2E0] bg-[#FFFFFF] pl-9 pr-3 text-sm text-[#111827] placeholder:text-[#5D6B80] focus:border-[#244FD1]"
+                  className="h-10 w-full rounded-md border border-[#CDCDCA] bg-[#FFFFFF] pl-9 pr-3 text-sm text-[#191919] placeholder:text-[#626262] focus:border-[#242424]"
                 />
               </div>
 
@@ -460,21 +413,21 @@ export function DiscoverWorkbench({
             </div>
 
             {isAuthenticated ? (
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DEE4ED] pt-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E2DF] pt-3">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[11px] font-medium text-[#5D6B80]">Saved views:</span>
+                  <span className="text-[11px] font-medium text-[#626262]">Saved views:</span>
                   {savedFilters.length === 0 ? (
-                    <span className="text-[11px] text-[#5D6B80]">None yet</span>
+                    <span className="text-[11px] text-[#626262]">None yet</span>
                   ) : (
                     savedFilters.map((sf) => (
                       <span
                         key={sf.id}
-                        className="inline-flex items-center gap-1 rounded border border-[#DEE4ED] bg-[#F7F9FC] pl-2.5 pr-1 py-0.5 text-xs"
+                        className="inline-flex items-center gap-1 rounded border border-[#E2E2DF] bg-[#F7F7F5] pl-2.5 pr-1 py-0.5 text-xs"
                       >
                         <button
                           type="button"
                           onClick={() => applySavedFilter(sf)}
-                          className="font-medium text-[#244FD1] hover:underline"
+                          className="font-medium text-[#242424] hover:underline"
                         >
                           {sf.name}
                         </button>
@@ -482,7 +435,7 @@ export function DiscoverWorkbench({
                           type="button"
                           aria-label={`Delete saved filter ${sf.name}`}
                           onClick={() => handleDeleteSavedFilter(sf.id)}
-                          className="rounded p-0.5 text-[#5D6B80] hover:text-[#9E342D]"
+                          className="rounded p-0.5 text-[#626262] hover:text-[#9E342D]"
                         >
                           <Trash2 className="h-3 w-3" aria-hidden="true" />
                         </button>
@@ -498,7 +451,7 @@ export function DiscoverWorkbench({
                     placeholder="Save filter name..."
                     value={filterName}
                     onChange={(e) => setFilterName(e.target.value)}
-                    className="h-8 w-40 rounded border border-[#C9D2E0] bg-[#FFFFFF] px-2.5 text-xs text-[#111827]"
+                    className="h-8 w-40 rounded border border-[#CDCDCA] bg-[#FFFFFF] px-2.5 text-xs text-[#191919]"
                   />
                   <Button type="submit" variant="outline" size="sm" loading={savingFilter}>
                     <Save className="h-3 w-3" aria-hidden="true" />
@@ -510,7 +463,7 @@ export function DiscoverWorkbench({
           </Card>
 
           {/* Results Area */}
-          <div className={cn("transition-opacity duration-150", loadingResults && "opacity-65")}>
+          <div>
             {items.length === 0 ? (
               <EmptyState
                 icon={<Search className="h-5 w-5" />}
@@ -554,7 +507,7 @@ export function DiscoverWorkbench({
           </div>
 
           {totalPages > 1 ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DEE4ED] pt-4 text-xs text-[#46546A]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E2DF] pt-4 text-xs text-[#494949]">
               <span className="tabular-nums">
                 Showing {(safePage - 1) * PAGE_SIZE + 1}–
                 {Math.min(safePage * PAGE_SIZE, totalMatches)} of {totalMatches} programs (Page{" "}
@@ -568,7 +521,7 @@ export function DiscoverWorkbench({
                   disabled={safePage <= 1}
                   onClick={() => {
                     setPage((p) => Math.max(1, p - 1));
-                    window.scrollTo({ top: 0, behavior: "smooth" });
+                    window.scrollTo({ top: 0, behavior: "auto" });
                   }}
                 >
                   <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -581,7 +534,7 @@ export function DiscoverWorkbench({
                   disabled={safePage >= totalPages}
                   onClick={() => {
                     setPage((p) => Math.min(totalPages, p + 1));
-                    window.scrollTo({ top: 0, behavior: "smooth" });
+                    window.scrollTo({ top: 0, behavior: "auto" });
                   }}
                 >
                   Next

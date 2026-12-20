@@ -139,9 +139,12 @@ test.describe("Avenir Phase 3 end-to-end verification", () => {
     await expect(page).toHaveURL(/\/discover\?q=ETH\+Zurich/);
     await expect(page.getByText(/MSc in Computer Science/i).first()).toBeVisible();
 
-    // Server-side discovery filters, Dense Table & 210-program count
+    // Local discovery filters, Dense Table & 210-program count
     await page.goto("/discover", { waitUntil: "networkidle" });
     await expect(page.getByText(/of 210 programs matching/i)).toBeVisible();
+    const filterRequests: string[] = [];
+    const observeFilterRequest = (req: { url(): string }) => { if (new URL(req.url()).pathname === "/api/programs") filterRequests.push(req.url()); };
+    page.on("request", observeFilterRequest);
     await page.getByLabel("Study Format").selectOption("research");
     await expect(page).toHaveURL(/studyFormat=research/);
     await page.getByRole("button", { name: /Dense table view/i }).click();
@@ -149,6 +152,8 @@ test.describe("Avenir Phase 3 end-to-end verification", () => {
     await page.getByRole("button", { name: /Card grid view/i }).click();
     await page.getByRole("button", { name: /Reset/i }).click();
     await expect(page.getByText(/210 of 210 programs matching/i)).toBeVisible();
+    expect(filterRequests).toEqual([]);
+    page.off("request", observeFilterRequest);
     await assertCleanPage(page, consoleErrors, failedResponses);
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, "02-discover-1440.png"),

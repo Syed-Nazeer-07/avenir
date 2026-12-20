@@ -8,9 +8,8 @@ import { Badge, VerificationBadge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { computeDeadlineState } from "@/lib/deadlines/calculator";
-import type { EnrichedProgram } from "@/lib/db/repositories/catalogue";
 import type { CurrencyCode, ExchangeRateSnapshot } from "@/types/domain";
-import { renderProgramTuition } from "./discover-types";
+import { renderProgramTuition, type DiscoverProgram } from "./discover-types";
 
 export function DiscoverProgramCard({
   item,
@@ -23,7 +22,7 @@ export function DiscoverProgramCard({
   onToggleShortlist,
   onToggleCompare,
 }: {
-  item: EnrichedProgram;
+  item: DiscoverProgram;
   priorityImage: boolean;
   displayCurrency: "ORIGINAL" | CurrencyCode;
   rates: Record<CurrencyCode, ExchangeRateSnapshot>;
@@ -39,7 +38,7 @@ export function DiscoverProgramCard({
 
   return (
     <Card interactive className="overflow-hidden flex flex-col">
-      <div className="relative h-36 w-full bg-[#EFF3F8]">
+      <div className="relative h-36 w-full bg-[#F0F0EE]">
         <Image
           src={university.heroImage}
           alt={university.name}
@@ -51,7 +50,7 @@ export function DiscoverProgramCard({
         <div className="absolute top-3 left-3 flex items-center gap-1.5">
           <VerificationBadge status={program.verificationStatus} />
         </div>
-        <div className="absolute bottom-2.5 right-2.5 rounded bg-[#111827]/75 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-[#F7F9FC]">
+        <div className="absolute bottom-2.5 right-2.5 rounded bg-[#191919]/75 px-2 py-0.5 text-[10px] font-medium capitalize text-[#F7F7F5]">
           {program.studyFormat} · {program.durationMonths}m
         </div>
       </div>
@@ -60,33 +59,33 @@ export function DiscoverProgramCard({
         <div className="space-y-2">
           <div>
             <Link
-              href={`/universities/${university.slug}`}
-              className="text-[11px] font-semibold uppercase tracking-wider text-[#3555A8] hover:underline"
+              href={`/universities/${university.slug}`} prefetch={false}
+              className="text-xs font-medium text-[#515151] hover:underline"
             >
               {university.name} · {country.name}
             </Link>
             <Link
-              href={`/programs/${program.slug}`}
-              className="mt-0.5 block text-base font-semibold leading-snug text-[#111827] hover:text-[#244FD1]"
+              href={`/programs/${program.slug}`} prefetch={false}
+              className="mt-0.5 block text-base font-semibold leading-snug text-[#191919] hover:text-[#242424]"
             >
               {program.name}
             </Link>
           </div>
 
-          <p className="text-xs text-[#46546A] line-clamp-1">
+          <p className="text-xs text-[#494949] line-clamp-1">
             {program.subject} · {program.specialization}
           </p>
 
-          <div className="grid grid-cols-2 gap-3 border-y border-[#DEE4ED] py-3 text-xs">
+          <div className="grid grid-cols-2 gap-3 border-y border-[#E2E2DF] py-3 text-xs">
             <div>
-              <span className="block text-[11px] text-[#5D6B80]">Annual tuition</span>
-              <span className="font-semibold text-[#111827] tabular-nums">{tuition.primary}</span>
-              <span className="block text-[10px] text-[#5D6B80] truncate">
+              <span className="block text-[11px] text-[#626262]">Annual tuition</span>
+              <span className="font-semibold text-[#191919] tabular-nums">{tuition.primary}</span>
+              <span className="block text-[10px] text-[#626262] truncate">
                 {tuition.secondary}
               </span>
             </div>
             <div>
-              <span className="block text-[11px] text-[#5D6B80]">Next deadline</span>
+              <span className="block text-[11px] text-[#626262]">Next deadline</span>
               <span
                 className={`font-semibold tabular-nums ${
                   deadline.urgency === "urgent"
@@ -94,20 +93,20 @@ export function DiscoverProgramCard({
                     : deadline.urgency === "upcoming"
                       ? "text-[#7E5514]"
                       : deadline.urgency === "passed"
-                        ? "text-[#5D6B80]"
-                        : "text-[#111827]"
+                        ? "text-[#626262]"
+                        : "text-[#191919]"
                 }`}
               >
                 {deadline.urgency === "passed" ? "Cycle closed · verify next" : deadline.label}
               </span>
-              <span className="block text-[10px] text-[#5D6B80] truncate">
+              <span className="block text-[10px] text-[#626262] truncate">
                 {program.intakeTerms[0] ?? "See portal"}
               </span>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#46546A]">
-            <Badge tone="neutral" className="uppercase font-mono">
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#494949]">
+            <Badge tone="neutral" className="capitalize">
               {program.degreeLevel}
             </Badge>
             <Badge tone="neutral">
@@ -151,7 +150,7 @@ export function DiscoverProgramCard({
               type="button"
               size="sm"
               variant={isCompared ? "outline" : "ghost"}
-              className={isCompared ? "border-[#244FD1] text-[#244FD1] bg-[#EDF2FF]" : ""}
+              className={isCompared ? "border-[#242424] text-[#242424] bg-[#EBEBE8]" : ""}
               onClick={() => onToggleCompare(program.id)}
             >
               <GitCompare className="h-3.5 w-3.5" aria-hidden="true" />
@@ -160,8 +159,8 @@ export function DiscoverProgramCard({
           </div>
 
           <Link
-            href={`/programs/${program.slug}`}
-            className="inline-flex items-center gap-1 text-xs font-medium text-[#244FD1] hover:underline"
+            href={`/programs/${program.slug}`} prefetch={false}
+            className="inline-flex items-center gap-1 text-xs font-medium text-[#242424] hover:underline"
           >
             Program details
             <ArrowRight className="h-3 w-3" aria-hidden="true" />

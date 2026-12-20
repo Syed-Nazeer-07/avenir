@@ -21,7 +21,7 @@ export default function ComparisonCostChart({
 
   if (data.length === 0) {
     return (
-      <div className="h-56 flex items-center justify-center text-xs text-[#5D6B80]">
+      <div className="h-56 flex items-center justify-center text-xs text-[#626262]">
         No cost data available for chart comparison.
       </div>
     );
@@ -49,22 +49,22 @@ export default function ComparisonCostChart({
     >
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-4">
-          <span className="inline-flex items-center gap-1.5 text-[#111827] font-medium">
-            <span className="h-2.5 w-2.5 rounded-xs bg-[#244FD1]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 text-[#191919] font-medium">
+            <span className="h-2.5 w-2.5 rounded-xs bg-[#242424]" aria-hidden="true" />
             Tuition ({currency})
           </span>
-          <span className="inline-flex items-center gap-1.5 text-[#111827] font-medium">
-            <span className="h-2.5 w-2.5 rounded-xs bg-[#A4B8F4]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 text-[#191919] font-medium">
+            <span className="h-2.5 w-2.5 rounded-xs bg-[#D0D0CC]" aria-hidden="true" />
             Est. Living ({currency})
           </span>
         </div>
         {hoveredIdx !== null && data[hoveredIdx] ? (
-          <span className="font-mono text-[11px] text-[#4C5A70]">
+          <span className="font-mono text-[11px] text-[#505050]">
             {data[hoveredIdx].label}: Tuition {formatMoney(data[hoveredIdx].Tuition, currency)} ·
             Living {formatMoney(data[hoveredIdx]["Est. Living"], currency)}
           </span>
         ) : (
-          <span className="text-[11px] text-[#5D6B80]">Hover a bar group for exact values</span>
+          <span className="text-[11px] text-[#626262]">Hover a bar group for exact values</span>
         )}
       </div>
 
@@ -84,14 +84,14 @@ export default function ComparisonCostChart({
                 x2={width - pad.right}
                 y1={y}
                 y2={y}
-                stroke="#DEE4ED"
+                stroke="#E2E2DF"
                 strokeDasharray={ratio === 0 ? undefined : "3 3"}
               />
               <text
                 x={pad.left - 8}
                 y={y + 4}
                 textAnchor="end"
-                fill="#5D6B80"
+                fill="#626262"
                 fontSize="10.5"
                 fontFamily="monospace"
               >
@@ -124,7 +124,7 @@ export default function ComparisonCostChart({
                 width={barW}
                 height={Math.max(2, tuitionH)}
                 rx={3}
-                fill={isHovered ? "#193CA8" : "#244FD1"}
+                fill={isHovered ? "#393939" : "#242424"}
               >
                 <title>
                   {`${point.label} — Tuition: ${formatMoney(point.Tuition, currency)}`}
@@ -136,7 +136,7 @@ export default function ComparisonCostChart({
                 width={barW}
                 height={Math.max(2, livingH)}
                 rx={3}
-                fill={isHovered ? "#5471C7" : "#A4B8F4"}
+                fill={isHovered ? "#777773" : "#D0D0CC"}
               >
                 <title>
                   {`${point.label} — Est. Living: ${formatMoney(point["Est. Living"], currency)}`}
@@ -146,7 +146,7 @@ export default function ComparisonCostChart({
                 x={cx}
                 y={pad.top + plotH + 18}
                 textAnchor="middle"
-                fill="#111827"
+                fill="#191919"
                 fontSize="11"
                 fontWeight={isHovered ? "600" : "500"}
               >
@@ -156,7 +156,7 @@ export default function ComparisonCostChart({
                 x={cx}
                 y={pad.top + plotH + 34}
                 textAnchor="middle"
-                fill="#5D6B80"
+                fill="#626262"
                 fontSize="10"
                 fontFamily="monospace"
               >

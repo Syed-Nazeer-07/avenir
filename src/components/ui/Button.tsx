@@ -10,13 +10,13 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const VARIANT_CLASSES: Record<NonNullable<ButtonProps["variant"]>, string> = {
   primary:
-    "bg-[#244FD1] text-[#F7F9FC] border border-[#244FD1] shadow-[0_1px_2px_rgba(36,79,209,0.18)] hover:bg-[#193CA8] hover:border-[#193CA8] active:bg-[#152C85]",
+    "bg-[#242424] text-[#F7F7F5] border border-[#242424] shadow-[0_1px_2px_rgba(34,34,34,0.18)] hover:bg-[#393939] hover:border-[#393939] active:bg-[#111111]",
   secondary:
-    "bg-[#FFFFFF] text-[#111827] border border-[#C9D2E0] shadow-[0_1px_2px_rgba(17,24,39,0.04)] hover:bg-[#EFF3F8] hover:border-[#8B9AB0] active:bg-[#E4EAF3]",
+    "bg-[#FFFFFF] text-[#191919] border border-[#CDCDCA] shadow-[0_1px_2px_rgba(24,24,24,0.04)] hover:bg-[#F0F0EE] hover:border-[#9B9B95] active:bg-[#E8E8E4]",
   outline:
-    "bg-transparent text-[#111827] border border-[#C9D2E0] hover:bg-[#FFFFFF] hover:border-[#244FD1]",
+    "bg-transparent text-[#191919] border border-[#CDCDCA] hover:bg-[#FFFFFF] hover:border-[#242424]",
   ghost:
-    "bg-transparent text-[#46546A] border border-transparent hover:bg-[#EFF3F8] hover:text-[#111827]",
+    "bg-transparent text-[#494949] border border-transparent hover:bg-[#F0F0EE] hover:text-[#191919]",
   danger:
     "bg-[#9E342D] text-[#FFFFFF] border border-[#9E342D] hover:bg-[#822923] active:bg-[#6E221D]",
 };
@@ -34,7 +34,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={disabled || loading}
         className={cn(
-          "inline-flex items-center justify-center whitespace-nowrap transition-all duration-150 select-none disabled:opacity-50 disabled:cursor-not-allowed active:translate-y-[0.5px]",
+          "inline-flex items-center justify-center whitespace-nowrap transition-colors duration-150 select-none disabled:opacity-50 disabled:cursor-not-allowed active:translate-y-[0.5px]",
           VARIANT_CLASSES[variant],
           SIZE_CLASSES[size],
           className,

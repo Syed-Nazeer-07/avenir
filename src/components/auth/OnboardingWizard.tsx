@@ -114,7 +114,7 @@ export function OnboardingWizard({
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F9FC] px-6 py-8">
+    <div className="min-h-screen bg-[#F7F7F5] px-6 py-8">
       <header className="mx-auto max-w-3xl flex items-center justify-between">
         <Link href="/">
           <AvenirLogo />
@@ -126,13 +126,13 @@ export function OnboardingWizard({
 
       <main className="mx-auto max-w-3xl py-10">
         <div className="mb-8">
-          <div className="flex items-center justify-between text-xs font-medium text-[#4C5A70]">
+          <div className="flex items-center justify-between text-xs font-medium text-[#505050]">
             <span>Step {step} of 3 — Profile Setup</span>
             <span>All details can be edited later</span>
           </div>
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#DEE4ED]">
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#E2E2DF]">
             <div
-              className="h-full bg-[#244FD1] transition-all duration-300"
+              className="h-full bg-[#242424] transition-all duration-300"
               style={{ width: `${(step / 3) * 100}%` }}
             />
           </div>
@@ -151,8 +151,8 @@ export function OnboardingWizard({
           {step === 1 ? (
             <div className="space-y-5">
               <div>
-                <h1 className="font-serif text-3xl text-[#111827]">Academic background</h1>
-                <p className="mt-1 text-sm text-[#4C5A70]">
+                <h1 className="font-serif text-3xl text-[#191919]">Academic background</h1>
+                <p className="mt-1 text-sm text-[#505050]">
                   Used to evaluate minimum entry requirements and highlight grading scale differences.
                 </p>
               </div>
@@ -196,8 +196,8 @@ export function OnboardingWizard({
           {step === 2 ? (
             <div className="space-y-5">
               <div>
-                <h1 className="font-serif text-3xl text-[#111827]">Study goals & budget</h1>
-                <p className="mt-1 text-sm text-[#4C5A70]">
+                <h1 className="font-serif text-3xl text-[#191919]">Study goals & budget</h1>
+                <p className="mt-1 text-sm text-[#505050]">
                   Tailors your dashboard, scholarship highlights, and financial planning defaults.
                 </p>
               </div>
@@ -220,7 +220,7 @@ export function OnboardingWizard({
               </div>
 
               <div>
-                <p className="mb-2 text-xs font-medium tracking-wide text-[#4C5A70]">
+                <p className="mb-2 text-xs font-medium tracking-wide text-[#505050]">
                   Target study destinations
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -233,8 +233,8 @@ export function OnboardingWizard({
                         onClick={() => toggleCountry(c.slug)}
                         className={`flex items-center justify-between rounded-md border px-3 py-2 text-xs font-medium transition-colors ${
                           active
-                            ? "border-[#244FD1] bg-[#EDF2FF] text-[#244FD1]"
-                            : "border-[#DEE4ED] bg-[#FFFFFF] text-[#4C5A70] hover:border-[#C9D2E0]"
+                            ? "border-[#242424] bg-[#EBEBE8] text-[#242424]"
+                            : "border-[#E2E2DF] bg-[#FFFFFF] text-[#505050] hover:border-[#CDCDCA]"
                         }`}
                       >
                         <span className="truncate">{c.name}</span>
@@ -266,8 +266,8 @@ export function OnboardingWizard({
           {step === 3 ? (
             <div className="space-y-5">
               <div>
-                <h1 className="font-serif text-3xl text-[#111827]">Test scores & experience</h1>
-                <p className="mt-1 text-sm text-[#4C5A70]">
+                <h1 className="font-serif text-3xl text-[#191919]">Test scores & experience</h1>
+                <p className="mt-1 text-sm text-[#505050]">
                   Leave blank if not yet taken — Avenir marks missing criteria honestly as pending.
                 </p>
               </div>
@@ -318,14 +318,14 @@ export function OnboardingWizard({
             </div>
           ) : null}
 
-          <div className="mt-8 flex items-center justify-between border-t border-[#DEE4ED] pt-5">
+          <div className="mt-8 flex items-center justify-between border-t border-[#E2E2DF] pt-5">
             {step > 1 ? (
               <Button type="button" variant="secondary" onClick={() => setStep(step - 1)}>
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 Back
               </Button>
             ) : (
-              <span className="text-xs text-[#5D6B80]">Step {step} of 3</span>
+              <span className="text-xs text-[#626262]">Step {step} of 3</span>
             )}
 
             {step < 3 ? (

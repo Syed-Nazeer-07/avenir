@@ -25,14 +25,14 @@ export default async function DestinationsPage() {
       activePath="/destinations"
     >
       <div className="space-y-8">
-        <div className="max-w-2xl space-y-2 border-b border-[#DEE4ED] pb-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3555A8]">
+        <div className="max-w-2xl space-y-2 border-b border-[#E2E2DF] pb-5">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#515151]">
             Global Education Atlas
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#111827]">
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#191919]">
             Country guides & academic frameworks
           </h2>
-          <p className="text-sm text-[#46546A]">
+          <p className="text-sm text-[#494949]">
             Understand grading conversions, post-study work rules, and estimated monthly living
             costs across all {countries.length} verified study destinations.
           </p>
@@ -46,7 +46,7 @@ export default async function DestinationsPage() {
 
             return (
               <Card key={country.id} interactive className="overflow-hidden flex flex-col">
-                <div className="relative aspect-[16/9] w-full bg-[#EFF3F8]">
+                <div className="relative aspect-[16/9] w-full bg-[#F0F0EE]">
                   <Image
                     src={country.heroImage}
                     alt={`${country.name} landscape`}
@@ -63,45 +63,45 @@ export default async function DestinationsPage() {
                 <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <h3 className="font-serif text-2xl text-[#111827]">{country.name}</h3>
-                      <span className="font-mono text-xs text-[#3555A8]">{country.currency}</span>
+                      <h3 className="font-serif text-2xl text-[#191919]">{country.name}</h3>
+                      <span className="font-mono text-xs text-[#515151]">{country.currency}</span>
                     </div>
-                    <p className="text-sm text-[#4C5A70] leading-relaxed">{country.overview}</p>
+                    <p className="text-sm text-[#505050] leading-relaxed">{country.overview}</p>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-3 rounded-md border border-[#DEE4ED] bg-[#F7F9FC] p-3 text-xs">
+                  <div className="grid grid-cols-3 gap-3 rounded-md border border-[#E2E2DF] bg-[#F7F7F5] p-3 text-xs">
                     <div>
-                      <p className="text-[#5D6B80]">Institutions</p>
-                      <p className="font-mono font-semibold text-[#111827] mt-0.5">{uniCount}</p>
+                      <p className="text-[#626262]">Institutions</p>
+                      <p className="font-mono font-semibold text-[#191919] mt-0.5">{uniCount}</p>
                     </div>
                     <div>
-                      <p className="text-[#5D6B80]">Programs</p>
-                      <p className="font-mono font-semibold text-[#111827] mt-0.5">
+                      <p className="text-[#626262]">Programs</p>
+                      <p className="font-mono font-semibold text-[#191919] mt-0.5">
                         {countryPrograms.length}
                       </p>
                     </div>
                     <div>
-                      <p className="text-[#5D6B80]">Scholarships</p>
-                      <p className="font-mono font-semibold text-[#111827] mt-0.5">{schCount}</p>
+                      <p className="text-[#626262]">Scholarships</p>
+                      <p className="font-mono font-semibold text-[#191919] mt-0.5">{schCount}</p>
                     </div>
                   </div>
 
-                  <div className="text-xs text-[#4C5A70] space-y-1">
+                  <div className="text-xs text-[#505050] space-y-1">
                     <p>
-                      <strong className="text-[#111827]">Post-study work:</strong>{" "}
+                      <strong className="text-[#191919]">Post-study work:</strong>{" "}
                       {country.postStudyWorkSummary}
                     </p>
-                    <p className="text-[#5D6B80]">
+                    <p className="text-[#626262]">
                       Est. monthly living: {country.currency}{" "}
                       {country.estimatedLivingMinMonthly.toLocaleString("en-US")}–
                       {country.estimatedLivingMaxMonthly.toLocaleString("en-US")}
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#DEE4ED]">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#E2E2DF]">
                     <Link
                       href={`/destinations/${country.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#244FD1] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#242424] hover:underline"
                     >
                       Explore {country.name} guide
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -111,7 +111,7 @@ export default async function DestinationsPage() {
                       href={country.officialStudyPortalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs text-[#4C5A70] hover:text-[#111827]"
+                      className="inline-flex items-center gap-1 text-xs text-[#505050] hover:text-[#191919]"
                     >
                       Official portal
                       <ArrowUpRight className="h-3 w-3" aria-hidden="true" />

@@ -116,7 +116,7 @@ export function AuthWorkspace({
   }
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-12 bg-[#F7F9FC]">
+    <div className="min-h-screen grid lg:grid-cols-12 bg-[#F7F7F5]">
       {/* Left: Unified Authentication Panel */}
       <div className="lg:col-span-6 flex flex-col justify-between px-6 py-8 sm:px-12 lg:px-16 xl:px-24">
         <div className="flex items-center justify-between">
@@ -125,7 +125,7 @@ export function AuthWorkspace({
           </Link>
           <Link
             href="/discover"
-            className="text-xs font-medium text-[#4C5A70] hover:text-[#244FD1] transition-colors"
+            className="text-xs font-medium text-[#505050] hover:text-[#242424] transition-colors"
           >
             Browse universities
           </Link>
@@ -133,17 +133,17 @@ export function AuthWorkspace({
 
         <main className="mx-auto w-full max-w-[440px] py-10">
           <div className="mb-8">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3555A8]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#515151]">
               Student account
             </p>
-            <h1 className="mt-2 font-serif text-4xl leading-[1.08] tracking-[-0.02em] text-[#111827]">
+            <h1 className="mt-2 font-serif text-4xl leading-[1.08] tracking-[-0.02em] text-[#191919]">
               {mode === "signin"
                 ? "Welcome back."
                 : mode === "register"
                   ? "Create your Avenir account."
                   : "Reset your password."}
             </h1>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#4C5A70]">
+            <p className="mt-2.5 text-sm leading-relaxed text-[#505050]">
               {mode === "signin"
                 ? "Sign in to access your shortlist, eligibility notes, application tasks, and private documents."
                 : mode === "register"
@@ -156,7 +156,7 @@ export function AuthWorkspace({
             <div
               role="tablist"
               aria-label="Authentication mode"
-              className="mb-6 grid grid-cols-2 rounded-md border border-[#DEE4ED] bg-[#EFF3F8]/70 p-1"
+              className="mb-6 grid grid-cols-2 rounded-md border border-[#E2E2DF] bg-[#F0F0EE]/70 p-1"
             >
               <button
                 type="button"
@@ -169,8 +169,8 @@ export function AuthWorkspace({
                 }}
                 className={`rounded py-2 text-xs font-medium transition-colors ${
                   mode === "signin"
-                    ? "bg-[#FFFFFF] text-[#111827] shadow-xs"
-                    : "text-[#4C5A70] hover:text-[#111827]"
+                    ? "bg-[#FFFFFF] text-[#191919] shadow-xs"
+                    : "text-[#505050] hover:text-[#191919]"
                 }`}
               >
                 Sign in
@@ -186,8 +186,8 @@ export function AuthWorkspace({
                 }}
                 className={`rounded py-2 text-xs font-medium transition-colors ${
                   mode === "register"
-                    ? "bg-[#FFFFFF] text-[#111827] shadow-xs"
-                    : "text-[#4C5A70] hover:text-[#111827]"
+                    ? "bg-[#FFFFFF] text-[#191919] shadow-xs"
+                    : "text-[#505050] hover:text-[#191919]"
                 }`}
               >
                 Create account
@@ -215,10 +215,10 @@ export function AuthWorkspace({
               </div>
               {devResetUrl ? (
                 <div className="pt-1 border-t border-[#C3DFD0]">
-                  <p className="font-medium text-[#244FD1]">Local development reset link:</p>
+                  <p className="font-medium text-[#242424]">Local development reset link:</p>
                   <Link
                     href={devResetUrl}
-                    className="mt-1 inline-flex items-center gap-1 underline font-mono text-[11px] break-all text-[#244FD1]"
+                    className="mt-1 inline-flex items-center gap-1 underline font-mono text-[11px] break-all text-[#242424]"
                   >
                     {devResetUrl}
                   </Link>
@@ -272,7 +272,7 @@ export function AuthWorkspace({
                         setMode("reset");
                         setError(null);
                       }}
-                      className="text-xs text-[#4C5A70] hover:text-[#244FD1] underline-offset-2 hover:underline"
+                      className="text-xs text-[#505050] hover:text-[#242424] underline-offset-2 hover:underline"
                     >
                       Forgot password?
                     </button>
@@ -308,7 +308,7 @@ export function AuthWorkspace({
                   setError(null);
                   setInfoMessage(null);
                 }}
-                className="w-full py-2 text-center text-xs font-medium text-[#4C5A70] hover:text-[#111827]"
+                className="w-full py-2 text-center text-xs font-medium text-[#505050] hover:text-[#191919]"
               >
                 Return to sign in
               </button>
@@ -318,13 +318,13 @@ export function AuthWorkspace({
           {googleOAuthEnabled && mode !== "reset" ? (
             <div className="mt-5">
               <div className="relative my-4 flex items-center">
-                <div className="flex-1 border-t border-[#DEE4ED]" />
-                <span className="px-3 text-[11px] uppercase tracking-wider text-[#5D6B80]">or</span>
-                <div className="flex-1 border-t border-[#DEE4ED]" />
+                <div className="flex-1 border-t border-[#E2E2DF]" />
+                <span className="px-3 text-[11px] uppercase tracking-wider text-[#626262]">or</span>
+                <div className="flex-1 border-t border-[#E2E2DF]" />
               </div>
               <a
                 href={`/api/auth/google?next=${encodeURIComponent(nextPath || "/dashboard")}`}
-                className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md border border-[#C9D2E0] bg-[#FFFFFF] px-4 text-sm font-medium text-[#111827] shadow-[0_1px_2px_rgba(17,24,39,0.04)] transition-all duration-150 hover:border-[#8B9AB0] hover:bg-[#EFF3F8] active:bg-[#E4EAF3]"
+                className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md border border-[#CDCDCA] bg-[#FFFFFF] px-4 text-sm font-medium text-[#191919] shadow-[0_1px_2px_rgba(24,24,24,0.04)] transition-colors duration-150 hover:border-[#9B9B95] hover:bg-[#F0F0EE] active:bg-[#E8E8E4]"
               >
                 Continue with Google
               </a>
@@ -332,11 +332,11 @@ export function AuthWorkspace({
           ) : null}
 
           {showDemoLogin && demoCredentials ? (
-            <div className="mt-8 rounded-lg border border-[#DEE4ED] bg-[#FFFFFF] p-4">
+            <div className="mt-8 rounded-lg border border-[#E2E2DF] bg-[#FFFFFF] p-4">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-xs font-semibold text-[#111827]">Evaluation account</p>
-                  <p className="mt-0.5 text-xs text-[#4C5A70]">
+                  <p className="text-xs font-semibold text-[#191919]">Evaluation account</p>
+                  <p className="mt-0.5 text-xs text-[#505050]">
                     Explore pre-seeded shortlist, applications, and budget scenarios.
                   </p>
                 </div>
@@ -349,13 +349,13 @@ export function AuthWorkspace({
           ) : null}
         </main>
 
-        <footer className="flex flex-wrap items-center justify-between gap-4 text-xs text-[#5D6B80]">
+        <footer className="flex flex-wrap items-center justify-between gap-4 text-xs text-[#626262]">
           <span>Avenir — A world beyond borders.</span>
           <div className="flex items-center gap-4">
-            <Link href="/discover" className="hover:text-[#111827]">
+            <Link href="/discover" className="hover:text-[#191919]">
               Universities
             </Link>
-            <Link href="/scholarships" className="hover:text-[#111827]">
+            <Link href="/scholarships" className="hover:text-[#191919]">
               Scholarships
             </Link>
           </div>
@@ -363,7 +363,7 @@ export function AuthWorkspace({
       </div>
 
       {/* Right: Architectural Photography & Integrity Commitments */}
-      <aside className="hidden lg:flex lg:col-span-6 relative flex-col justify-between bg-[#101D3B] text-[#F7F9FC] overflow-hidden p-12 xl:p-16">
+      <aside className="hidden lg:flex lg:col-span-6 relative flex-col justify-between bg-[#202020] text-[#F7F7F5] overflow-hidden p-12 xl:p-16">
         <Image
           src="/images/editorial/auth-library.jpg"
           alt="Multi-tiered historic academic research library interior"
@@ -373,23 +373,23 @@ export function AuthWorkspace({
           sizes="50vw"
         />
         <div className="relative z-10 flex items-center justify-between">
-          <span className="inline-flex items-center gap-2 rounded border border-[#F7F9FC]/25 bg-[#111827]/40 px-3 py-1 text-[11px] font-medium tracking-wider uppercase text-[#F7F9FC]">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#A4B8F4]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 rounded border border-[#F7F7F5]/25 bg-[#191919]/40 px-3 py-1 text-[11px] font-medium tracking-wider uppercase text-[#F7F7F5]">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#D0D0CC]" aria-hidden="true" />
             Verified Data Architecture
           </span>
         </div>
 
         <div className="relative z-10 max-w-lg space-y-6">
-          <blockquote className="font-serif text-3xl xl:text-4xl leading-[1.15] text-[#F7F9FC]">
+          <blockquote className="font-serif text-3xl xl:text-4xl leading-[1.15] text-[#F7F7F5]">
             International admissions demand verifiable facts, transparent costs, and calm execution.
           </blockquote>
-          <div className="grid gap-3 pt-4 border-t border-[#F7F9FC]/20 text-sm text-[#F7F9FC]/90">
+          <div className="grid gap-3 pt-4 border-t border-[#F7F7F5]/20 text-sm text-[#F7F7F5]/90">
             <div className="flex items-start gap-2.5">
-              <Mail className="h-4 w-4 text-[#A4B8F4] shrink-0 mt-0.5" aria-hidden="true" />
+              <Mail className="h-4 w-4 text-[#D0D0CC] shrink-0 mt-0.5" aria-hidden="true" />
               <span>Every university requirement links directly to its official registrar or department source.</span>
             </div>
             <div className="flex items-start gap-2.5">
-              <ShieldCheck className="h-4 w-4 text-[#A4B8F4] shrink-0 mt-0.5" aria-hidden="true" />
+              <ShieldCheck className="h-4 w-4 text-[#D0D0CC] shrink-0 mt-0.5" aria-hidden="true" />
               <span>Personal transcripts, statements, and scores remain strictly isolated in private storage.</span>
             </div>
           </div>

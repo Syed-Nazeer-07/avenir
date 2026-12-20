@@ -32,7 +32,7 @@ export async function WorkspaceOrPublicShell({
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F9FC]">
+    <div className="min-h-screen flex flex-col bg-[#F7F7F5]">
       <SiteHeader user={null} activePath={activePath} />
       <main className="flex-1 mx-auto w-full max-w-[1440px] px-5 py-8 sm:px-8 lg:px-12">
         {children}

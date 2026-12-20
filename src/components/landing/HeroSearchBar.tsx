@@ -53,12 +53,12 @@ export function HeroSearchBar({
         onSubmit={handleHeroSearch}
         role="search"
         aria-label="University and program discovery"
-        className="rounded-lg border border-[#C9D2E0] bg-[#FFFFFF] p-2 shadow-[0_6px_20px_rgba(17,24,39,0.05)] focus-within:border-[#244FD1]"
+        className="rounded-lg border border-[#CDCDCA] bg-[#FFFFFF] p-2 shadow-[0_6px_20px_rgba(24,24,24,0.05)] focus-within:border-[#242424]"
       >
         <div className="flex flex-col sm:flex-row gap-2">
           <div className="relative flex-1 flex items-center">
             <Search
-              className="h-4 w-4 text-[#5D6B80] absolute left-3 pointer-events-none"
+              className="h-4 w-4 text-[#626262] absolute left-3 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -69,14 +69,14 @@ export function HeroSearchBar({
               onFocus={() => setSearchFocused(true)}
               onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
               onChange={(e) => setHeroQuery(e.target.value)}
-              className="h-10 w-full rounded-md bg-transparent pl-9 pr-3 text-sm text-[#111827] placeholder:text-[#5D6B80] focus:outline-none"
+              className="h-10 w-full rounded-md bg-transparent pl-9 pr-3 text-sm text-[#191919] placeholder:text-[#626262] focus:outline-none"
             />
           </div>
           <select
             aria-label="Preferred degree level"
             value={heroDegree}
             onChange={(e) => setHeroDegree(e.target.value)}
-            className="h-10 rounded-md border border-[#DEE4ED] bg-[#F7F9FC] px-3 text-sm text-[#111827] focus:border-[#244FD1]"
+            className="h-10 rounded-md border border-[#E2E2DF] bg-[#F7F7F5] px-3 text-sm text-[#191919] focus:border-[#242424]"
           >
             <option value="all">All degrees</option>
             <option value="bachelor">Bachelor&apos;s</option>
@@ -93,7 +93,7 @@ export function HeroSearchBar({
         <div
           role="listbox"
           aria-label="Quick directory suggestions"
-          className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 rounded-lg border border-[#C9D2E0] bg-[#FFFFFF] p-1.5 shadow-[0_14px_32px_rgba(17,24,39,0.12)]"
+          className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 rounded-lg border border-[#CDCDCA] bg-[#FFFFFF] p-1.5 shadow-[0_14px_32px_rgba(24,24,24,0.12)]"
         >
           {typeaheadMatches.map((match) => (
             <Link
@@ -101,11 +101,11 @@ export function HeroSearchBar({
               href={match.href}
               role="option"
               aria-selected={false}
-              className="flex items-center justify-between gap-3 rounded-md px-3 py-2 text-left hover:bg-[#F7F9FC] transition-colors"
+              className="flex items-center justify-between gap-3 rounded-md px-3 py-2 text-left hover:bg-[#F7F7F5] transition-colors"
             >
               <div className="min-w-0">
-                <p className="text-sm font-medium text-[#111827] truncate">{match.title}</p>
-                <p className="text-xs text-[#5D6B80] truncate">{match.subtitle}</p>
+                <p className="text-sm font-medium text-[#191919] truncate">{match.title}</p>
+                <p className="text-xs text-[#626262] truncate">{match.subtitle}</p>
               </div>
               <Badge tone="neutral">{match.tag}</Badge>
             </Link>

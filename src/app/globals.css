@@ -1,32 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #F7F9FC;
+  --bg-canvas: #F7F7F5;
   --bg-surface: #FFFFFF;
-  --bg-subtle: #EFF3F8;
-  --bg-forest: #244FD1;
-  --bg-forest-hover: #193CA8;
-  --bg-forest-soft: #EDF2FF;
-  --bg-gold-soft: #EEF2FF;
+  --bg-subtle: #F0F0EE;
+  --bg-forest: #242424;
+  --bg-forest-hover: #393939;
+  --bg-forest-soft: #EBEBE8;
+  --bg-gold-soft: #F2F2EF;
 
-  --text-primary: #111827;
-  --text-secondary: #46546A;
-  --text-muted: #5D6B80;
-  --text-inverse: #F7F9FC;
-  --text-gold: #3555A8;
+  --text-primary: #191919;
+  --text-secondary: #494949;
+  --text-muted: #626262;
+  --text-inverse: #F7F7F5;
+  --text-gold: #515151;
 
-  --accent-forest: #244FD1;
-  --accent-gold: #A4B8F4;
+  --accent-forest: #242424;
+  --accent-gold: #D0D0CC;
 
-  --border-hairline: #DEE4ED;
-  --border-strong: #C9D2E0;
+  --border-hairline: #E2E2DF;
+  --border-strong: #CDCDCA;
 
   --status-verified: #1D5C43;
   --status-verified-bg: #E8F2ED;
   --status-partial: #7E5514;
   --status-partial-bg: #F7EFE0;
-  --status-unverified: #4B576B;
-  --status-unverified-bg: #EDF1F6;
+  --status-unverified: #545454;
+  --status-unverified-bg: #F0F0EF;
   --status-alert: #9E342D;
   --status-alert-bg: #F8E9E8;
 }
@@ -47,13 +47,13 @@
   --color-hairline: var(--border-hairline);
   --color-hairline-strong: var(--border-strong);
 
-  --font-sans: var(--font-geist), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif: var(--font-geist), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
 }
@@ -63,7 +63,6 @@ body {
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  text-rendering: optimizeLegibility;
   font-synthesis: none;
 }
 
@@ -94,11 +93,11 @@ input[type="radio"]:not(:disabled) {
   background: var(--bg-canvas);
 }
 ::-webkit-scrollbar-thumb {
-  background: #C9D2E0;
+  background: #CDCDCA;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9EACC0;
+  background: #A4A4A0;
 }
 
 @media (prefers-reduced-motion: reduce) {

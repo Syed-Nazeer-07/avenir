@@ -28,10 +28,10 @@ export function DiscoverFilterSidebar({
 }) {
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between border-b border-[#DEE4ED] pb-3">
+      <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-3">
         <div className="flex items-center gap-2">
-          <SlidersHorizontal className="h-4 w-4 text-[#244FD1]" aria-hidden="true" />
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#111827]">
+          <SlidersHorizontal className="h-4 w-4 text-[#242424]" aria-hidden="true" />
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#191919]">
             Refine Catalogue
           </span>
         </div>
@@ -39,7 +39,7 @@ export function DiscoverFilterSidebar({
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center gap-1 text-xs font-medium text-[#244FD1] hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-medium text-[#242424] hover:underline"
           >
             <RotateCcw className="h-3 w-3" aria-hidden="true" />
             Reset ({activeFilterCount})
@@ -120,8 +120,8 @@ export function DiscoverFilterSidebar({
       </div>
 
       {/* Duration & Tuition Band */}
-      <div className="space-y-3 border-t border-[#DEE4ED] pt-4">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5D6B80]">
+      <div className="space-y-3 border-t border-[#E2E2DF] pt-4">
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#626262]">
           Tuition &amp; Duration
         </p>
 
@@ -165,8 +165,8 @@ export function DiscoverFilterSidebar({
       </div>
 
       {/* Entry Tests & Deadlines */}
-      <div className="space-y-3 border-t border-[#DEE4ED] pt-4">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5D6B80]">
+      <div className="space-y-3 border-t border-[#E2E2DF] pt-4">
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#626262]">
           Eligibility &amp; Intake
         </p>
 
@@ -246,12 +246,12 @@ export function DiscoverFilterSidebar({
           onChange={(e) => onUpdateFilter("maxDeadlineDate", e.target.value)}
         />
 
-        <label className="flex items-center gap-2 rounded-md border border-[#DEE4ED] bg-[#F7F9FC] px-3 py-2 text-xs font-medium text-[#111827]">
+        <label className="flex items-center gap-2 rounded-md border border-[#E2E2DF] bg-[#F7F7F5] px-3 py-2 text-xs font-medium text-[#191919]">
           <input
             type="checkbox"
             checked={filters.scholarship}
             onChange={(e) => onUpdateFilter("scholarship", e.target.checked)}
-            className="h-3.5 w-3.5 accent-[#244FD1]"
+            className="h-3.5 w-3.5 accent-[#242424]"
           />
           Linked scholarship opportunities
         </label>
