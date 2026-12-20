@@ -28,10 +28,10 @@ export function Toast({
       role="status"
       aria-live="polite"
       className={cn(
-        "fixed bottom-5 right-5 z-50 flex max-w-md items-center gap-3 rounded-lg border px-4 py-3 text-sm shadow-[0_8px_24px_rgba(23,27,25,0.12)]",
+        "fixed bottom-5 right-5 z-50 flex max-w-md items-center gap-3 rounded-lg border px-4 py-3 text-sm shadow-[0_8px_24px_rgba(17,24,39,0.12)]",
         tone === "error"
           ? "border-[#EBCAC8] bg-[#FFFFFF] text-[#9E342D]"
-          : "border-[#C3DFD0] bg-[#FFFFFF] text-[#171B19]",
+          : "border-[#C3DFD0] bg-[#FFFFFF] text-[#111827]",
       )}
     >
       {tone === "error" ? (
@@ -44,7 +44,7 @@ export function Toast({
         type="button"
         onClick={onDismiss}
         aria-label="Dismiss notification"
-        className="rounded p-1 text-[#5B645F] hover:bg-[#EFEDE7] hover:text-[#171B19]"
+        className="rounded p-1 text-[#5D6B80] hover:bg-[#EFF3F8] hover:text-[#111827]"
       >
         <X className="h-3.5 w-3.5" aria-hidden="true" />
       </button>

@@ -28,32 +28,32 @@ export function InteractiveComparisonSection({
     return conv ? `${formatMoney(conv.amount, compareCurrency)}/yr` : "Rate unavailable";
   }
   return (
-    <section className="border-b border-[#E2DFD7] bg-[#FFFFFF]">
+    <section className="border-b border-[#DEE4ED] bg-[#FFFFFF]">
       <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
         <Reveal>
           <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#705A34]">
-                03 · Side-by-Side Comparison Matrix
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3555A8]">
+                Side-by-Side Comparison Matrix
               </p>
-              <h2 className="mt-2 font-serif text-3xl text-[#171B19] sm:text-4xl">
+              <h2 className="mt-2 font-serif text-3xl text-[#111827] sm:text-4xl">
                 Compare universities without currency confusion
               </h2>
-              <p className="mt-2 max-w-2xl text-sm text-[#434B47]">
+              <p className="mt-2 max-w-2xl text-sm text-[#46546A]">
                 Toggle reference currencies below — including USD, EUR, GBP, CHF, and INR. Exchange
                 rates state explicit snapshot dates and never conflate differing grading scales.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <label htmlFor="landing-currency-select" className="text-xs font-medium text-[#434B47]">
+              <label htmlFor="landing-currency-select" className="text-xs font-medium text-[#46546A]">
                 Currency:
               </label>
               <select
                 id="landing-currency-select"
                 value={compareCurrency}
                 onChange={(e) => setCompareCurrency(e.target.value as "ORIGINAL" | CurrencyCode)}
-                className="h-9 rounded-md border border-[#CCC8BD] bg-[#F7F6F2] px-3 text-xs font-medium text-[#171B19]"
+                className="h-9 rounded-md border border-[#C9D2E0] bg-[#F7F9FC] px-3 text-xs font-medium text-[#111827]"
               >
                 <option value="ORIGINAL">Original currency</option>
                 <option value="USD">USD (Snapshot {rates.USD.rateDate})</option>
@@ -74,22 +74,22 @@ export function InteractiveComparisonSection({
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[740px] text-left text-sm">
-              <thead className="border-b border-[#E2DFD7] bg-[#F7F6F2]">
+              <thead className="border-b border-[#DEE4ED] bg-[#F7F9FC]">
                 <tr>
-                  <th className="w-48 px-5 py-4 text-xs font-semibold uppercase tracking-wider text-[#5B645F]">
+                  <th className="w-48 px-5 py-4 text-xs font-semibold uppercase tracking-wider text-[#5D6B80]">
                     Metric
                   </th>
                   {comparisonSample.map((item) => (
                     <th key={item.id} className="px-5 py-4 align-top">
                       <Link
                         href={`/universities/${item.universitySlug}`}
-                        className="text-base font-semibold text-[#171B19] hover:text-[#183D32]"
+                        className="text-base font-semibold text-[#111827] hover:text-[#244FD1]"
                       >
                         {item.universityShortName}
                       </Link>
                       <Link
                         href={`/programs/${item.slug}`}
-                        className="mt-0.5 block text-xs font-normal text-[#434B47] hover:text-[#183D32] hover:underline"
+                        className="mt-0.5 block text-xs font-normal text-[#46546A] hover:text-[#244FD1] hover:underline"
                       >
                         {item.name}
                       </Link>
@@ -97,52 +97,52 @@ export function InteractiveComparisonSection({
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2DFD7]">
+              <tbody className="divide-y divide-[#DEE4ED]">
                 <tr>
-                  <td className="px-5 py-3.5 text-xs font-medium text-[#5B645F]">Tuition Fee</td>
+                  <td className="px-5 py-3.5 text-xs font-medium text-[#5D6B80]">Tuition Fee</td>
                   {comparisonSample.map((item) => (
                     <td
                       key={item.id}
-                      className="px-5 py-3.5 font-semibold text-[#171B19] tabular-nums"
+                      className="px-5 py-3.5 font-semibold text-[#111827] tabular-nums"
                     >
                       {formatSampleTuition(item)}
-                      <span className="block text-[11px] font-normal text-[#5B645F]">
+                      <span className="block text-[11px] font-normal text-[#5D6B80]">
                         {item.feeCategory}
                       </span>
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="px-5 py-3.5 text-xs font-medium text-[#5B645F]">Study Format</td>
+                  <td className="px-5 py-3.5 text-xs font-medium text-[#5D6B80]">Study Format</td>
                   {comparisonSample.map((item) => (
-                    <td key={item.id} className="px-5 py-3.5 capitalize text-[#434B47]">
+                    <td key={item.id} className="px-5 py-3.5 capitalize text-[#46546A]">
                       {item.studyFormat} · {item.durationMonths} months
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="px-5 py-3.5 text-xs font-medium text-[#5B645F]">Language Floor</td>
+                  <td className="px-5 py-3.5 text-xs font-medium text-[#5D6B80]">Language Floor</td>
                   {comparisonSample.map((item) => (
-                    <td key={item.id} className="px-5 py-3.5 text-[#434B47] tabular-nums">
+                    <td key={item.id} className="px-5 py-3.5 text-[#46546A] tabular-nums">
                       {item.ieltsMin ? `IELTS ${item.ieltsMin}` : "IELTS N/A"} ·{" "}
                       {item.toeflMin ? `TOEFL ${item.toeflMin}` : "TOEFL N/A"}
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="px-5 py-3.5 text-xs font-medium text-[#5B645F]">GRE Policy</td>
+                  <td className="px-5 py-3.5 text-xs font-medium text-[#5D6B80]">GRE Policy</td>
                   {comparisonSample.map((item) => (
-                    <td key={item.id} className="px-5 py-3.5 capitalize text-[#434B47]">
+                    <td key={item.id} className="px-5 py-3.5 capitalize text-[#46546A]">
                       {item.grePolicy.replaceAll("_", " ")}
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="px-5 py-3.5 text-xs font-medium text-[#5B645F]">
+                  <td className="px-5 py-3.5 text-xs font-medium text-[#5D6B80]">
                     Published Deadline
                   </td>
                   {comparisonSample.map((item) => (
-                    <td key={item.id} className="px-5 py-3.5 text-[#434B47] tabular-nums">
+                    <td key={item.id} className="px-5 py-3.5 text-[#46546A] tabular-nums">
                       {item.applicationDeadline ?? "Check official window"}
                     </td>
                   ))}
@@ -150,14 +150,14 @@ export function InteractiveComparisonSection({
               </tbody>
             </table>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2DFD7] bg-[#F7F6F2] px-5 py-3 text-xs">
-            <span className="text-[#5B645F]">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DEE4ED] bg-[#F7F9FC] px-5 py-3 text-xs">
+            <span className="text-[#5D6B80]">
               Reference rate date: {rates.USD.rateDate} ({rates.USD.sourceName}).
             </span>
             <div className="flex flex-wrap items-center gap-5">
               <Link
                 href="/explore"
-                className="inline-flex items-center gap-1.5 font-medium text-[#434B47] hover:text-[#183D32] hover:underline"
+                className="inline-flex items-center gap-1.5 font-medium text-[#46546A] hover:text-[#244FD1] hover:underline"
               >
                 <MapIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 Explore interactive map
@@ -165,7 +165,7 @@ export function InteractiveComparisonSection({
               </Link>
               <Link
                 href="/compare?programs=prog-eth-msc-cs,prog-cmu-ms-cs,prog-cambridge-mphil-acs"
-                className="inline-flex items-center gap-1.5 font-semibold text-[#183D32] hover:underline"
+                className="inline-flex items-center gap-1.5 font-semibold text-[#244FD1] hover:underline"
               >
                 <GitCompare className="h-3.5 w-3.5" aria-hidden="true" />
                 Open interactive 4-program comparison

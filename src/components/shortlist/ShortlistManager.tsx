@@ -143,10 +143,10 @@ export function ShortlistManager({
   return (
     <div className="space-y-6">
       {/* Top Toolbar */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#E2DFD7] pb-5">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#DEE4ED] pb-5">
         <div>
-          <h2 className="font-serif text-3xl text-[#171B19]">My Shortlist</h2>
-          <p className="text-sm text-[#4A524E]">
+          <h2 className="font-serif text-3xl text-[#111827]">My Shortlist</h2>
+          <p className="text-sm text-[#4C5A70]">
             Organize saved programs into categories, track priorities, and compare options side by side.
           </p>
         </div>
@@ -158,7 +158,7 @@ export function ShortlistManager({
             placeholder="New category e.g. Top Reach"
             value={newCategoryName}
             onChange={(e) => setNewCategoryName(e.target.value)}
-            className="h-9 w-48 rounded-md border border-[#E2DFD7] bg-[#FFFFFF] px-3 text-xs text-[#171B19]"
+            className="h-9 w-48 rounded-md border border-[#DEE4ED] bg-[#FFFFFF] px-3 text-xs text-[#111827]"
           />
           <Button type="submit" variant="secondary" size="sm" loading={creatingCategory}>
             <FolderPlus className="h-3.5 w-3.5" aria-hidden="true" />
@@ -175,8 +175,8 @@ export function ShortlistManager({
             onClick={() => setActiveCategoryId("all")}
             className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
               activeCategoryId === "all"
-                ? "bg-[#183D32] text-[#F7F6F2]"
-                : "border border-[#E2DFD7] bg-[#FFFFFF] text-[#4A524E]"
+                ? "bg-[#244FD1] text-[#F7F9FC]"
+                : "border border-[#DEE4ED] bg-[#FFFFFF] text-[#4C5A70]"
             }`}
           >
             All ({items.length})
@@ -186,8 +186,8 @@ export function ShortlistManager({
             onClick={() => setActiveCategoryId("favorites")}
             className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
               activeCategoryId === "favorites"
-                ? "bg-[#183D32] text-[#F7F6F2]"
-                : "border border-[#E2DFD7] bg-[#FFFFFF] text-[#4A524E]"
+                ? "bg-[#244FD1] text-[#F7F9FC]"
+                : "border border-[#DEE4ED] bg-[#FFFFFF] text-[#4C5A70]"
             }`}
           >
             Favorites ({items.filter((i) => i.isFavorite).length})
@@ -199,8 +199,8 @@ export function ShortlistManager({
               onClick={() => setActiveCategoryId(cat.id)}
               className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
                 activeCategoryId === cat.id
-                  ? "bg-[#183D32] text-[#F7F6F2]"
-                  : "border border-[#E2DFD7] bg-[#FFFFFF] text-[#4A524E]"
+                  ? "bg-[#244FD1] text-[#F7F9FC]"
+                  : "border border-[#DEE4ED] bg-[#FFFFFF] text-[#4C5A70]"
               }`}
             >
               {cat.name}
@@ -257,16 +257,16 @@ export function ShortlistManager({
                 <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <label className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4A524E]">
+                      <label className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4C5A70]">
                         <input
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => toggleSelectForCompare(program.id)}
-                          className="h-3.5 w-3.5 accent-[#183D32]"
+                          className="h-3.5 w-3.5 accent-[#244FD1]"
                         />
                         Compare
                       </label>
-                      <span className="text-xs font-medium text-[#705A34]">
+                      <span className="text-xs font-medium text-[#3555A8]">
                         {university.name} · {country.name}
                       </span>
                       <Badge
@@ -281,24 +281,24 @@ export function ShortlistManager({
                         {entry.priority} priority
                       </Badge>
                     </div>
-                    <h3 className="text-lg font-semibold text-[#171B19]">
+                    <h3 className="text-lg font-semibold text-[#111827]">
                       <Link
                         href={`/programs/${program.slug}`}
-                        className="hover:text-[#183D32]"
+                        className="hover:text-[#244FD1]"
                       >
                         {program.name}
                       </Link>
                     </h3>
-                    <div className="flex flex-wrap gap-4 text-xs text-[#4A524E]">
+                    <div className="flex flex-wrap gap-4 text-xs text-[#4C5A70]">
                       <span>
                         Tuition:{" "}
-                        <strong className="font-mono text-[#171B19]">
+                        <strong className="font-mono text-[#111827]">
                           {formatMoney(program.tuitionAnnualAmount, program.currency)}
                         </strong>
                       </span>
                       <span>
                         Cutoff:{" "}
-                        <strong className="font-mono text-[#171B19]">
+                        <strong className="font-mono text-[#111827]">
                           {deadline.formattedDate} ({deadline.label})
                         </strong>
                       </span>
@@ -312,8 +312,8 @@ export function ShortlistManager({
                       onClick={() => patchItem(entry.id, { isFavorite: !entry.isFavorite })}
                       className={`inline-flex h-8 w-8 items-center justify-center rounded-md border transition-colors ${
                         entry.isFavorite
-                          ? "border-[#B6A17A] bg-[#F5F0E4] text-[#705A34]"
-                          : "border-[#E2DFD7] bg-[#FFFFFF] text-[#5B645F] hover:text-[#171B19]"
+                          ? "border-[#A4B8F4] bg-[#EEF2FF] text-[#3555A8]"
+                          : "border-[#DEE4ED] bg-[#FFFFFF] text-[#5D6B80] hover:text-[#111827]"
                       }`}
                     >
                       <Star className={`h-4 w-4 ${entry.isFavorite ? "fill-current" : ""}`} />
@@ -374,7 +374,7 @@ export function ShortlistManager({
                       size="sm"
                       aria-label={`Remove ${program.name} from shortlist`}
                       onClick={() => removeItem(entry.id)}
-                      className="text-[#5B645F] hover:text-[#9E342D]"
+                      className="text-[#5D6B80] hover:text-[#9E342D]"
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>
@@ -382,7 +382,7 @@ export function ShortlistManager({
                 </div>
 
                 {/* Notes editor */}
-                <div className="flex flex-col sm:flex-row gap-2 pt-2 border-t border-[#E2DFD7]">
+                <div className="flex flex-col sm:flex-row gap-2 pt-2 border-t border-[#DEE4ED]">
                   <input
                     type="text"
                     aria-label={`Notes for ${program.name}`}
@@ -391,7 +391,7 @@ export function ShortlistManager({
                     onChange={(e) =>
                       setNotesDraft((prev) => ({ ...prev, [entry.id]: e.target.value }))
                     }
-                    className="flex-1 h-9 rounded-md border border-[#E2DFD7] bg-[#F7F6F2] px-3 text-xs text-[#171B19]"
+                    className="flex-1 h-9 rounded-md border border-[#DEE4ED] bg-[#F7F9FC] px-3 text-xs text-[#111827]"
                   />
                   <Button
                     type="button"

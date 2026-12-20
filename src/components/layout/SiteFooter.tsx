@@ -19,41 +19,41 @@ const DESTINATIONS = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-[#E2DFD7] bg-[#F7F6F2] text-[#434B47]">
+    <footer className="border-t border-[#DEE4ED] bg-[#F7F9FC] text-[#46546A]">
       <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 lg:px-12">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4 space-y-3">
             <AvenirLogo size="md" />
-            <p className="text-sm leading-relaxed text-[#434B47] max-w-xs">
+            <p className="text-sm leading-relaxed text-[#46546A] max-w-xs">
               A world beyond borders. Built for transparent international discovery, verified
               requirements, and structured admissions management.
             </p>
-            <p className="text-xs text-[#5B645F]">
-              Catalogue spans 12 study destinations, 50 universities, 200 academic programs, and 64
+            <p className="text-xs text-[#5D6B80]">
+              Catalogue spans 12 study destinations, 50 universities, 210 academic programs, and 64
               verified scholarships. Always confirm final deadlines on the host portal.
             </p>
           </div>
 
           <div className="md:col-span-2 space-y-2.5 text-sm">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#171B19]">Explore</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#111827]">Explore</p>
             <ul className="space-y-2">
               <li>
-                <Link href="/discover" className="hover:text-[#183D32] transition-colors">
+                <Link href="/discover" className="hover:text-[#244FD1] transition-colors">
                   University Directory
                 </Link>
               </li>
               <li>
-                <Link href="/destinations" className="hover:text-[#183D32] transition-colors">
+                <Link href="/destinations" className="hover:text-[#244FD1] transition-colors">
                   Study Destinations
                 </Link>
               </li>
               <li>
-                <Link href="/compare" className="hover:text-[#183D32] transition-colors">
+                <Link href="/compare" className="hover:text-[#244FD1] transition-colors">
                   Side-by-Side Compare
                 </Link>
               </li>
               <li>
-                <Link href="/scholarships" className="hover:text-[#183D32] transition-colors">
+                <Link href="/scholarships" className="hover:text-[#244FD1] transition-colors">
                   Scholarships
                 </Link>
               </li>
@@ -61,32 +61,32 @@ export function SiteFooter() {
           </div>
 
           <div className="md:col-span-2 space-y-2.5 text-sm">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#171B19]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#111827]">
               Workspace
             </p>
             <ul className="space-y-2">
               <li>
-                <Link href="/dashboard" className="hover:text-[#183D32] transition-colors">
+                <Link href="/dashboard" className="hover:text-[#244FD1] transition-colors">
                   Student Dashboard
                 </Link>
               </li>
               <li>
-                <Link href="/eligibility" className="hover:text-[#183D32] transition-colors">
+                <Link href="/eligibility" className="hover:text-[#244FD1] transition-colors">
                   Eligibility Audit
                 </Link>
               </li>
               <li>
-                <Link href="/applications" className="hover:text-[#183D32] transition-colors">
+                <Link href="/applications" className="hover:text-[#244FD1] transition-colors">
                   Application Tracker
                 </Link>
               </li>
               <li>
-                <Link href="/financial-planner" className="hover:text-[#183D32] transition-colors">
+                <Link href="/financial-planner" className="hover:text-[#244FD1] transition-colors">
                   Cost Estimator
                 </Link>
               </li>
               <li>
-                <Link href="/roadmap" className="hover:text-[#183D32] transition-colors">
+                <Link href="/roadmap" className="hover:text-[#244FD1] transition-colors">
                   Admissions Roadmap
                 </Link>
               </li>
@@ -94,7 +94,7 @@ export function SiteFooter() {
           </div>
 
           <div className="md:col-span-4 space-y-2.5 text-sm">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#171B19]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#111827]">
               12 Study Destinations
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2">
@@ -102,7 +102,7 @@ export function SiteFooter() {
                 <Link
                   key={dest.slug}
                   href={`/destinations/${dest.slug}`}
-                  className="hover:text-[#183D32] transition-colors truncate"
+                  className="hover:text-[#244FD1] transition-colors truncate"
                 >
                   {dest.label}
                 </Link>
@@ -111,7 +111,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-[#E2DFD7] pt-6 text-xs text-[#5B645F]">
+        <div className="mt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-[#DEE4ED] pt-6 text-xs text-[#5D6B80]">
           <span>Avenir Education Platform · Verified admissions reference workspace.</span>
           <span>
             Campus imagery sourced from Wikimedia Commons under open Creative Commons / Public Domain licenses.

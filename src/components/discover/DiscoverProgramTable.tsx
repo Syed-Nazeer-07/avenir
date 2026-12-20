@@ -32,7 +32,7 @@ export function DiscoverProgramTable({
     <Card className="overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[820px] text-left text-xs sm:text-sm">
-          <thead className="border-b border-[#E2DFD7] bg-[#EFEDE7]/70 text-[11px] font-semibold uppercase tracking-wider text-[#434B47]">
+          <thead className="border-b border-[#DEE4ED] bg-[#EFF3F8]/70 text-[11px] font-semibold uppercase tracking-wider text-[#46546A]">
             <tr>
               <th className="px-4 py-3">Program &amp; University</th>
               <th className="px-4 py-3">Format</th>
@@ -42,7 +42,7 @@ export function DiscoverProgramTable({
               <th className="px-4 py-3 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E2DFD7]">
+          <tbody className="divide-y divide-[#DEE4ED]">
             {items.map((item) => {
               const { program, university, country } = item;
               const deadline = computeDeadlineState(
@@ -54,34 +54,34 @@ export function DiscoverProgramTable({
               const isCompared = compareIds.includes(program.id);
 
               return (
-                <tr key={program.id} className="hover:bg-[#F7F6F2]/75">
+                <tr key={program.id} className="hover:bg-[#F7F9FC]/75">
                   <td className="px-4 py-3">
                     <Link
                       href={`/programs/${program.slug}`}
-                      className="font-semibold text-[#171B19] hover:text-[#183D32]"
+                      className="font-semibold text-[#111827] hover:text-[#244FD1]"
                     >
                       {program.name}
                     </Link>
-                    <p className="text-xs text-[#5B645F]">
+                    <p className="text-xs text-[#5D6B80]">
                       <Link href={`/universities/${university.slug}`} className="hover:underline">
                         {university.shortName}
                       </Link>{" "}
                       · {university.city}, {country.name}
                     </p>
                   </td>
-                  <td className="px-4 py-3 text-xs capitalize text-[#434B47]">
+                  <td className="px-4 py-3 text-xs capitalize text-[#46546A]">
                     {program.degreeLevel} · {program.studyFormat} ({program.durationMonths}m)
                   </td>
-                  <td className="px-4 py-3 font-mono font-medium text-[#171B19] tabular-nums">
+                  <td className="px-4 py-3 font-mono font-medium text-[#111827] tabular-nums">
                     {tuition.primary}
                   </td>
-                  <td className="px-4 py-3 text-xs text-[#434B47]">
+                  <td className="px-4 py-3 text-xs text-[#46546A]">
                     {program.ieltsMin ? `IELTS ${program.ieltsMin}` : "Check"}{" "}
-                    <span className="text-[#5B645F] capitalize">
+                    <span className="text-[#5D6B80] capitalize">
                       · {program.grePolicy.replaceAll("_", " ")}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-xs tabular-nums text-[#434B47]">
+                  <td className="px-4 py-3 text-xs tabular-nums text-[#46546A]">
                     {deadline.urgency === "passed" ? "Cycle closed · verify next" : deadline.label}
                   </td>
                   <td className="px-4 py-3">
@@ -99,7 +99,7 @@ export function DiscoverProgramTable({
                         type="button"
                         size="sm"
                         variant="outline"
-                        className={isCompared ? "bg-[#E9F0ED] border-[#183D32] text-[#183D32]" : ""}
+                        className={isCompared ? "bg-[#EDF2FF] border-[#244FD1] text-[#244FD1]" : ""}
                         onClick={() => onToggleCompare(program.id)}
                       >
                         {isCompared ? "Added" : "Compare"}

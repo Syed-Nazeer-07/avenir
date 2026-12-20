@@ -46,13 +46,13 @@ export function DeadlineInboxBanner({
     const first = items[0];
     return (
       <Card className="p-4 border-[#E5CFA2] bg-[#FCF7ED] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-start gap-2.5 text-xs text-[#705A34]">
+        <div className="flex items-start gap-2.5 text-xs text-[#3555A8]">
           <Bell className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
           <div>
-            <p className="font-semibold text-[#171B19]">
+            <p className="font-semibold text-[#111827]">
               {items.length} unread deadline reminder{items.length === 1 ? "" : "s"}
             </p>
-            <p className="text-[#4A524E] mt-0.5">
+            <p className="text-[#4C5A70] mt-0.5">
               {first.title} {first.dueDate ? `(Due ${first.dueDate})` : ""}
             </p>
           </div>
@@ -80,14 +80,14 @@ export function DeadlineInboxBanner({
 
   return (
     <Card className="p-4 border-[#E5CFA2] bg-[#FCF7ED] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div className="flex items-start gap-2.5 text-xs text-[#705A34]">
+      <div className="flex items-start gap-2.5 text-xs text-[#3555A8]">
         <Bell className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
         <div>
-          <p className="font-semibold text-[#171B19]">
+          <p className="font-semibold text-[#111827]">
             {fallbackAlert!.count} upcoming deadline{fallbackAlert!.count === 1 ? "" : "s"} within{" "}
             {leadDays} days
           </p>
-          <p className="text-[#4A524E] mt-0.5">
+          <p className="text-[#4C5A70] mt-0.5">
             Next: {fallbackAlert!.nextUniversityName} — {fallbackAlert!.nextProgramName} (
             {fallbackAlert!.formattedDate})
           </p>

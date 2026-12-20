@@ -58,8 +58,8 @@ function ResetPasswordForm() {
   return (
     <Card className="w-full max-w-md p-8">
       <div className="mb-6">
-        <h1 className="font-serif text-3xl text-[#171B19]">Set a new password</h1>
-        <p className="mt-1.5 text-sm text-[#4A524E]">
+        <h1 className="font-serif text-3xl text-[#111827]">Set a new password</h1>
+        <p className="mt-1.5 text-sm text-[#4C5A70]">
           Choose a strong password of at least 8 characters for your Avenir account.
         </p>
       </div>
@@ -101,21 +101,21 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-[#F7F6F2] px-6 py-8">
+    <div className="min-h-screen flex flex-col justify-between bg-[#F7F9FC] px-6 py-8">
       <header className="mx-auto w-full max-w-5xl flex items-center justify-between">
         <Link href="/">
           <AvenirLogo />
         </Link>
-        <Link href="/auth" className="text-xs font-medium text-[#4A524E] hover:text-[#183D32]">
+        <Link href="/auth" className="text-xs font-medium text-[#4C5A70] hover:text-[#244FD1]">
           Back to sign in
         </Link>
       </header>
       <main className="flex flex-1 items-center justify-center py-12">
-        <Suspense fallback={<div className="text-sm text-[#4A524E]">Loading reset form...</div>}>
+        <Suspense fallback={<div className="text-sm text-[#4C5A70]">Loading reset form...</div>}>
           <ResetPasswordForm />
         </Suspense>
       </main>
-      <footer className="text-center text-xs text-[#5B645F]">Avenir — A world beyond borders.</footer>
+      <footer className="text-center text-xs text-[#5D6B80]">Avenir — A world beyond borders.</footer>
     </div>
   );
 }

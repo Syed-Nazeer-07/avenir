@@ -288,22 +288,22 @@ export function DiscoverWorkbench({
   return (
     <div className="space-y-6 pb-20">
       {/* Header & View Toggle */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#E2DFD7] pb-5">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#DEE4ED] pb-5">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#705A34]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3555A8]">
             Verified Catalogue Workbench
           </p>
-          <h2 className="mt-1 font-serif text-3xl sm:text-4xl text-[#171B19]">
+          <h2 className="mt-1 font-serif text-3xl sm:text-4xl text-[#111827]">
             Discover universities &amp; programs
           </h2>
-          <p className="mt-1 text-sm text-[#434B47]">
+          <p className="mt-1 text-sm text-[#46546A]">
             {totalMatches} of {totalCatalogueCount} programs matching across {countries.length}{" "}
             study destinations.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-md border border-[#E2DFD7] bg-[#FFFFFF] p-0.5">
+          <div className="inline-flex rounded-md border border-[#DEE4ED] bg-[#FFFFFF] p-0.5">
             <button
               type="button"
               onClick={() => setViewMode("cards")}
@@ -312,8 +312,8 @@ export function DiscoverWorkbench({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded px-2.5 py-1.5 text-xs font-medium transition-colors",
                 viewMode === "cards"
-                  ? "bg-[#183D32] text-[#F7F6F2]"
-                  : "text-[#434B47] hover:text-[#171B19]",
+                  ? "bg-[#244FD1] text-[#F7F9FC]"
+                  : "text-[#46546A] hover:text-[#111827]",
               )}
             >
               <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
@@ -327,8 +327,8 @@ export function DiscoverWorkbench({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded px-2.5 py-1.5 text-xs font-medium transition-colors",
                 viewMode === "table"
-                  ? "bg-[#183D32] text-[#F7F6F2]"
-                  : "text-[#434B47] hover:text-[#171B19]",
+                  ? "bg-[#244FD1] text-[#F7F9FC]"
+                  : "text-[#46546A] hover:text-[#111827]",
               )}
             >
               <List className="h-3.5 w-3.5" aria-hidden="true" />
@@ -360,7 +360,7 @@ export function DiscoverWorkbench({
       <div className="flex flex-col xl:flex-row gap-6 items-start">
         <aside
           aria-label="Catalogue filters"
-          className="hidden xl:block w-72 shrink-0 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-lg border border-[#E2DFD7] bg-[#FFFFFF] p-5"
+          className="hidden xl:block w-72 shrink-0 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-lg border border-[#DEE4ED] bg-[#FFFFFF] p-5"
         >
           <DiscoverFilterSidebar {...sidebarProps} />
         </aside>
@@ -368,18 +368,18 @@ export function DiscoverWorkbench({
         {mobileDrawerOpen ? (
           <div className="fixed inset-0 z-50 xl:hidden flex">
             <div
-              className="fixed inset-0 bg-[#171B19]/40"
+              className="fixed inset-0 bg-[#111827]/40"
               onClick={() => setMobileDrawerOpen(false)}
               aria-hidden="true"
             />
-            <aside className="relative z-10 w-80 max-w-[88vw] h-full overflow-y-auto bg-[#FFFFFF] border-r border-[#E2DFD7] p-5">
+            <aside className="relative z-10 w-80 max-w-[88vw] h-full overflow-y-auto bg-[#FFFFFF] border-r border-[#DEE4ED] p-5">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-sm font-semibold text-[#171B19]">Filters</span>
+                <span className="text-sm font-semibold text-[#111827]">Filters</span>
                 <button
                   type="button"
                   aria-label="Close filters"
                   onClick={() => setMobileDrawerOpen(false)}
-                  className="rounded p-1.5 text-[#434B47] hover:bg-[#EFEDE7]"
+                  className="rounded p-1.5 text-[#46546A] hover:bg-[#EFF3F8]"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -395,7 +395,7 @@ export function DiscoverWorkbench({
             <div className="grid gap-3 md:grid-cols-12 items-end">
               <div className="md:col-span-5 relative flex items-center">
                 <Search
-                  className="h-4 w-4 text-[#5B645F] absolute left-3 pointer-events-none"
+                  className="h-4 w-4 text-[#5D6B80] absolute left-3 pointer-events-none"
                   aria-hidden="true"
                 />
                 <input
@@ -404,7 +404,7 @@ export function DiscoverWorkbench({
                   placeholder="Search ETH Zurich, ML, Cybersecurity..."
                   value={filters.q}
                   onChange={(e) => updateFilter("q", e.target.value)}
-                  className="h-10 w-full rounded-md border border-[#CCC8BD] bg-[#FFFFFF] pl-9 pr-3 text-sm text-[#171B19] placeholder:text-[#5B645F] focus:border-[#183D32]"
+                  className="h-10 w-full rounded-md border border-[#C9D2E0] bg-[#FFFFFF] pl-9 pr-3 text-sm text-[#111827] placeholder:text-[#5D6B80] focus:border-[#244FD1]"
                 />
               </div>
 
@@ -460,21 +460,21 @@ export function DiscoverWorkbench({
             </div>
 
             {isAuthenticated ? (
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2DFD7] pt-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DEE4ED] pt-3">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[11px] font-medium text-[#5B645F]">Saved views:</span>
+                  <span className="text-[11px] font-medium text-[#5D6B80]">Saved views:</span>
                   {savedFilters.length === 0 ? (
-                    <span className="text-[11px] text-[#5B645F]">None yet</span>
+                    <span className="text-[11px] text-[#5D6B80]">None yet</span>
                   ) : (
                     savedFilters.map((sf) => (
                       <span
                         key={sf.id}
-                        className="inline-flex items-center gap-1 rounded border border-[#E2DFD7] bg-[#F7F6F2] pl-2.5 pr-1 py-0.5 text-xs"
+                        className="inline-flex items-center gap-1 rounded border border-[#DEE4ED] bg-[#F7F9FC] pl-2.5 pr-1 py-0.5 text-xs"
                       >
                         <button
                           type="button"
                           onClick={() => applySavedFilter(sf)}
-                          className="font-medium text-[#183D32] hover:underline"
+                          className="font-medium text-[#244FD1] hover:underline"
                         >
                           {sf.name}
                         </button>
@@ -482,7 +482,7 @@ export function DiscoverWorkbench({
                           type="button"
                           aria-label={`Delete saved filter ${sf.name}`}
                           onClick={() => handleDeleteSavedFilter(sf.id)}
-                          className="rounded p-0.5 text-[#5B645F] hover:text-[#9E342D]"
+                          className="rounded p-0.5 text-[#5D6B80] hover:text-[#9E342D]"
                         >
                           <Trash2 className="h-3 w-3" aria-hidden="true" />
                         </button>
@@ -498,7 +498,7 @@ export function DiscoverWorkbench({
                     placeholder="Save filter name..."
                     value={filterName}
                     onChange={(e) => setFilterName(e.target.value)}
-                    className="h-8 w-40 rounded border border-[#CCC8BD] bg-[#FFFFFF] px-2.5 text-xs text-[#171B19]"
+                    className="h-8 w-40 rounded border border-[#C9D2E0] bg-[#FFFFFF] px-2.5 text-xs text-[#111827]"
                   />
                   <Button type="submit" variant="outline" size="sm" loading={savingFilter}>
                     <Save className="h-3 w-3" aria-hidden="true" />
@@ -554,7 +554,7 @@ export function DiscoverWorkbench({
           </div>
 
           {totalPages > 1 ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2DFD7] pt-4 text-xs text-[#434B47]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DEE4ED] pt-4 text-xs text-[#46546A]">
               <span className="tabular-nums">
                 Showing {(safePage - 1) * PAGE_SIZE + 1}–
                 {Math.min(safePage * PAGE_SIZE, totalMatches)} of {totalMatches} programs (Page{" "}

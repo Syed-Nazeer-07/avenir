@@ -82,8 +82,8 @@ export function RoadmapCalendar({ events }: { events: CalendarDeadlineEvent[] })
     <Card className="p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-sm font-semibold text-[#171B19]">{monthLabel}</h3>
-          <p className="text-xs text-[#5B645F]">
+          <h3 className="text-sm font-semibold text-[#111827]">{monthLabel}</h3>
+          <p className="text-xs text-[#5D6B80]">
             Deadlines and milestones scheduled in your personalized Avenir Journey
           </p>
         </div>
@@ -110,11 +110,11 @@ export function RoadmapCalendar({ events }: { events: CalendarDeadlineEvent[] })
         </div>
       </div>
 
-      <div className="grid grid-cols-7 border-t border-l border-[#E2DFD7] rounded-md overflow-hidden">
+      <div className="grid grid-cols-7 border-t border-l border-[#DEE4ED] rounded-md overflow-hidden">
         {WEEKDAYS.map((dayName) => (
           <div
             key={dayName}
-            className="border-r border-b border-[#E2DFD7] bg-[#F7F6F2] px-2 py-1.5 text-[11px] font-semibold text-[#5B645F] text-center"
+            className="border-r border-b border-[#DEE4ED] bg-[#F7F9FC] px-2 py-1.5 text-[11px] font-semibold text-[#5D6B80] text-center"
           >
             {dayName}
           </div>
@@ -123,7 +123,7 @@ export function RoadmapCalendar({ events }: { events: CalendarDeadlineEvent[] })
         {Array.from({ length: firstDow }).map((_, idx) => (
           <div
             key={`pad-${idx}`}
-            className="min-h-[84px] border-r border-b border-[#E2DFD7] bg-[#FAF9F6]"
+            className="min-h-[84px] border-r border-b border-[#DEE4ED] bg-[#FCFDFF]"
           />
         ))}
 
@@ -133,9 +133,9 @@ export function RoadmapCalendar({ events }: { events: CalendarDeadlineEvent[] })
           return (
             <div
               key={dayNum}
-              className="min-h-[84px] border-r border-b border-[#E2DFD7] bg-[#FFFFFF] p-1.5 space-y-1"
+              className="min-h-[84px] border-r border-b border-[#DEE4ED] bg-[#FFFFFF] p-1.5 space-y-1"
             >
-              <span className="font-mono text-[11px] font-medium text-[#5B645F]">
+              <span className="font-mono text-[11px] font-medium text-[#5D6B80]">
                 {dayNum}
               </span>
               {dayEvents.map((ev) => (
@@ -144,10 +144,10 @@ export function RoadmapCalendar({ events }: { events: CalendarDeadlineEvent[] })
                   title={`${ev.date}: ${ev.title}`}
                   className={`rounded px-1.5 py-0.5 text-[10px] leading-tight truncate ${
                     ev.kind === "application"
-                      ? "bg-[#183D32] text-[#F7F6F2]"
+                      ? "bg-[#244FD1] text-[#F7F9FC]"
                       : ev.status === "completed"
                         ? "bg-[#E8F2ED] text-[#1D5C43]"
-                        : "bg-[#F5F0E4] text-[#705A34]"
+                        : "bg-[#EEF2FF] text-[#3555A8]"
                   }`}
                 >
                   {ev.title}

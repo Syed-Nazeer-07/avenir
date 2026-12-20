@@ -173,7 +173,7 @@ export default async function HomePage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F6F2]">
+    <div className="min-h-screen flex flex-col bg-[#F7F9FC]">
       <SiteHeader user={user} activePath="/" />
       <main className="flex-1">
         <LandingShowcase

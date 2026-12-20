@@ -15,12 +15,12 @@ export function DiscoverCompareBar({
   if (compareIds.length === 0) return null;
 
   return (
-    <div className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2 w-[92vw] max-w-2xl rounded-xl border border-[#183D32] bg-[#183D32] px-4 py-3 text-[#F7F6F2] shadow-[0_14px_32px_rgba(23,27,25,0.22)] flex flex-wrap items-center justify-between gap-3">
+    <div className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2 w-[92vw] max-w-2xl rounded-xl border border-[#244FD1] bg-[#244FD1] px-4 py-3 text-[#F7F9FC] shadow-[0_14px_32px_rgba(17,24,39,0.22)] flex flex-wrap items-center justify-between gap-3">
       <div className="text-xs">
         <span className="font-semibold">
           {compareIds.length} of 4 selected for comparison
         </span>
-        <p className="text-[#D9E3DF]">
+        <p className="text-[#DCE5F8]">
           {compareIds.length < 2
             ? "Select one more program to launch side-by-side comparison."
             : "Ready to inspect fees, eligibility & deadlines side by side."}
@@ -32,7 +32,7 @@ export function DiscoverCompareBar({
           size="sm"
           variant="ghost"
           onClick={onClear}
-          className="text-[#D9E3DF] hover:bg-[#112D25] hover:text-[#F7F6F2]"
+          className="text-[#DCE5F8] hover:bg-[#193CA8] hover:text-[#F7F9FC]"
         >
           Clear
         </Button>
@@ -40,7 +40,7 @@ export function DiscoverCompareBar({
           <Link href={`/compare?programs=${compareIds.join(",")}`}>
             <Button
               size="sm"
-              className="bg-[#F7F6F2] text-[#171B19] border-[#F7F6F2] hover:bg-[#EFEDE7]"
+              className="bg-[#F7F9FC] text-[#111827] border-[#F7F9FC] hover:bg-[#EFF3F8]"
             >
               Compare now
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

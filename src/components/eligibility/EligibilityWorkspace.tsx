@@ -80,15 +80,15 @@ export function EligibilityWorkspace({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#E2DFD7] pb-5">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#DEE4ED] pb-5">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#705A34]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3555A8]">
             Explainable Rules Audit
           </p>
-          <h2 className="mt-1 font-serif text-3xl text-[#171B19]">
+          <h2 className="mt-1 font-serif text-3xl text-[#111827]">
             Profile Eligibility Assessment
           </h2>
-          <p className="mt-1 text-sm text-[#434B47]">
+          <p className="mt-1 text-sm text-[#46546A]">
             Rule-based evaluation against published official thresholds — never fabricated admission odds.
           </p>
         </div>
@@ -128,26 +128,26 @@ export function EligibilityWorkspace({
       {/* Summary Strip */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Card className="p-4 border-[#C3DFD0]">
-          <p className="text-xs text-[#5B645F]">Meets published minimum</p>
+          <p className="text-xs text-[#5D6B80]">Meets published minimum</p>
           <p className="mt-1 font-mono text-2xl font-semibold text-[#1D5C43] tabular-nums">
             {counts.met}
           </p>
         </Card>
         <Card className="p-4 border-[#E8D5B2]">
-          <p className="text-xs text-[#5B645F]">Partially satisfied</p>
+          <p className="text-xs text-[#5D6B80]">Partially satisfied</p>
           <p className="mt-1 font-mono text-2xl font-semibold text-[#7E5514] tabular-nums">
             {counts.partial}
           </p>
         </Card>
         <Card className="p-4 border-[#EBCAC8]">
-          <p className="text-xs text-[#5B645F]">Below published minimum</p>
+          <p className="text-xs text-[#5D6B80]">Below published minimum</p>
           <p className="mt-1 font-mono text-2xl font-semibold text-[#9E342D] tabular-nums">
             {counts.notMet}
           </p>
         </Card>
         <Card className="p-4">
-          <p className="text-xs text-[#5B645F]">Insufficient / holistic only</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-[#4E5652] tabular-nums">
+          <p className="text-xs text-[#5D6B80]">Insufficient / holistic only</p>
+          <p className="mt-1 font-mono text-2xl font-semibold text-[#4B576B] tabular-nums">
             {counts.insufficient}
           </p>
         </Card>
@@ -157,31 +157,31 @@ export function EligibilityWorkspace({
       <Card className="p-4 bg-[#FFFFFF] flex flex-wrap items-center justify-between gap-4 text-xs">
         <div className="flex flex-wrap gap-6">
           <div>
-            <span className="text-[#5B645F]">GPA: </span>
-            <strong className="font-mono text-[#171B19]">
+            <span className="text-[#5D6B80]">GPA: </span>
+            <strong className="font-mono text-[#111827]">
               {profile.gpaValue !== null ? `${profile.gpaValue} (${profile.gpaScale})` : "Not entered"}
             </strong>
           </div>
           <div>
-            <span className="text-[#5B645F]">IELTS: </span>
-            <strong className="font-mono text-[#171B19]">
+            <span className="text-[#5D6B80]">IELTS: </span>
+            <strong className="font-mono text-[#111827]">
               {profile.ieltsScore ?? "Not entered"}
             </strong>
           </div>
           <div>
-            <span className="text-[#5B645F]">TOEFL: </span>
-            <strong className="font-mono text-[#171B19]">
+            <span className="text-[#5D6B80]">TOEFL: </span>
+            <strong className="font-mono text-[#111827]">
               {profile.toeflScore ?? "Not entered"}
             </strong>
           </div>
           <div>
-            <span className="text-[#5B645F]">GRE Quant: </span>
-            <strong className="font-mono text-[#171B19]">
+            <span className="text-[#5D6B80]">GRE Quant: </span>
+            <strong className="font-mono text-[#111827]">
               {profile.greQuant ?? "Not entered"}
             </strong>
           </div>
         </div>
-        <Link href="/profile" className="font-medium text-[#183D32] hover:underline">
+        <Link href="/profile" className="font-medium text-[#244FD1] hover:underline">
           Update scores →
         </Link>
       </Card>
@@ -196,20 +196,20 @@ export function EligibilityWorkspace({
             <Card key={program.id} className="overflow-hidden">
               <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-xs font-medium text-[#705A34]">
+                  <p className="text-xs font-medium text-[#3555A8]">
                     {university.name} · {country.name} ·{" "}
                     <span className="capitalize">{program.studyFormat}</span>
                   </p>
-                  <h3 className="text-base sm:text-lg font-semibold text-[#171B19] mt-0.5">
+                  <h3 className="text-base sm:text-lg font-semibold text-[#111827] mt-0.5">
                     <Link
                       href={`/programs/${program.slug}`}
-                      className="hover:text-[#183D32]"
+                      className="hover:text-[#244FD1]"
                     >
                       {program.name}
                     </Link>
                   </h3>
                   {!isExpanded ? (
-                    <p className="mt-1 text-xs text-[#434B47] line-clamp-1">
+                    <p className="mt-1 text-xs text-[#46546A] line-clamp-1">
                       {assessment.qualitativeGuidance}
                     </p>
                   ) : null}
@@ -222,7 +222,7 @@ export function EligibilityWorkspace({
                       type="button"
                       aria-expanded={isExpanded}
                       onClick={() => toggleRow(program.id)}
-                      className="rounded border border-[#E2DFD7] bg-[#F7F6F2] p-1.5 text-[#434B47] hover:border-[#183D32]"
+                      className="rounded border border-[#DEE4ED] bg-[#F7F9FC] p-1.5 text-[#46546A] hover:border-[#244FD1]"
                       aria-label={isExpanded ? `Collapse ${program.name}` : `Expand ${program.name}`}
                     >
                       {isExpanded ? (
@@ -236,8 +236,8 @@ export function EligibilityWorkspace({
               </div>
 
               {isExpanded ? (
-                <div className="border-t border-[#E2DFD7] bg-[#F7F6F2]/60 p-4 sm:p-5 space-y-4">
-                  <p className="text-xs sm:text-sm text-[#434B47] leading-relaxed">
+                <div className="border-t border-[#DEE4ED] bg-[#F7F9FC]/60 p-4 sm:p-5 space-y-4">
+                  <p className="text-xs sm:text-sm text-[#46546A] leading-relaxed">
                     {assessment.qualitativeGuidance}
                   </p>
 
@@ -252,11 +252,11 @@ export function EligibilityWorkspace({
                       <div
                         key={c.criterion}
                         className={cn(
-                          "rounded-md border border-[#E2DFD7] bg-[#FFFFFF] p-3.5 space-y-1.5",
+                          "rounded-md border border-[#DEE4ED] bg-[#FFFFFF] p-3.5 space-y-1.5",
                         )}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-semibold text-[#171B19]">{c.criterion}</span>
+                          <span className="text-xs font-semibold text-[#111827]">{c.criterion}</span>
                           {c.status === "met" ? (
                             <CheckCircle2 className="h-3.5 w-3.5 text-[#1D5C43]" aria-hidden="true" />
                           ) : c.status === "not_met" ? (
@@ -264,29 +264,29 @@ export function EligibilityWorkspace({
                           ) : c.status === "partial" ? (
                             <Clock className="h-3.5 w-3.5 text-[#7E5514]" aria-hidden="true" />
                           ) : (
-                            <HelpCircle className="h-3.5 w-3.5 text-[#5B645F]" aria-hidden="true" />
+                            <HelpCircle className="h-3.5 w-3.5 text-[#5D6B80]" aria-hidden="true" />
                           )}
                         </div>
-                        <p className="text-[11px] text-[#434B47] leading-relaxed">
+                        <p className="text-[11px] text-[#46546A] leading-relaxed">
                           {c.explanation}
                         </p>
                       </div>
                     ))}
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E2DFD7] text-xs">
-                    <div className="text-[#5B645F]">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#DEE4ED] text-xs">
+                    <div className="text-[#5D6B80]">
                       {assessment.missingProfileFields.length > 0 ? (
                         <span>
                           Missing in your profile:{" "}
-                          <strong className="text-[#171B19]">
+                          <strong className="text-[#111827]">
                             {assessment.missingProfileFields.join(", ")}
                           </strong>
                         </span>
                       ) : assessment.missingProgramFields.length > 0 ? (
                         <span>
                           Unpublished by department:{" "}
-                          <strong className="text-[#171B19]">
+                          <strong className="text-[#111827]">
                             {assessment.missingProgramFields.join(", ")}
                           </strong>
                         </span>
@@ -301,7 +301,7 @@ export function EligibilityWorkspace({
                       href={program.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-[#183D32] hover:underline"
+                      className="inline-flex items-center gap-1 font-medium text-[#244FD1] hover:underline"
                     >
                       Verify official requirements
                       <ArrowUpRight className="h-3 w-3" aria-hidden="true" />

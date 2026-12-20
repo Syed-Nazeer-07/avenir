@@ -37,11 +37,11 @@ export function SiteHeader({
       className={cn(
         "sticky top-0 z-40 w-full transition-all duration-200",
         scrolled
-          ? "border-b border-[#E2DFD7] bg-[#F7F6F2]/94 backdrop-blur-md shadow-[0_1px_6px_rgba(23,27,25,0.03)]"
-          : "border-b border-[#E2DFD7]/50 bg-[#F7F6F2]/88 backdrop-blur-xs",
+          ? "border-b border-[#DEE4ED] bg-[#FFFFFF]/94 backdrop-blur-md shadow-[0_1px_6px_rgba(17,24,39,0.03)]"
+          : "border-b border-[#DEE4ED]/50 bg-[#FFFFFF]/88 backdrop-blur-xs",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
         <Link href="/" aria-label="Avenir home" className="shrink-0">
           <AvenirLogo size="md" />
         </Link>
@@ -57,14 +57,14 @@ export function SiteHeader({
                 href={item.href}
                 className={cn(
                   "relative py-1 text-sm font-medium transition-colors",
-                  isActive ? "text-[#183D32]" : "text-[#434B47] hover:text-[#171B19]",
+                  isActive ? "text-[#244FD1]" : "text-[#46546A] hover:text-[#111827]",
                 )}
               >
                 {item.label}
                 {isActive ? (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-[2px] h-[2px] rounded-full bg-[#183D32]"
+                    className="absolute inset-x-0 -bottom-[2px] h-[2px] rounded-full bg-[#244FD1]"
                   />
                 ) : null}
               </Link>
@@ -81,7 +81,7 @@ export function SiteHeader({
             <>
               <Link
                 href="/auth"
-                className="px-3 py-2 text-sm font-medium text-[#171B19] hover:text-[#183D32] transition-colors"
+                className="px-3 py-2 text-sm font-medium text-[#111827] hover:text-[#244FD1] transition-colors"
               >
                 Sign in
               </Link>
@@ -97,27 +97,27 @@ export function SiteHeader({
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="lg:hidden rounded-md p-2 text-[#171B19] hover:bg-[#EFEDE7]"
+          className="lg:hidden rounded-md p-2 text-[#111827] hover:bg-[#EFF3F8]"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {mobileOpen ? (
-        <div className="lg:hidden border-t border-[#E2DFD7] bg-[#F7F6F2] px-5 py-4 space-y-3">
+        <div className="lg:hidden border-t border-[#DEE4ED] bg-[#F7F9FC] px-5 py-4 space-y-3">
           <nav aria-label="Mobile navigation" className="flex flex-col space-y-1.5">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-md px-2.5 py-2 text-sm font-medium text-[#171B19] hover:bg-[#EFEDE7]"
+                className="rounded-md px-2.5 py-2 text-sm font-medium text-[#111827] hover:bg-[#EFF3F8]"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
-          <div className="flex flex-col gap-2 pt-3 border-t border-[#E2DFD7]">
+          <div className="flex flex-col gap-2 pt-3 border-t border-[#DEE4ED]">
             {user ? (
               <Link href="/dashboard" onClick={() => setMobileOpen(false)}>
                 <Button className="w-full">Open workspace</Button>

@@ -34,10 +34,10 @@ export function AvenirLogo({
   const dimension = MARK_SIZES[size];
   const isLight = tone === "light";
 
-  const frameFill = isLight ? "#F7F6F2" : "#183D32";
-  const apexStroke = isLight ? "#183D32" : "#F7F6F2";
-  const horizonStroke = isLight ? "#9E8457" : "#B6A17A";
-  const baselineStroke = isLight ? "rgba(24,61,50,0.28)" : "rgba(247,246,242,0.32)";
+  const frameFill = isLight ? "#F7F9FC" : "#244FD1";
+  const apexStroke = isLight ? "#244FD1" : "#F7F9FC";
+  const horizonStroke = isLight ? "#496DCF" : "#A4B8F4";
+  const baselineStroke = isLight ? "rgba(36,79,209,0.28)" : "rgba(247,249,252,0.32)";
 
   const mark = (
     <svg
@@ -81,7 +81,7 @@ export function AvenirLogo({
       className={cn(
         "font-semibold leading-none select-none",
         TEXT_SIZES[size],
-        isLight ? "text-[#F7F6F2]" : "text-[#171B19]",
+        isLight ? "text-[#F7F9FC]" : "text-[#111827]",
       )}
     >
       Avenir

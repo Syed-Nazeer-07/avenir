@@ -115,13 +115,13 @@ export function DocumentVault({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#E2DFD7] pb-5">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#183D32]">
+      <div className="border-b border-[#DEE4ED] pb-5">
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#244FD1]">
           <FolderLock className="h-4 w-4" aria-hidden="true" />
           Private Authenticated Storage
         </div>
-        <h2 className="mt-1 font-serif text-3xl text-[#171B19]">Document Workspace</h2>
-        <p className="mt-1 text-sm text-[#4A524E]">
+        <h2 className="mt-1 font-serif text-3xl text-[#111827]">Document Workspace</h2>
+        <p className="mt-1 text-sm text-[#4C5A70]">
           Files are verified by signature, stored outside public directories, and accessible exclusively to your account.
         </p>
       </div>
@@ -133,7 +133,7 @@ export function DocumentVault({
             <div>
               <label
                 htmlFor="doc-upload-file"
-                className="block text-xs font-medium tracking-wide text-[#4A524E] mb-1.5"
+                className="block text-xs font-medium tracking-wide text-[#4C5A70] mb-1.5"
               >
                 Select file (PDF, DOCX, PNG, JPG · max 10 MB)
               </label>
@@ -142,7 +142,7 @@ export function DocumentVault({
                 id="doc-upload-file"
                 type="file"
                 accept=".pdf,.docx,.png,.jpg,.jpeg"
-                className="block w-full text-xs text-[#4A524E] file:mr-3 file:rounded-md file:border file:border-[#CCC8BD] file:bg-[#F7F6F2] file:px-3 file:py-2 file:text-xs file:font-medium file:text-[#171B19] hover:file:bg-[#EFEDE7]"
+                className="block w-full text-xs text-[#4C5A70] file:mr-3 file:rounded-md file:border file:border-[#C9D2E0] file:bg-[#F7F9FC] file:px-3 file:py-2 file:text-xs file:font-medium file:text-[#111827] hover:file:bg-[#EFF3F8]"
               />
             </div>
 
@@ -205,8 +205,8 @@ export function DocumentVault({
           onClick={() => setCategoryFilter("all")}
           className={`rounded-full px-3 py-1.5 text-xs font-medium ${
             categoryFilter === "all"
-              ? "bg-[#183D32] text-[#F7F6F2]"
-              : "border border-[#E2DFD7] bg-[#FFFFFF] text-[#4A524E]"
+              ? "bg-[#244FD1] text-[#F7F9FC]"
+              : "border border-[#DEE4ED] bg-[#FFFFFF] text-[#4C5A70]"
           }`}
         >
           All ({documents.length})
@@ -218,8 +218,8 @@ export function DocumentVault({
             onClick={() => setCategoryFilter(val)}
             className={`rounded-full px-3 py-1.5 text-xs font-medium ${
               categoryFilter === val
-                ? "bg-[#183D32] text-[#F7F6F2]"
-                : "border border-[#E2DFD7] bg-[#FFFFFF] text-[#4A524E]"
+                ? "bg-[#244FD1] text-[#F7F9FC]"
+                : "border border-[#DEE4ED] bg-[#FFFFFF] text-[#4C5A70]"
             }`}
           >
             {label}
@@ -235,7 +235,7 @@ export function DocumentVault({
           description="Upload transcripts, statements of purpose, recommendation copies, or score PDFs above."
         />
       ) : (
-        <div className="divide-y divide-[#E2DFD7] rounded-lg border border-[#E2DFD7] bg-[#FFFFFF]">
+        <div className="divide-y divide-[#DEE4ED] rounded-lg border border-[#DEE4ED] bg-[#FFFFFF]">
           {visibleDocuments.map((doc) => (
             <div
               key={doc.id}
@@ -249,14 +249,14 @@ export function DocumentVault({
                       {appLabelMap.get(doc.applicationId) ?? "Linked application"}
                     </Badge>
                   ) : null}
-                  <span className="font-mono text-[11px] text-[#5B645F]">
+                  <span className="font-mono text-[11px] text-[#5D6B80]">
                     {formatBytes(doc.sizeBytes)}
                   </span>
                 </div>
-                <p className="text-sm font-semibold text-[#171B19] truncate">
+                <p className="text-sm font-semibold text-[#111827] truncate">
                   {doc.originalFilename}
                 </p>
-                {doc.notes ? <p className="text-xs text-[#434B47]">{doc.notes}</p> : null}
+                {doc.notes ? <p className="text-xs text-[#46546A]">{doc.notes}</p> : null}
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
@@ -272,7 +272,7 @@ export function DocumentVault({
                   size="sm"
                   aria-label={`Delete document ${doc.originalFilename}`}
                   onClick={() => handleDelete(doc.id)}
-                  className="text-[#5B645F] hover:text-[#9E342D]"
+                  className="text-[#5D6B80] hover:text-[#9E342D]"
                 >
                   <Trash2 className="h-4 w-4" />
                 </Button>

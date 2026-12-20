@@ -28,11 +28,18 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   serverExternalPackages: ["node:sqlite", "pg", "nodemailer"],
   images: {
-    formats: ["image/webp"],
+    loader: "custom",
+    loaderFile: "./src/lib/images/campus-loader.ts",
+    deviceSizes: [640, 960, 1200],
+    imageSizes: [256, 384],
     qualities: [75, 82, 85, 90],
   },
   async headers() {
     return [
+      {
+        source: "/images/optimized-v1/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      },
       {
         source: "/(.*)",
         headers: SECURITY_HEADERS,

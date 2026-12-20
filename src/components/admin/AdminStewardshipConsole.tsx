@@ -214,27 +214,27 @@ export function AdminStewardshipConsole({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2DFD7] pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DEE4ED] pb-5">
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#183D32]">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#244FD1]">
             <Database className="h-4 w-4" aria-hidden="true" />
             Admin Data Stewardship
           </div>
-          <h2 className="mt-1 font-serif text-3xl text-[#171B19]">Verified Catalogue Governance</h2>
-          <p className="text-sm text-[#4A524E]">
+          <h2 className="mt-1 font-serif text-3xl text-[#111827]">Verified Catalogue Governance</h2>
+          <p className="text-sm text-[#4C5A70]">
             Manage source-referenced university records, audit stale/duplicate entries, and inspect source health.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-md border border-[#CCC8BD] bg-[#FFFFFF] p-0.5 text-xs">
+          <div className="inline-flex rounded-md border border-[#C9D2E0] bg-[#FFFFFF] p-0.5 text-xs">
             <button
               type="button"
               onClick={() => setActiveTab("stewardship")}
               className={`rounded px-3 py-1.5 font-medium ${
                 activeTab === "stewardship"
-                  ? "bg-[#183D32] text-[#F7F6F2]"
-                  : "text-[#4A524E]"
+                  ? "bg-[#244FD1] text-[#F7F9FC]"
+                  : "text-[#4C5A70]"
               }`}
             >
               Add &amp; Audit Log
@@ -243,7 +243,7 @@ export function AdminStewardshipConsole({
               type="button"
               onClick={() => setActiveTab("queue")}
               className={`rounded px-3 py-1.5 font-medium ${
-                activeTab === "queue" ? "bg-[#183D32] text-[#F7F6F2]" : "text-[#4A524E]"
+                activeTab === "queue" ? "bg-[#244FD1] text-[#F7F9FC]" : "text-[#4C5A70]"
               }`}
             >
               Verification Queue ({report.missingDataQueue.length + report.expiredDeadlines.length})
@@ -269,34 +269,34 @@ export function AdminStewardshipConsole({
       </div>
 
       {fxStatus ? (
-        <p className="rounded-md border border-[#E2DFD7] bg-[#FFFFFF] px-3.5 py-2 text-xs text-[#4A524E]">
-          Exchange rate feed: <strong className="text-[#171B19]">{fxStatus}</strong>
+        <p className="rounded-md border border-[#DEE4ED] bg-[#FFFFFF] px-3.5 py-2 text-xs text-[#4C5A70]">
+          Exchange rate feed: <strong className="text-[#111827]">{fxStatus}</strong>
         </p>
       ) : null}
 
       {/* Metrics */}
       <div className="grid gap-4 sm:grid-cols-4">
         <Card className="p-4">
-          <p className="text-xs text-[#5B645F]">Institutions / Scholarships</p>
-          <p className="font-mono text-2xl font-semibold text-[#171B19] mt-1">
+          <p className="text-xs text-[#5D6B80]">Institutions / Scholarships</p>
+          <p className="font-mono text-2xl font-semibold text-[#111827] mt-1">
             {stats.totalUniversities} / {stats.totalScholarships}
           </p>
         </Card>
         <Card className="p-4">
-          <p className="text-xs text-[#5B645F]">Total programs</p>
-          <p className="font-mono text-2xl font-semibold text-[#171B19] mt-1">
+          <p className="text-xs text-[#5D6B80]">Total programs</p>
+          <p className="font-mono text-2xl font-semibold text-[#111827] mt-1">
             {stats.totalPrograms}
           </p>
         </Card>
         <Card className="p-4">
-          <p className="text-xs text-[#5B645F]">Fully verified</p>
+          <p className="text-xs text-[#5D6B80]">Fully verified</p>
           <p className="font-mono text-2xl font-semibold text-[#1D5C43] mt-1">
             {stats.verifiedPrograms}
           </p>
         </Card>
         <Card className="p-4">
-          <p className="text-xs text-[#5B645F]">Duplicates / Invalid Links</p>
-          <p className="font-mono text-2xl font-semibold text-[#171B19] mt-1">
+          <p className="text-xs text-[#5D6B80]">Duplicates / Invalid Links</p>
+          <p className="font-mono text-2xl font-semibold text-[#111827] mt-1">
             {report.duplicates.length} / {report.invalidLinks.length}
           </p>
         </Card>
@@ -306,10 +306,10 @@ export function AdminStewardshipConsole({
         <div className="space-y-6">
           <Card className="p-5 flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
-              <h3 className="text-sm font-semibold text-[#171B19]">
+              <h3 className="text-sm font-semibold text-[#111827]">
                 Integrity Audit &amp; Broken-Link Checker
               </h3>
-              <p className="text-xs text-[#4A524E]">
+              <p className="text-xs text-[#4C5A70]">
                 Duplicates: {report.duplicates.length} · Stale (&gt;180d):{" "}
                 {report.staleRecords.length} · Expired cutoffs:{" "}
                 {report.expiredDeadlines.length} · Partial/missing fields:{" "}
@@ -331,18 +331,18 @@ export function AdminStewardshipConsole({
 
           {linkChecks.length > 0 ? (
             <Card className="p-5 space-y-3">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#5B645F]">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#5D6B80]">
                 Live Source Reachability Sample ({linkChecks.length})
               </h4>
-              <div className="divide-y divide-[#E2DFD7] text-xs">
+              <div className="divide-y divide-[#DEE4ED] text-xs">
                 {linkChecks.map((lc) => (
                   <div
                     key={lc.programId}
                     className="py-2 flex flex-wrap items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
-                      <p className="font-medium text-[#171B19]">{lc.name}</p>
-                      <p className="font-mono text-[11px] text-[#5B645F] truncate">
+                      <p className="font-medium text-[#111827]">{lc.name}</p>
+                      <p className="font-mono text-[11px] text-[#5D6B80] truncate">
                         {lc.sourceUrl}
                       </p>
                     </div>
@@ -354,11 +354,11 @@ export function AdminStewardshipConsole({
           ) : null}
 
           <Card className="p-5 space-y-3">
-            <div className="flex items-center gap-2 text-sm font-semibold text-[#171B19]">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#111827]">
               <ShieldAlert className="h-4 w-4 text-[#7E5514]" aria-hidden="true" />
               <span>Expired Cycle Deadlines Requiring Rollover ({report.expiredDeadlines.length})</span>
             </div>
-            <div className="max-h-[300px] overflow-y-auto divide-y divide-[#E2DFD7] text-xs">
+            <div className="max-h-[300px] overflow-y-auto divide-y divide-[#DEE4ED] text-xs">
               {report.expiredDeadlines.slice(0, 40).map((item) => (
                 <div
                   key={`${item.entityType}-${item.id}`}
@@ -369,9 +369,9 @@ export function AdminStewardshipConsole({
                       <Badge tone="partial" className="uppercase font-mono">
                         {item.entityType}
                       </Badge>
-                      <span className="font-semibold text-[#171B19]">{item.name}</span>
+                      <span className="font-semibold text-[#111827]">{item.name}</span>
                     </div>
-                    <p className="text-[#4A524E] mt-0.5">
+                    <p className="text-[#4C5A70] mt-0.5">
                       Cutoff {item.deadline} passed ({item.academicYear}) — review next cycle dates
                     </p>
                   </div>
@@ -379,7 +379,7 @@ export function AdminStewardshipConsole({
                     href={item.sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[#183D32] hover:underline shrink-0"
+                    className="inline-flex items-center gap-1 text-[#244FD1] hover:underline shrink-0"
                   >
                     Source
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -390,11 +390,11 @@ export function AdminStewardshipConsole({
           </Card>
 
           <Card className="p-5 space-y-3">
-            <div className="flex items-center gap-2 text-sm font-semibold text-[#171B19]">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#111827]">
               <ShieldAlert className="h-4 w-4 text-[#7E5514]" aria-hidden="true" />
               <span>Steward Verification &amp; Missing-Data Queue</span>
             </div>
-            <div className="max-h-[460px] overflow-y-auto divide-y divide-[#E2DFD7] text-xs">
+            <div className="max-h-[460px] overflow-y-auto divide-y divide-[#DEE4ED] text-xs">
               {report.missingDataQueue.slice(0, 50).map((item) => (
                 <div
                   key={item.programId}
@@ -403,9 +403,9 @@ export function AdminStewardshipConsole({
                   <div className="space-y-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <VerificationBadge status={item.verificationStatus} />
-                      <span className="font-semibold text-[#171B19]">{item.name}</span>
+                      <span className="font-semibold text-[#111827]">{item.name}</span>
                     </div>
-                    <p className="text-[#4A524E]">
+                    <p className="text-[#4C5A70]">
                       Unpublished / holistic fields:{" "}
                       {item.missingFields.length > 0 ? item.missingFields.join(", ") : "Review requested"}
                     </p>
@@ -415,7 +415,7 @@ export function AdminStewardshipConsole({
                       href={item.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[#183D32] hover:underline"
+                      className="inline-flex items-center gap-1 text-[#244FD1] hover:underline"
                     >
                       Source
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -439,7 +439,7 @@ export function AdminStewardshipConsole({
       ) : (
         <>
           <Card className="p-6">
-            <h3 className="text-base font-semibold text-[#171B19] mb-4">
+            <h3 className="text-base font-semibold text-[#111827] mb-4">
               Add Verified Program Record (Provenance Mandatory)
             </h3>
             {error ? (
@@ -591,21 +591,21 @@ export function AdminStewardshipConsole({
 
           <div className="grid gap-6 lg:grid-cols-12">
             <Card className="lg:col-span-5 p-5 space-y-3">
-              <h3 className="text-sm font-semibold text-[#171B19]">Recent Audit Log</h3>
+              <h3 className="text-sm font-semibold text-[#111827]">Recent Audit Log</h3>
               {stats.auditLogs.length === 0 ? (
-                <p className="text-xs text-[#5B645F]">No steward edits recorded yet.</p>
+                <p className="text-xs text-[#5D6B80]">No steward edits recorded yet.</p>
               ) : (
-                <div className="divide-y divide-[#E2DFD7] text-xs">
+                <div className="divide-y divide-[#DEE4ED] text-xs">
                   {stats.auditLogs.map((log) => (
                     <div key={log.id} className="py-2.5 space-y-1">
                       <div className="flex items-center justify-between">
                         <Badge tone="neutral">{log.action}</Badge>
-                        <span className="font-mono text-[10px] text-[#5B645F]">
+                        <span className="font-mono text-[10px] text-[#5D6B80]">
                           {log.createdAt}
                         </span>
                       </div>
-                      <p className="text-[#171B19]">{log.summary}</p>
-                      <p className="text-[11px] text-[#5B645F]">By {log.actorEmail}</p>
+                      <p className="text-[#111827]">{log.summary}</p>
+                      <p className="text-[11px] text-[#5D6B80]">By {log.actorEmail}</p>
                     </div>
                   ))}
                 </div>
@@ -613,15 +613,15 @@ export function AdminStewardshipConsole({
             </Card>
 
             <Card className="lg:col-span-7 p-5 space-y-3">
-              <h3 className="text-sm font-semibold text-[#171B19]">Catalogue Provenance Overview</h3>
-              <div className="max-h-96 overflow-y-auto divide-y divide-[#E2DFD7] text-xs">
+              <h3 className="text-sm font-semibold text-[#111827]">Catalogue Provenance Overview</h3>
+              <div className="max-h-96 overflow-y-auto divide-y divide-[#DEE4ED] text-xs">
                 {programs.map(({ program, university }) => (
                   <div key={program.id} className="py-2.5 flex items-center justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="font-semibold text-[#171B19] truncate">
+                      <p className="font-semibold text-[#111827] truncate">
                         {university.shortName} · {program.name}
                       </p>
-                      <p className="text-[11px] text-[#5B645F] truncate">
+                      <p className="text-[11px] text-[#5D6B80] truncate">
                         {program.sourceOrganization} · Verified {program.lastVerifiedDate}
                       </p>
                     </div>

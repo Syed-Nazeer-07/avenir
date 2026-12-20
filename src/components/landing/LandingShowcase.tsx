@@ -89,40 +89,33 @@ export function LandingShowcase({
     .slice(0, 11);
 
   return (
-    <div className="bg-[#F7F6F2] text-[#171B19]">
+    <div className="bg-[#F7F9FC] text-[#111827]">
       {/* =====================================================================
           HERO: Asymmetric Editorial Composition + Live Directory Search
          ===================================================================== */}
-      <section className="relative border-b border-[#E2DFD7] bg-[#F7F6F2]">
-        <div className="mx-auto max-w-[1440px] px-5 pt-10 pb-14 sm:px-8 lg:px-12 lg:pt-16 lg:pb-20">
+      <section className="relative border-b border-[#DEE4ED] bg-[#FFFFFF]">
+        <div className="mx-auto max-w-[1440px] px-5 pt-10 pb-14 sm:px-8 lg:px-12 lg:pt-20 lg:pb-24">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#705A34]">
-                <span className="h-[1px] w-6 bg-[#B6A17A]" aria-hidden="true" />
-                <span>Avenir · Global Higher Education Operating System</span>
-              </div>
-
-              <h1 className="font-serif text-[2.95rem] sm:text-6xl lg:text-[4.35rem] leading-[1.03] tracking-[-0.025em] text-[#171B19]">
-                A world beyond borders.
+            <div className="lg:col-span-7 space-y-7">
+              <h1 className="font-semibold text-[3rem] sm:text-6xl lg:text-[4.5rem] leading-[1.03] tracking-[-0.055em] text-[#111827]">
+                A world beyond <span className="text-[#244FD1]">borders.</span>
               </h1>
 
-              <p className="max-w-xl text-base sm:text-[17px] leading-[1.65] text-[#434B47]">
-                Discover {universityCount} universities across {countries.length} study destinations,
-                compare verified academic programs across official fee schedules, assess admission
-                fit transparently, and run every application from shortlist to departure.
+              <p className="max-w-xl text-base sm:text-[17px] leading-[1.65] text-[#46546A]">
+                Find the right university, compare real costs and admission requirements, and manage your entire study abroad journey in one place.
               </p>
 
               {/* Functional University & Program Search + Live Typeahead */}
               <div className="relative max-w-2xl">
                 <HeroSearchBar typeaheadItems={typeaheadItems} />
 
-                <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-[#5B645F]">
-                  <span className="font-medium text-[#434B47]">Popular tracks:</span>
+                <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-[#5D6B80]">
+                  <span className="font-medium text-[#46546A]">Popular tracks:</span>
                   {POPULAR_TRACKS.map((chip) => (
                     <Link
                       key={chip.href}
                       href={chip.href}
-                      className="underline decoration-[#CCC8BD] underline-offset-4 hover:text-[#183D32] hover:decoration-[#183D32] transition-colors"
+                      className="underline decoration-[#C9D2E0] underline-offset-4 hover:text-[#244FD1] hover:decoration-[#244FD1] transition-colors"
                     >
                       {chip.label}
                     </Link>
@@ -145,20 +138,20 @@ export function LandingShowcase({
               </div>
 
               {/* Grounded architectural scope line */}
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#E2DFD7] pt-5 text-xs text-[#434B47]">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#DEE4ED] pt-5 text-xs text-[#46546A]">
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#183D32]" aria-hidden="true" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#244FD1]" aria-hidden="true" />
                   {countries.length} destinations · {universityCount} universities · {programCount} programs
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#183D32]" aria-hidden="true" />
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#244FD1]" aria-hidden="true" />
                   Official source URLs &amp; verification dates stored per record
                 </span>
               </div>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] lg:aspect-[5/6] w-full overflow-hidden rounded-xl border border-[#E2DFD7] bg-[#EFEDE7] shadow-[0_14px_38px_rgba(23,27,25,0.08)]">
+              <div className="relative aspect-[4/3] lg:aspect-[5/6] w-full overflow-hidden rounded-2xl bg-[#EFF3F8] shadow-[0_18px_50px_rgba(17,24,39,0.13)]">
                 <Image
                   src="/images/editorial/hero-campus.jpg"
                   alt="Sandstone Romanesque arches at Stanford University Main Quad in California"
@@ -166,24 +159,24 @@ export function LandingShowcase({
                   priority
                   fetchPriority="high"
                   quality={82}
-                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  sizes="(max-width: 1024px) 100vw, (max-width: 1440px) 42vw, 550px"
                   className="object-cover"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#171B19]/85 via-[#171B19]/40 to-transparent p-5 text-[#F7F6F2]">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#111827]/85 via-[#111827]/40 to-transparent p-5 text-[#F7F9FC]">
                   <div className="flex items-end justify-between gap-4">
                     <div>
-                      <p className="text-[11px] uppercase tracking-[0.14em] text-[#E3DAC5]">
-                        Verified Institutional Directory
+                      <p className="text-[11px] uppercase tracking-[0.14em] text-[#DDE6FF]">
+                        Stanford University · California
                       </p>
                       <p className="mt-0.5 text-sm font-medium">
-                        Cross-border tuition, eligibility rules &amp; intake timelines
+                        Explore the campus and its academic programs
                       </p>
                     </div>
                     <Link
                       href="/universities/stanford"
-                      className="shrink-0 rounded border border-[#F7F6F2]/35 bg-[#171B19]/50 px-2.5 py-1 text-[11px] font-medium text-[#F7F6F2] hover:bg-[#183D32]"
+                      className="shrink-0 rounded border border-[#F7F9FC]/35 bg-[#111827]/50 px-2.5 py-1 text-[11px] font-medium text-[#F7F9FC] hover:bg-[#244FD1]"
                     >
-                      Inspect profile
+                      View profile
                     </Link>
                   </div>
                 </div>
@@ -196,21 +189,21 @@ export function LandingShowcase({
       {/* =====================================================================
           SECTION 1: Asymmetric Study Destinations Atlas (12 Countries)
          ===================================================================== */}
-      <section id="destinations" className="border-b border-[#E2DFD7] bg-[#FFFFFF]">
+      <section id="destinations" className="border-b border-[#DEE4ED] bg-[#FFFFFF]">
         <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
           <Reveal>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#705A34]">
-                  01 · Global Study Destinations
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3555A8]">
+                  Global Study Destinations
                 </p>
-                <h2 className="mt-2 font-serif text-3xl sm:text-4xl text-[#171B19]">
+                <h2 className="mt-2 font-serif text-3xl sm:text-4xl text-[#111827]">
                   Explore {countries.length} established academic systems
                 </h2>
               </div>
               <Link
                 href="/destinations"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#183D32] hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#244FD1] hover:underline"
               >
                 Compare all country guides
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -223,9 +216,9 @@ export function LandingShowcase({
               <Reveal className="lg:col-span-5">
                 <Link
                   href={`/destinations/${featuredDestination.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#E2DFD7] bg-[#F7F6F2] transition-all hover:border-[#183D32]"
+                  className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#DEE4ED] bg-[#F7F9FC] transition-all hover:border-[#244FD1]"
                 >
-                  <div className="relative h-60 sm:h-72 w-full overflow-hidden bg-[#EFEDE7]">
+                  <div className="relative h-60 sm:h-72 w-full overflow-hidden bg-[#EFF3F8]">
                     <Image
                       src={featuredDestination.heroImage}
                       alt={featuredDestination.name}
@@ -233,34 +226,34 @@ export function LandingShowcase({
                       sizes="(max-width: 1024px) 100vw, 40vw"
                       className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                     />
-                    <div className="absolute top-3 left-3 rounded border border-[#F7F6F2]/40 bg-[#171B19]/70 px-2.5 py-1 text-[11px] font-medium text-[#F7F6F2]">
+                    <div className="absolute top-3 left-3 rounded border border-[#F7F9FC]/40 bg-[#111827]/70 px-2.5 py-1 text-[11px] font-medium text-[#F7F9FC]">
                       Destination Spotlight · {featuredDestination.currency}
                     </div>
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <h3 className="font-serif text-2xl text-[#171B19]">
+                        <h3 className="font-serif text-2xl text-[#111827]">
                           {featuredDestination.name}
                         </h3>
-                        <span className="font-mono text-xs text-[#5B645F] tabular-nums">
+                        <span className="font-mono text-xs text-[#5D6B80] tabular-nums">
                           {featuredDestination.universityCount} universities
                         </span>
                       </div>
-                      <p className="mt-2.5 text-sm text-[#434B47] leading-relaxed">
+                      <p className="mt-2.5 text-sm text-[#46546A] leading-relaxed">
                         {featuredDestination.overview}
                       </p>
-                      <p className="mt-3 text-xs text-[#5B645F] leading-relaxed">
+                      <p className="mt-3 text-xs text-[#5D6B80] leading-relaxed">
                         {featuredDestination.postStudyWorkSummary}
                       </p>
                     </div>
-                    <div className="mt-5 flex items-center justify-between border-t border-[#E2DFD7] pt-3.5 text-xs">
-                      <span className="text-[#434B47] tabular-nums">
+                    <div className="mt-5 flex items-center justify-between border-t border-[#DEE4ED] pt-3.5 text-xs">
+                      <span className="text-[#46546A] tabular-nums">
                         Est. living: {featuredDestination.currency}{" "}
                         {featuredDestination.estimatedLivingMinMonthly.toLocaleString("en-US")}–
                         {featuredDestination.estimatedLivingMaxMonthly.toLocaleString("en-US")}/mo
                       </span>
-                      <span className="font-medium text-[#183D32] inline-flex items-center gap-1">
+                      <span className="font-medium text-[#244FD1] inline-flex items-center gap-1">
                         Read guide
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </span>
@@ -274,9 +267,9 @@ export function LandingShowcase({
                   <Reveal key={country.id} delay={Math.min(idx * 0.03, 0.2)}>
                     <Link
                       href={`/destinations/${country.slug}`}
-                      className="group flex flex-col justify-between h-full rounded-lg border border-[#E2DFD7] bg-[#FFFFFF] overflow-hidden transition-all hover:border-[#183D32] hover:shadow-[0_4px_14px_rgba(23,27,25,0.05)]"
+                      className="group flex flex-col justify-between h-full rounded-xl border border-[#DEE4ED] bg-[#FFFFFF] overflow-hidden transition-all hover:border-[#244FD1] hover:shadow-[0_4px_14px_rgba(17,24,39,0.05)]"
                     >
-                      <div className="relative h-28 w-full overflow-hidden bg-[#EFEDE7]">
+                      <div className="relative h-28 w-full overflow-hidden bg-[#EFF3F8]">
                         <Image
                           src={country.heroImage}
                           alt={country.name}
@@ -288,18 +281,18 @@ export function LandingShowcase({
                       <div className="p-3.5 flex-1 flex flex-col justify-between">
                         <div>
                           <div className="flex items-center justify-between gap-2">
-                            <h3 className="text-sm font-semibold text-[#171B19] truncate">
+                            <h3 className="text-sm font-semibold text-[#111827] truncate">
                               {country.name}
                             </h3>
-                            <span className="font-mono text-[11px] text-[#5B645F]">
+                            <span className="font-mono text-[11px] text-[#5D6B80]">
                               {country.currency}
                             </span>
                           </div>
-                          <p className="mt-1 text-xs text-[#434B47] line-clamp-2">
+                          <p className="mt-1 text-xs text-[#46546A] line-clamp-2">
                             {country.overview}
                           </p>
                         </div>
-                        <div className="mt-3 pt-2 border-t border-[#E2DFD7] flex items-center justify-between text-[11px] text-[#5B645F] tabular-nums">
+                        <div className="mt-3 pt-2 border-t border-[#DEE4ED] flex items-center justify-between text-[11px] text-[#5D6B80] tabular-nums">
                           <span>{country.universityCount} universities</span>
                           <span>
                             {country.estimatedLivingMinMonthly.toLocaleString("en-US")}–

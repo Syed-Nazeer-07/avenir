@@ -35,36 +35,36 @@ export function WorkspacePreviewAndFaqSection({
       {/* =====================================================================
           SECTION 7: Workspace Preview (Real Application Capabilities)
          ===================================================================== */}
-      <section className="border-b border-[#E2DFD7] bg-[#FFFFFF]">
+      <section className="border-b border-[#DEE4ED] bg-[#FFFFFF]">
         <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
           <Reveal>
             <div className="mb-10 max-w-2xl">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#705A34]">
-                07 · Authenticated Workspace
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3555A8]">
+                Authenticated Workspace
               </p>
-              <h2 className="mt-2 font-serif text-3xl text-[#171B19] sm:text-4xl">
+              <h2 className="mt-2 font-serif text-3xl text-[#111827] sm:text-4xl">
                 Software built for execution, not consultancy brochures
               </h2>
             </div>
 
-            <div className="rounded-xl border border-[#CCC8BD] bg-[#F7F6F2] p-3 shadow-[0_12px_36px_rgba(23,27,25,0.06)] sm:p-5">
-              <div className="mb-4 flex items-center justify-between border-b border-[#E2DFD7] px-1 pb-3">
-                <div className="flex items-center gap-2 text-xs text-[#5B645F]">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#CCC8BD]" aria-hidden="true" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#CCC8BD]" aria-hidden="true" />
+            <div className="rounded-xl border border-[#C9D2E0] bg-[#F7F9FC] p-3 shadow-[0_12px_36px_rgba(17,24,39,0.06)] sm:p-5">
+              <div className="mb-4 flex items-center justify-between border-b border-[#DEE4ED] px-1 pb-3">
+                <div className="flex items-center gap-2 text-xs text-[#5D6B80]">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#C9D2E0]" aria-hidden="true" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#C9D2E0]" aria-hidden="true" />
                   <span className="ml-1 font-mono">avenir.workspace / pipeline</span>
                 </div>
                 <div className="flex items-center gap-4 text-xs">
-                  <Link href="/explore" className="font-medium text-[#434B47] hover:text-[#183D32] hover:underline">
+                  <Link href="/explore" className="font-medium text-[#46546A] hover:text-[#244FD1] hover:underline">
                     Explore Map
                   </Link>
                   <Link
                     href={isAuthenticated ? "/match" : "/auth?mode=register"}
-                    className="font-medium text-[#434B47] hover:text-[#183D32] hover:underline"
+                    className="font-medium text-[#46546A] hover:text-[#244FD1] hover:underline"
                   >
                     Avenir Match
                   </Link>
-                  <Link href="/dashboard" className="font-semibold text-[#183D32] hover:underline">
+                  <Link href="/dashboard" className="font-semibold text-[#244FD1] hover:underline">
                     Enter workspace →
                   </Link>
                 </div>
@@ -73,15 +73,15 @@ export function WorkspacePreviewAndFaqSection({
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 <Card className="space-y-3 p-5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#5B645F]">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#5D6B80]">
                       10-Stage Kanban &amp; Calendar
                     </span>
-                    <FileCheck2 className="h-4 w-4 text-[#183D32]" aria-hidden="true" />
+                    <FileCheck2 className="h-4 w-4 text-[#244FD1]" aria-hidden="true" />
                   </div>
-                  <p className="text-sm font-semibold text-[#171B19]">
+                  <p className="text-sm font-semibold text-[#111827]">
                     Applications &amp; Journey Roadmap
                   </p>
-                  <p className="text-xs leading-relaxed text-[#434B47]">
+                  <p className="text-xs leading-relaxed text-[#46546A]">
                     Move applications across 10 stages with custom deadlines, monthly calendar
                     views, .ics exports, and configurable email reminders.
                   </p>
@@ -89,13 +89,13 @@ export function WorkspacePreviewAndFaqSection({
 
                 <Card className="space-y-3 p-5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#5B645F]">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#5D6B80]">
                       Explainable Compatibility
                     </span>
-                    <Sparkles className="h-4 w-4 text-[#183D32]" aria-hidden="true" />
+                    <Sparkles className="h-4 w-4 text-[#244FD1]" aria-hidden="true" />
                   </div>
-                  <p className="text-sm font-semibold text-[#171B19]">Avenir Match Engine</p>
-                  <p className="text-xs leading-relaxed text-[#434B47]">
+                  <p className="text-sm font-semibold text-[#111827]">Avenir Match Engine</p>
+                  <p className="text-xs leading-relaxed text-[#46546A]">
                     Ranks programs using GPA, IELTS/TOEFL, GRE policy, tuition ceiling, and target
                     intake — without invented acceptance odds.
                   </p>
@@ -103,15 +103,15 @@ export function WorkspacePreviewAndFaqSection({
 
                 <Card className="space-y-3 p-5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#5B645F]">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#5D6B80]">
                       Geographic Discovery
                     </span>
-                    <MapIcon className="h-4 w-4 text-[#183D32]" aria-hidden="true" />
+                    <MapIcon className="h-4 w-4 text-[#244FD1]" aria-hidden="true" />
                   </div>
-                  <p className="text-sm font-semibold text-[#171B19]">
+                  <p className="text-sm font-semibold text-[#111827]">
                     Avenir Explore &amp; Filters
                   </p>
-                  <p className="text-xs leading-relaxed text-[#434B47]">
+                  <p className="text-xs leading-relaxed text-[#46546A]">
                     Explore campus coordinates on an interactive map, SVG atlas fallback, or
                     multi-facet filter workbench with saved URL queries.
                   </p>
@@ -119,15 +119,15 @@ export function WorkspacePreviewAndFaqSection({
 
                 <Card className="space-y-3 p-5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#5B645F]">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#5D6B80]">
                       Private Storage &amp; RLS
                     </span>
-                    <FolderLock className="h-4 w-4 text-[#183D32]" aria-hidden="true" />
+                    <FolderLock className="h-4 w-4 text-[#244FD1]" aria-hidden="true" />
                   </div>
-                  <p className="text-sm font-semibold text-[#171B19]">
+                  <p className="text-sm font-semibold text-[#111827]">
                     Encrypted Student Document Vault
                   </p>
-                  <p className="text-xs leading-relaxed text-[#434B47]">
+                  <p className="text-xs leading-relaxed text-[#46546A]">
                     Transcripts, SOPs, and score reports undergo magic-byte inspection and strict
                     PostgreSQL Row-Level Security authorization.
                   </p>
@@ -141,13 +141,13 @@ export function WorkspacePreviewAndFaqSection({
       {/* =====================================================================
           SECTION 8: Numbered Student Journey (#journey)
          ===================================================================== */}
-      <section id="journey" className="border-b border-[#E2DFD7] bg-[#F7F6F2]">
+      <section id="journey" className="border-b border-[#DEE4ED] bg-[#F7F9FC]">
         <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
           <Reveal>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#705A34]">
-              08 · Methodology
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3555A8]">
+              Methodology
             </p>
-            <h2 className="mb-10 mt-2 font-serif text-3xl text-[#171B19] sm:text-4xl">
+            <h2 className="mb-10 mt-2 font-serif text-3xl text-[#111827] sm:text-4xl">
               From initial research to arrival day
             </h2>
 
@@ -188,17 +188,17 @@ export function WorkspacePreviewAndFaqSection({
                 return (
                   <div
                     key={step.num}
-                    className="flex flex-col justify-between rounded-lg border border-[#E2DFD7] bg-[#FFFFFF] p-5"
+                    className="flex flex-col justify-between rounded-lg border border-[#DEE4ED] bg-[#FFFFFF] p-5"
                   >
                     <div>
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs font-semibold text-[#705A34]">
+                        <span className="font-mono text-xs font-semibold text-[#3555A8]">
                           {step.num}
                         </span>
-                        <Icon className="h-4 w-4 text-[#183D32]" aria-hidden="true" />
+                        <Icon className="h-4 w-4 text-[#244FD1]" aria-hidden="true" />
                       </div>
-                      <h3 className="mt-4 text-sm font-semibold text-[#171B19]">{step.title}</h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#434B47]">{step.copy}</p>
+                      <h3 className="mt-4 text-sm font-semibold text-[#111827]">{step.title}</h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#46546A]">{step.copy}</p>
                     </div>
                   </div>
                 );
@@ -211,24 +211,24 @@ export function WorkspacePreviewAndFaqSection({
       {/* =====================================================================
           SECTION 9: Frequently Asked Questions
          ===================================================================== */}
-      <section id="faq" className="border-b border-[#E2DFD7] bg-[#FFFFFF]">
+      <section id="faq" className="border-b border-[#DEE4ED] bg-[#FFFFFF]">
         <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="space-y-3 lg:col-span-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#705A34]">
-                09 · Questions &amp; Data Ethics
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3555A8]">
+                Questions &amp; Data Ethics
               </p>
-              <h2 className="font-serif text-3xl text-[#171B19]">
+              <h2 className="font-serif text-3xl text-[#111827]">
                 How Avenir approaches accuracy &amp; privacy
               </h2>
-              <p className="text-sm leading-relaxed text-[#434B47]">
+              <p className="text-sm leading-relaxed text-[#46546A]">
                 Admissions decisions carry high stakes. We prioritize verifiable primary sources
                 and honest missing-data boundaries over synthetic marketing metrics.
               </p>
               <div className="pt-2">
                 <Link
                   href="/discover"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#183D32] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#244FD1] hover:underline"
                 >
                   <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
                   Inspect verified catalogue
@@ -245,17 +245,17 @@ export function WorkspacePreviewAndFaqSection({
       {/* =====================================================================
           SECTION 10: Architectural Closing Call to Action
          ===================================================================== */}
-      <section className="bg-[#183D32] text-[#F7F6F2]">
+      <section className="bg-[#244FD1] text-[#F7F9FC]">
         <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
             <div className="max-w-2xl space-y-3">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E3DAC5]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#DDE6FF]">
                 Avenir · Start Free
               </p>
               <h2 className="font-serif text-3xl leading-tight sm:text-5xl">
                 Plan international admissions with clear evidence.
               </h2>
-              <p className="text-sm leading-relaxed text-[#D9E3DF] sm:text-base">
+              <p className="text-sm leading-relaxed text-[#DCE5F8] sm:text-base">
                 Search verified universities across {countryCount} destinations, save your
                 shortlist, audit minimum requirements, and organize your private application vault.
               </p>
@@ -265,7 +265,7 @@ export function WorkspacePreviewAndFaqSection({
               <Link href="/discover">
                 <Button
                   size="lg"
-                  className="border-[#F7F6F2] bg-[#F7F6F2] text-[#171B19] hover:border-[#EFEDE7] hover:bg-[#EFEDE7]"
+                  className="border-[#F7F9FC] bg-[#F7F9FC] text-[#111827] hover:border-[#EFF3F8] hover:bg-[#EFF3F8]"
                 >
                   Explore universities
                 </Button>
@@ -274,7 +274,7 @@ export function WorkspacePreviewAndFaqSection({
                 <Button
                   variant="outline"
                   size="lg"
-                  className="border-[#B6A17A] text-[#F7F6F2] hover:border-[#F7F6F2] hover:bg-[#112D25]"
+                  className="border-[#A4B8F4] text-[#F7F9FC] hover:border-[#F7F9FC] hover:bg-[#193CA8]"
                 >
                   {isAuthenticated ? "Open workspace" : "Create account"}
                 </Button>
