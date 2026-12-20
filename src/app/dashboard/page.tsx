@@ -5,7 +5,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Award,
-  Bell,
   Bookmark,
   CalendarClock,
   CheckCircle2,
@@ -16,6 +15,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
+import { DeadlineInboxBanner } from "@/components/notifications/DeadlineInboxBanner";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -37,6 +37,7 @@ import {
   listShortlists,
   listStudentDocuments,
 } from "@/lib/db/repositories/workspace";
+import { listUserNotifications } from "@/lib/notifications/dispatcher";
 
 export default async function DashboardPage() {
   const user = await getCurrentUser();
@@ -51,6 +52,7 @@ export default async function DashboardPage() {
     recentlyViewed,
     allPrograms,
     scholarships,
+    notifications,
   ] = await Promise.all([
     getUserProfile(user.id),
     listShortlists(user.id),
@@ -60,6 +62,7 @@ export default async function DashboardPage() {
     getRecentlyViewedPrograms(user.id, 4),
     getAllEnrichedPrograms(),
     getAllScholarships(),
+    listUserNotifications(user.id, 10),
   ]);
 
   const completion = computeProfileCompletion(profile);
@@ -229,28 +232,20 @@ export default async function DashboardPage() {
       }
     >
       <div className="space-y-6">
-        {activeAlerts.length > 0 ? (
-          <Card className="p-4 border-[#E5CFA2] bg-[#FCF7ED] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-start gap-2.5 text-xs text-[#705A34]">
-              <Bell className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
-              <div>
-                <p className="font-semibold text-[#171B19]">
-                  {activeAlerts.length} deadline alert{activeAlerts.length === 1 ? "" : "s"} within{" "}
-                  {leadDays} days
-                </p>
-                <p className="text-[#4A524E] mt-0.5">
-                  Next: {activeAlerts[0].universityName} — {activeAlerts[0].programName} (
-                  {activeAlerts[0].calc.formattedDate})
-                </p>
-              </div>
-            </div>
-            <Link href="/roadmap" className="shrink-0">
-              <Button variant="outline" size="sm">
-                Open Journey & Alerts
-              </Button>
-            </Link>
-          </Card>
-        ) : null}
+        <DeadlineInboxBanner
+          initialNotifications={notifications}
+          leadDays={leadDays}
+          fallbackAlert={
+            activeAlerts.length > 0
+              ? {
+                  count: activeAlerts.length,
+                  nextUniversityName: activeAlerts[0].universityName,
+                  nextProgramName: activeAlerts[0].programName,
+                  formattedDate: activeAlerts[0].calc.formattedDate,
+                }
+              : null
+          }
+        />
 
         {/* Top Metrics Strip */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

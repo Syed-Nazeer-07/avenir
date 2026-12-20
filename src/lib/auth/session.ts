@@ -1,8 +1,9 @@
-import { createHash, randomBytes, randomUUID } from "node:crypto";
+import { createHmac, randomBytes, randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
 import { cache } from "react";
 import { getSessionSecret } from "@/lib/config/env";
 import { getDbClient, toIsoTimestamp } from "@/lib/db/adapter";
+import { ensureLocalUserForExternalAuth } from "@/lib/db/repositories/users";
 import { ensureSeeded } from "@/lib/db/seed";
 import { createSupabaseServerClient, isSupabaseServerConfigured } from "@/lib/supabase/server";
 
@@ -18,13 +19,17 @@ export interface AuthenticatedUser {
 
 function hashToken(rawToken: string): string {
   const secret = getSessionSecret();
-  return createHash("sha256").update(`${rawToken}:${secret}`).digest("hex");
+  return createHmac("sha256", secret).update(rawToken).digest("hex");
 }
 
 export function sanitizeRedirectPath(rawNext: string | null | undefined, fallback = "/dashboard"): string {
   if (!rawNext || typeof rawNext !== "string") return fallback;
   const trimmed = rawNext.trim();
+  if (/[\u0000-\u001F\u007F]/.test(trimmed)) return fallback;
   if (!trimmed.startsWith("/") || trimmed.startsWith("//") || trimmed.startsWith("/\\")) {
+    return fallback;
+  }
+  if (trimmed === "/auth" || trimmed.startsWith("/auth?") || trimmed.startsWith("/auth/")) {
     return fallback;
   }
   return trimmed;
@@ -35,6 +40,18 @@ export async function createSessionForUser(
 ): Promise<{ token: string; expiresAt: Date }> {
   await ensureSeeded();
   const db = getDbClient();
+  const cookieStore = await cookies();
+  const priorRawToken = cookieStore.get(SESSION_COOKIE_NAME)?.value;
+  const nowIso = new Date().toISOString();
+
+  if (priorRawToken) {
+    await db.execute("DELETE FROM sessions WHERE token_hash = $1", [hashToken(priorRawToken)]);
+  }
+  await db.execute("DELETE FROM sessions WHERE user_id = $1 AND expires_at <= $2", [
+    userId,
+    nowIso,
+  ]);
+
   const rawToken = randomBytes(32).toString("hex");
   const tokenHash = hashToken(rawToken);
   const expiresAt = new Date(Date.now() + SESSION_TTL_DAYS * 24 * 60 * 60 * 1000);
@@ -42,10 +59,9 @@ export async function createSessionForUser(
 
   await db.execute(
     "INSERT INTO sessions (id, user_id, token_hash, expires_at, created_at) VALUES ($1, $2, $3, $4, $5)",
-    [randomUUID(), userId, tokenHash, expiresIso, new Date().toISOString()],
+    [randomUUID(), userId, tokenHash, expiresIso, nowIso],
   );
 
-  const cookieStore = await cookies();
   cookieStore.set(SESSION_COOKIE_NAME, rawToken, {
     httpOnly: true,
     sameSite: "lax",
@@ -130,12 +146,19 @@ export const getCurrentUser = cache(async (): Promise<AuthenticatedUser | null> 
     try {
       const supabase = await createSupabaseServerClient();
       const { data } = await supabase.auth.getUser();
-      if (data?.user) {
-        return {
+      if (data?.user?.email) {
+        const localUser = await ensureLocalUserForExternalAuth({
           id: data.user.id,
-          email: data.user.email ?? "",
-          fullName: (data.user.user_metadata?.full_name as string | undefined) ?? "Student",
-          role: (data.user.user_metadata?.role as "student" | "admin" | undefined) ?? "student",
+          email: data.user.email,
+          fullName:
+            (data.user.user_metadata?.full_name as string | undefined) ?? "Student",
+          role: data.user.app_metadata?.role === "admin" ? "admin" : "student",
+        });
+        return {
+          id: localUser.id,
+          email: localUser.email,
+          fullName: localUser.full_name,
+          role: localUser.role,
         };
       }
     } catch {

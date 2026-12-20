@@ -14,17 +14,19 @@ import {
   getAllEnrichedPrograms,
   getAllScholarships,
   getAllUniversities,
+  getExchangeRates,
 } from "@/lib/db/repositories/catalogue";
 
 export async function GET() {
   try {
     const activeDriver = getActiveDbDriverName();
-    const [countries, universities, programs, scholarships, pgHealth, pgSchema] =
+    const [countries, universities, programs, scholarships, rates, pgHealth, pgSchema] =
       await Promise.all([
         getAllCountries(),
         getAllUniversities(),
         getAllEnrichedPrograms(),
         getAllScholarships(),
+        getExchangeRates(),
         isPostgresConfigured()
           ? checkPostgresHealth()
           : Promise.resolve({ configured: false, connected: false }),
@@ -55,6 +57,8 @@ export async function GET() {
         googleOAuth: isGoogleOAuthConfigured(),
         supabaseStorage: isSupabaseStorageConfigured(),
         smtpEmail: isSmtpConfigured(),
+        cronConfigured: Boolean(process.env.CRON_SECRET),
+        fxRateDate: rates.USD.rateDate,
         demoMode: isDemoModeEnabled(),
       },
     });

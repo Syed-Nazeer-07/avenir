@@ -62,7 +62,7 @@ export function AuthWorkspace({
           setLoading(false);
           return;
         }
-        router.push(nextPath || (data.onboardingCompleted ? "/dashboard" : "/onboarding"));
+        router.replace(nextPath || (data.onboardingCompleted ? "/dashboard" : "/onboarding"));
         router.refresh();
         return;
       }
@@ -79,7 +79,7 @@ export function AuthWorkspace({
           setLoading(false);
           return;
         }
-        router.push("/onboarding");
+        router.replace("/onboarding");
         router.refresh();
         return;
       }
@@ -105,13 +105,6 @@ export function AuthWorkspace({
     } finally {
       setLoading(false);
     }
-  }
-
-  function handleGoogleSignIn() {
-    setError(null);
-    window.location.assign(
-      `/api/auth/google?next=${encodeURIComponent(nextPath || "/dashboard")}`,
-    );
   }
 
   function fillDemoStudent() {
@@ -329,15 +322,12 @@ export function AuthWorkspace({
                 <span className="px-3 text-[11px] uppercase tracking-wider text-[#5B645F]">or</span>
                 <div className="flex-1 border-t border-[#E2DFD7]" />
               </div>
-              <Button
-                type="button"
-                variant="secondary"
-                size="md"
-                onClick={handleGoogleSignIn}
-                className="w-full"
+              <a
+                href={`/api/auth/google?next=${encodeURIComponent(nextPath || "/dashboard")}`}
+                className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md border border-[#CCC8BD] bg-[#FFFFFF] px-4 text-sm font-medium text-[#171B19] shadow-[0_1px_2px_rgba(23,27,25,0.04)] transition-all duration-150 hover:border-[#9E998D] hover:bg-[#EFEDE7] active:bg-[#E7E4DC]"
               >
                 Continue with Google
-              </Button>
+              </a>
             </div>
           ) : null}
 

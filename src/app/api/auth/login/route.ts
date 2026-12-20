@@ -60,9 +60,7 @@ export async function POST(request: Request) {
           email: data.user.email ?? parsed.data.email,
           fullName:
             (data.user.user_metadata?.full_name as string | undefined) ?? "Student",
-          role:
-            (data.user.user_metadata?.role as "student" | "admin" | undefined) ??
-            "student",
+          role: data.user.app_metadata?.role === "admin" ? "admin" : "student",
         });
         await createSessionForUser(localUser.id);
         const profile = await getUserProfile(localUser.id);

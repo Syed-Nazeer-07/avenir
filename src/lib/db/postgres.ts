@@ -37,19 +37,38 @@ export function getPgPool(): Pool | null {
 
   const isLocal =
     connectionString.includes("localhost") ||
-    connectionString.includes("127.0.0.1");
+    connectionString.includes("127.0.0.1") ||
+    connectionString.includes("sslmode=disable");
 
   const pool = new Pool({
     connectionString,
     max: 10,
     idleTimeoutMillis: 15_000,
     connectionTimeoutMillis: 8_000,
-    ssl: isLocal ? undefined : { rejectUnauthorized: false },
+    ssl: isLocal
+      ? undefined
+      : { rejectUnauthorized: process.env.AVENIR_PG_SSL_REJECT_UNAUTHORIZED !== "false" },
+  });
+
+  pool.on("error", () => {
+    // Prevent unhandled pool idle errors from crashing the Node process
   });
 
   globalPg.__avenirPgPool = pool;
   globalPg.__avenirPgUrl = connectionString;
   return pool;
+}
+
+export async function closePgPoolForTests(): Promise<void> {
+  if (globalPg.__avenirPgPool) {
+    try {
+      await globalPg.__avenirPgPool.end();
+    } catch {
+      // ignore close errors during teardown
+    }
+  }
+  globalPg.__avenirPgPool = undefined;
+  globalPg.__avenirPgUrl = undefined;
 }
 
 export function getActivePgExecutor(): PgQueryable | null {
@@ -99,6 +118,8 @@ export const REQUIRED_PG_TABLES = [
   "audit_logs",
   "rate_limit_entries",
   "schema_meta",
+  "notification_deliveries",
+  "fx_sync_runs",
 ] as const;
 
 export async function verifyPostgresSchema(): Promise<{

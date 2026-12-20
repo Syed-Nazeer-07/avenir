@@ -1,11 +1,23 @@
 import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { OAUTH_NEXT_COOKIE, OAUTH_STATE_COOKIE } from "@/app/api/auth/google/route";
+import {
+  OAUTH_NEXT_COOKIE,
+  OAUTH_STATE_COOKIE,
+  OAUTH_VERIFIER_COOKIE,
+  verifyOAuthStateEqual,
+} from "@/lib/auth/oauth";
 import { createSessionForUser, sanitizeRedirectPath } from "@/lib/auth/session";
 import { isDirectGoogleOAuthConfigured } from "@/lib/config/env";
 import { ensureLocalUserForExternalAuth } from "@/lib/db/repositories/users";
 import { createSupabaseServerClient, isSupabaseServerConfigured } from "@/lib/supabase/server";
+
+function clearOAuthCookies(response: NextResponse): NextResponse {
+  response.cookies.delete(OAUTH_STATE_COOKIE);
+  response.cookies.delete(OAUTH_NEXT_COOKIE);
+  response.cookies.delete(OAUTH_VERIFIER_COOKIE);
+  return response;
+}
 
 export async function GET(request: Request) {
   const requestUrl = new URL(request.url);
@@ -28,19 +40,22 @@ export async function GET(request: Request) {
           email: data.user.email,
           fullName:
             (data.user.user_metadata?.full_name as string | undefined) ?? "Student",
+          role: data.user.app_metadata?.role === "admin" ? "admin" : "student",
         });
         await createSessionForUser(localUser.id);
-        return NextResponse.redirect(new URL(nextPath, origin));
+        return clearOAuthCookies(NextResponse.redirect(new URL(nextPath, origin)));
       }
     } catch {
       // fall through to direct Google check or error redirect
     }
   }
 
-  // 2. Direct Google OAuth 2.0 callback
+  // 2. Direct Google OAuth 2.0 + RFC 7636 PKCE callback
   if (code && state && isDirectGoogleOAuthConfigured()) {
     const expectedState = cookieStore.get(OAUTH_STATE_COOKIE)?.value;
-    if (expectedState && expectedState === state) {
+    const codeVerifier = cookieStore.get(OAUTH_VERIFIER_COOKIE)?.value;
+
+    if (verifyOAuthStateEqual(state, expectedState) && codeVerifier) {
       try {
         const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
           method: "POST",
@@ -51,6 +66,7 @@ export async function GET(request: Request) {
             client_secret: process.env.GOOGLE_CLIENT_SECRET!.trim(),
             redirect_uri: `${origin}/auth/callback`,
             grant_type: "authorization_code",
+            code_verifier: codeVerifier,
           }),
         });
 
@@ -72,7 +88,7 @@ export async function GET(request: Request) {
                 email_verified?: boolean;
                 name?: string;
               };
-              if (userInfo.email && userInfo.email_verified !== false) {
+              if (userInfo.email && userInfo.email_verified === true) {
                 const deterministicId = `google-${createHash("sha256")
                   .update(userInfo.sub ?? userInfo.email)
                   .digest("hex")
@@ -83,10 +99,7 @@ export async function GET(request: Request) {
                   fullName: userInfo.name ?? userInfo.email.split("@")[0] ?? "Student",
                 });
                 await createSessionForUser(localUser.id);
-                const response = NextResponse.redirect(new URL(nextPath, origin));
-                response.cookies.delete(OAUTH_STATE_COOKIE);
-                response.cookies.delete(OAUTH_NEXT_COOKIE);
-                return response;
+                return clearOAuthCookies(NextResponse.redirect(new URL(nextPath, origin)));
               }
             }
           }
@@ -97,5 +110,5 @@ export async function GET(request: Request) {
     }
   }
 
-  return NextResponse.redirect(new URL("/auth?error=oauth_unavailable", origin));
+  return clearOAuthCookies(NextResponse.redirect(new URL("/auth?error=oauth_unavailable", origin)));
 }

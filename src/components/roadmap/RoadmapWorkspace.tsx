@@ -24,6 +24,7 @@ import { Card, EmptyState } from "@/components/ui/Card";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/Dialog";
 import { Input, NativeSelect, Textarea } from "@/components/ui/Input";
 import type { EnrichedProgram } from "@/lib/db/repositories/catalogue";
+import type { NotificationDeliveryRecord } from "@/lib/notifications/dispatcher";
 import type {
   ApplicationRecord,
   MilestoneCategory,
@@ -49,13 +50,16 @@ export function RoadmapWorkspace({
   initialNotificationPrefs = { inAppDeadlines: true, emailDeadlines: false, leadDays: 14 },
   applications = [],
   programs = [],
+  initialNotifications = [],
 }: {
   initialMilestones: RoadmapMilestone[];
   initialNotificationPrefs?: NotificationPreferences;
   applications?: ApplicationRecord[];
   programs?: EnrichedProgram[];
+  initialNotifications?: NotificationDeliveryRecord[];
 }) {
   const [milestones, setMilestones] = useState<RoadmapMilestone[]>(initialMilestones);
+  const [notifications, setNotifications] = useState<NotificationDeliveryRecord[]>(initialNotifications);
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [viewMode, setViewMode] = useState<"timeline" | "calendar" | "alerts">("timeline");
   const [generating, setGenerating] = useState(false);
@@ -196,12 +200,25 @@ export function RoadmapWorkspace({
       if (triggerTestDigest) {
         const digestRes = await fetch("/api/roadmap/notify", { method: "POST" });
         const digestData = await digestRes.json();
+        if (digestRes.ok && Array.isArray(digestData.items)) {
+          setNotifications(digestData.items);
+        }
         setNotifMessage(digestData.message ?? "Digest check complete.");
       } else {
         setNotifMessage("Deadline notification preferences saved.");
       }
     } finally {
       setSavingNotif(false);
+    }
+  }
+
+  async function markNotificationItemRead(id: string) {
+    const res = await fetch(`/api/notifications/${id}`, { method: "PATCH" });
+    if (res.ok) {
+      const nowIso = new Date().toISOString();
+      setNotifications((prev) =>
+        prev.map((item) => (item.id === id ? { ...item, readAt: nowIso } : item)),
+      );
     }
   }
 
@@ -401,6 +418,52 @@ export function RoadmapWorkspace({
             >
               Run digest check now
             </Button>
+          </div>
+
+          <div className="border-t border-[#E2DFD7] pt-4 space-y-2.5">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#5B645F]">
+              Delivered Alert History ({notifications.length})
+            </h4>
+            {notifications.length === 0 ? (
+              <p className="text-xs text-[#5B645F]">
+                No notifications dispatched yet. Run a deadline check to generate persisted alerts
+                for milestones within your {notifPrefs.leadDays}-day window.
+              </p>
+            ) : (
+              <div className="divide-y divide-[#E2DFD7] rounded-md border border-[#E2DFD7] bg-[#F7F6F2] text-xs">
+                {notifications.map((n) => (
+                  <div
+                    key={n.id}
+                    className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5"
+                  >
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge tone={n.readAt ? "neutral" : "verified"}>
+                          {n.readAt ? "Read" : "Unread"}
+                        </Badge>
+                        <span className="font-semibold text-[#171B19]">{n.title}</span>
+                      </div>
+                      <p className="text-[#4A524E] truncate">{n.body}</p>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      {n.dueDate ? (
+                        <span className="font-mono text-[11px] text-[#5B645F]">{n.dueDate}</span>
+                      ) : null}
+                      {!n.readAt ? (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => markNotificationItemRead(n.id)}
+                        >
+                          Mark read
+                        </Button>
+                      ) : null}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </Card>
       ) : (

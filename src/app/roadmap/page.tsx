@@ -9,16 +9,18 @@ import {
   listApplications,
   listRoadmapMilestones,
 } from "@/lib/db/repositories/workspace";
+import { listUserNotifications } from "@/lib/notifications/dispatcher";
 
 export default async function RoadmapPage() {
   const user = await getCurrentUser();
   if (!user) redirect("/auth?next=/roadmap");
 
-  const [milestones, profile, applications, programs] = await Promise.all([
+  const [milestones, profile, applications, programs, notifications] = await Promise.all([
     listRoadmapMilestones(user.id),
     getUserProfile(user.id),
     listApplications(user.id),
     getAllEnrichedPrograms(),
+    listUserNotifications(user.id, 30),
   ]);
 
   return (
@@ -38,6 +40,7 @@ export default async function RoadmapPage() {
         }
         applications={applications}
         programs={programs}
+        initialNotifications={notifications}
       />
     </AppShell>
   );

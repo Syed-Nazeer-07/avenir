@@ -1,67 +1,43 @@
 import { NextResponse } from "next/server";
 import { requireApiUser } from "@/lib/api/http";
-import { isSmtpConfigured } from "@/lib/config/env";
 import { getUserProfile } from "@/lib/db/repositories/users";
-import { listRoadmapMilestones } from "@/lib/db/repositories/workspace";
-import { sendDeadlineDigestEmail } from "@/lib/email/mailer";
+import {
+  dispatchDueDeadlineNotifications,
+  listUserNotifications,
+} from "@/lib/notifications/dispatcher";
 
 export async function POST() {
   const auth = await requireApiUser();
   if (auth.errorResponse) return auth.errorResponse;
 
-  const [profile, milestones] = await Promise.all([
-    getUserProfile(auth.user.id),
-    listRoadmapMilestones(auth.user.id),
-  ]);
-
+  const profile = await getUserProfile(auth.user.id);
   if (!profile) {
     return NextResponse.json({ error: "Profile not found." }, { status: 404 });
   }
 
-  const leadDays = profile.notificationPreferences.leadDays || 14;
-  const now = Date.now();
-  const horizonMs = now + leadDays * 24 * 60 * 60 * 1000;
+  const summary = await dispatchDueDeadlineNotifications({ userId: auth.user.id });
+  const items = await listUserNotifications(auth.user.id, 30);
 
-  const upcoming = milestones
-    .filter((m) => {
-      if (m.status === "completed" || !m.dueDate) return false;
-      const t = new Date(`${m.dueDate}T23:59:59Z`).getTime();
-      return t >= now - 24 * 60 * 60 * 1000 && t <= horizonMs;
-    })
-    .map((m) => ({
-      title: m.title,
-      dueDate: m.dueDate!,
-      status: m.status,
-    }));
-
-  const smtpConfigured = isSmtpConfigured();
-
-  if (profile.notificationPreferences.emailDeadlines && smtpConfigured && upcoming.length > 0) {
-    const emailRes = await sendDeadlineDigestEmail({
-      to: profile.email,
-      studentName: profile.fullName,
-      items: upcoming,
-    });
-    return NextResponse.json({
-      ok: emailRes.delivered,
-      sentEmail: emailRes.delivered,
-      smtpConfigured,
-      matchingDeadlines: upcoming.length,
-      message: emailRes.delivered
-        ? `Sent email digest with ${upcoming.length} milestone(s) to ${profile.email}.`
-        : emailRes.error ?? "Email digest failed.",
-    });
+  let message: string;
+  if (summary.matchedMilestones === 0) {
+    message = `No incomplete roadmap milestones fall within your ${profile.notificationPreferences.leadDays}-day window.`;
+  } else if (summary.emailSent > 0) {
+    message = `Delivered ${summary.emailSent} email digest item(s) and recorded ${summary.inAppSent} new in-app alert(s).`;
+  } else if (profile.notificationPreferences.emailDeadlines && !summary.smtpConfigured) {
+    message = `Recorded ${summary.inAppSent} in-app alert(s) (${summary.inAppDeduplicated} deduplicated). Configure SMTP_* credentials to dispatch email digests.`;
+  } else if (summary.emailFailed > 0) {
+    message = `Recorded ${summary.inAppSent} in-app alert(s); email delivery queued for backoff retry.`;
+  } else {
+    message = `Checked ${summary.matchedMilestones} due milestone(s): ${summary.inAppSent} new in-app alert(s), ${summary.inAppDeduplicated} already delivered.`;
   }
 
   return NextResponse.json({
     ok: true,
-    sentEmail: false,
-    smtpConfigured,
-    matchingDeadlines: upcoming.length,
-    message: !profile.notificationPreferences.emailDeadlines
-      ? `In-app alerts active (${upcoming.length} milestone(s) within ${leadDays} days). Enable email alerts above to dispatch SMTP digests.`
-      : !smtpConfigured
-        ? `Preferences saved (${upcoming.length} upcoming item(s)). Configure SMTP_HOST/USER/PASS in your deployment environment for outbound email alerts.`
-        : `No incomplete milestones due within ${leadDays} days.`,
+    summary,
+    items,
+    sentEmail: summary.emailSent > 0,
+    smtpConfigured: summary.smtpConfigured,
+    matchingDeadlines: summary.matchedMilestones,
+    message,
   });
 }

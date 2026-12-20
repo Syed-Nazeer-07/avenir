@@ -324,6 +324,39 @@ CREATE TABLE IF NOT EXISTS schema_meta (
   value TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS notification_deliveries (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  milestone_id TEXT REFERENCES roadmap_milestones(id) ON DELETE SET NULL,
+  dedupe_key TEXT NOT NULL UNIQUE,
+  channel TEXT NOT NULL CHECK (channel IN ('in_app', 'email')),
+  title TEXT NOT NULL,
+  body TEXT NOT NULL,
+  due_date TEXT,
+  status TEXT NOT NULL CHECK (status IN ('pending', 'sent', 'failed')),
+  attempt_count INTEGER NOT NULL DEFAULT 0,
+  max_attempts INTEGER NOT NULL DEFAULT 3,
+  next_retry_at TEXT,
+  last_error TEXT,
+  sent_at TEXT,
+  read_at TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS fx_sync_runs (
+  id TEXT PRIMARY KEY,
+  provider TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('succeeded', 'failed')),
+  rates_updated INTEGER NOT NULL DEFAULT 0,
+  rate_date TEXT,
+  error_message TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_notifications_user_created ON notification_deliveries(user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_notifications_retry ON notification_deliveries(status, next_retry_at);
+CREATE INDEX IF NOT EXISTS idx_fx_sync_runs_created ON fx_sync_runs(created_at DESC);
+
 CREATE INDEX IF NOT EXISTS idx_programs_country ON programs(country_slug);
 CREATE INDEX IF NOT EXISTS idx_programs_degree ON programs(degree_level);
 CREATE INDEX IF NOT EXISTS idx_programs_university ON programs(university_id);

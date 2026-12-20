@@ -7,7 +7,7 @@ const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://*.tile.openstreetmap.org https://*.basemaps.cartocdn.com",
+  "img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org",
   "font-src 'self' data:",
   "connect-src 'self' https://*.supabase.co https://accounts.google.com https://oauth2.googleapis.com",
   "frame-ancestors 'none'",
@@ -28,7 +28,8 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   serverExternalPackages: ["node:sqlite", "pg", "nodemailer"],
   images: {
-    qualities: [75, 85, 90],
+    formats: ["image/webp"],
+    qualities: [75, 82, 85, 90],
   },
   async headers() {
     return [
