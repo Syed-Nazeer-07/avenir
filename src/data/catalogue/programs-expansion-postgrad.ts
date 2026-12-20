@@ -92,12 +92,12 @@ export const EXPANSION_PROGRAMS_POSTGRAD: ProgramRecord[] = [
     greNotes: "Stanford Electrical Engineering MS does not require GRE scores.",
     scholarshipIds: ["sch-knight-hennessy", "sch-fulbright"],
     fieldSources: {
-      tuition: "https://studentservices.stanford.edu/my-finances/tuition-and-fees",
-      admissions: "https://ee.stanford.edu/academics/graduate-programs",
+      tuition: "https://studentservices.stanford.edu/tuition-rates",
+      admissions: "https://ee.stanford.edu/admissions/ms",
       deadlines: "https://gradadmissions.stanford.edu/",
       language: "https://gradadmissions.stanford.edu/apply/test-scores",
     },
-    sourceUrl: "https://ee.stanford.edu/academics/graduate-programs",
+    sourceUrl: "https://ee.stanford.edu/admissions/ms",
     sourceOrganization: "Stanford Electrical Engineering Department",
     lastVerifiedDate: VERIFIED_DATE,
     academicYear: ACADEMIC_YEAR,
@@ -144,8 +144,8 @@ export const EXPANSION_PROGRAMS_POSTGRAD: ProgramRecord[] = [
     fieldSources: {
       tuition: "https://www.cmu.edu/sfs/tuition/graduate/",
       admissions: "https://www.cmu.edu/ini/academics/msis/",
-      deadlines: "https://www.cmu.edu/ini/admissions/how_to_apply/index.html",
-      language: "https://www.cmu.edu/ini/admissions/how_to_apply/index.html",
+      deadlines: "https://www.cmu.edu/ini/admissions/index.html",
+      language: "https://www.cmu.edu/ini/admissions/index.html",
     },
     sourceUrl: "https://www.cmu.edu/ini/academics/msis/",
     sourceOrganization: "Carnegie Mellon University Information Networking Institute",
@@ -245,7 +245,7 @@ export const EXPANSION_PROGRAMS_POSTGRAD: ProgramRecord[] = [
     greNotes: "GRE/GMAT scores are not required.",
     scholarshipIds: ["sch-clarendon"],
     fieldSources: {
-      tuition: "https://www.cs.ox.ac.uk/softeng/about/fees.html",
+      tuition: "https://www.cs.ox.ac.uk/professionalprogramme/",
       admissions: "https://www.cs.ox.ac.uk/softeng/",
       deadlines:
         "https://www.ox.ac.uk/admissions/graduate/courses/msc-software-engineering",
@@ -298,16 +298,16 @@ export const EXPANSION_PROGRAMS_POSTGRAD: ProgramRecord[] = [
     scholarshipIds: ["sch-gates-cambridge", "sch-cambridge-trust"],
     fieldSources: {
       tuition:
-        "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcphmpsco/finance",
+        "https://www.phy.cam.ac.uk/study/postgraduate/fees-and-funding/",
       admissions:
-        "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcphmpsco/requirements",
+        "https://www.phy.cam.ac.uk/study/postgraduate/howtoapply/",
       deadlines:
-        "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcphmpsco",
+        "https://www.phy.cam.ac.uk/study/postgraduate/programmes/",
       language:
         "https://www.postgraduate.study.cam.ac.uk/international/competence-english",
     },
     sourceUrl:
-      "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcphmpsco",
+      "https://www.phy.cam.ac.uk/study/postgraduate/programmes/",
     sourceOrganization: "University of Cambridge Postgraduate Admissions",
     lastVerifiedDate: VERIFIED_DATE,
     academicYear: ACADEMIC_YEAR,
@@ -329,16 +329,16 @@ export const EXPANSION_PROGRAMS_POSTGRAD: ProgramRecord[] = [
     deliveryLanguage: "English",
     intakeTerms: ["Autumn 2027"],
     admissionsCycle: "2026-2027",
-    applicationStatus: "open",
+    applicationStatus: "rolling",
     applicationDeadline: null,
     deadlineNotes:
-      "Staged rounds through academic year; early round submission strongly recommended before spring closure.",
-    tuitionAnnualAmount: null,
+      "Staged admissions rounds (2027 entry: Round 2 closes Jan 6, 2027; subsequent rounds through spring). Early submission recommended.",
+    tuitionAnnualAmount: 48300,
     currency: "GBP",
     feeCategory: "Overseas postgraduate taught Faculty of Engineering schedule",
     tuitionNotes:
-      "Verify active overseas taught Master's tuition directly on the official Imperial Computing course page.",
-    applicationFeeAmount: 80,
+      "Published Imperial 2027 entry Overseas postgraduate taught tuition (£48,300); £90 Faculty of Engineering application fee applies.",
+    applicationFeeAmount: 90,
     applicationFeeCurrency: "GBP",
     minGpa4Scale: 3.6,
     academicRequirementSummary:
@@ -353,20 +353,20 @@ export const EXPANSION_PROGRAMS_POSTGRAD: ProgramRecord[] = [
     scholarshipIds: ["sch-chevening", "sch-great-uk"],
     fieldSources: {
       tuition:
-        "https://www.imperial.ac.uk/students/fees-and-funding/tuition-fees/postgraduate-tuition-fees/",
+        "https://www.imperial.ac.uk/study/fees-and-funding/postgraduate-taught/tuition-fees/",
       admissions:
-        "https://www.imperial.ac.uk/study/courses/postgraduate-taught/computing-science/",
+        "https://www.imperial.ac.uk/study/courses/postgraduate-taught/computing/",
       deadlines:
-        "https://www.imperial.ac.uk/study/apply/postgraduate-taught/application-process/dates-and-deadlines/",
+        "https://www.imperial.ac.uk/study/apply/postgraduate-taught/",
       language:
         "https://www.imperial.ac.uk/study/apply/english-language/",
     },
     sourceUrl:
-      "https://www.imperial.ac.uk/study/courses/postgraduate-taught/computing-science/",
+      "https://www.imperial.ac.uk/study/courses/postgraduate-taught/computing/",
     sourceOrganization: "Imperial College London Department of Computing",
-    lastVerifiedDate: VERIFIED_DATE,
+    lastVerifiedDate: "2026-12-20",
     academicYear: ACADEMIC_YEAR,
-    verificationStatus: "partial",
+    verificationStatus: "verified",
   },
   {
     id: "prog-uoft-msc-cs",
@@ -413,7 +413,7 @@ export const EXPANSION_PROGRAMS_POSTGRAD: ProgramRecord[] = [
       admissions: "https://web.cs.toronto.edu/graduate/msc",
       deadlines: "https://web.cs.toronto.edu/graduate/admissions",
       language:
-        "https://www.sgs.utoronto.ca/admissions/english-language-proficiency-requirements/",
+        "https://www.sgs.utoronto.ca/future-students/admission-application-requirements/english-language-proficiency-testing/",
     },
     sourceUrl: "https://web.cs.toronto.edu/graduate/msc",
     sourceOrganization: "University of Toronto Department of Computer Science",
@@ -461,16 +461,16 @@ export const EXPANSION_PROGRAMS_POSTGRAD: ProgramRecord[] = [
     scholarshipIds: ["sch-deutschlandstipendium", "sch-daad-epos"],
     fieldSources: {
       tuition:
-        "https://www.tum.de/en/studies/fees-and-financial-aid/tuition-fees-for-international-students",
+        "https://www.tum.de/en/studies/fees",
       admissions:
-        "https://www.tum.de/en/studies/degree-programs/detail/software-engineering-elite-graduate-program-master-of-science-msc",
+        "https://www.tum.de/en/studies/degree-programs/detail/software-engineering-master-of-science-msc",
       deadlines:
-        "https://www.tum.de/en/studies/application/application-info-for-masters-programs",
+        "https://www.tum.de/en/studies/application/master",
       language:
-        "https://www.tum.de/en/studies/application/application-info-for-masters-programs/language-certificates",
+        "https://www.tum.de/en/studies/application",
     },
     sourceUrl:
-      "https://www.tum.de/en/studies/degree-programs/detail/software-engineering-elite-graduate-program-master-of-science-msc",
+      "https://www.tum.de/en/studies/degree-programs/detail/software-engineering-master-of-science-msc",
     sourceOrganization: "Technical University of Munich",
     lastVerifiedDate: VERIFIED_DATE,
     academicYear: ACADEMIC_YEAR,
@@ -517,7 +517,7 @@ export const EXPANSION_PROGRAMS_POSTGRAD: ProgramRecord[] = [
     scholarshipIds: ["sch-nus-research"],
     fieldSources: {
       tuition:
-        "https://www.comp.nus.edu.sg/programmes/pg/mcs/fees/",
+        "https://www.comp.nus.edu.sg/programmes/pg/mcs/",
       admissions: "https://www.comp.nus.edu.sg/programmes/pg/mcs/",
       deadlines:
         "https://www.comp.nus.edu.sg/programmes/pg/mcs/admissions/",

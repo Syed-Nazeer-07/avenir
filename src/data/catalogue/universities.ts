@@ -102,7 +102,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
       "Research university in Silicon Valley structured around quarterly enrollment across seven schools, including Engineering, Humanities & Sciences, and Business.",
     officialWebsiteUrl: "https://www.stanford.edu/",
     admissionsPortalUrl: "https://gradadmissions.stanford.edu/",
-    tuitionScheduleUrl: "https://studentservices.stanford.edu/my-finances/tuition-and-fees",
+    tuitionScheduleUrl: "https://studentservices.stanford.edu/tuition-rates",
     estimatedLivingAnnual: 31500,
     livingCurrency: "USD",
     livingCostNotes:
@@ -111,7 +111,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     rankingMethodologyNote:
       "THE emphasizes teaching, research environment, citations, and industry income; graduate outcomes vary significantly by department.",
     campusNotes: "Expansive residential campus on the San Francisco Peninsula.",
-    sourceUrl: "https://studentservices.stanford.edu/my-finances/tuition-and-fees",
+    sourceUrl: "https://studentservices.stanford.edu/tuition-rates",
     sourceOrganization: "Stanford Student Services Center",
     lastVerifiedDate: "2026-12-01",
     academicYear: "2025–2026",
@@ -130,7 +130,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     overview:
       "Global leader in computing, robotics, machine learning, and cybersecurity anchored by the dedicated School of Computer Science (SCS) and Information Networking Institute (INI).",
     officialWebsiteUrl: "https://www.cmu.edu/",
-    admissionsPortalUrl: "https://www.cs.cmu.edu/academics/masters/admissions",
+    admissionsPortalUrl: "https://www.cmu.edu/admission/majors-programs/school-of-computer-science",
     tuitionScheduleUrl: "https://www.cmu.edu/sfs/tuition/graduate/scs.html",
     estimatedLivingAnnual: 21400,
     livingCurrency: "USD",
@@ -217,7 +217,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     overview:
       "Research university emphasizing close faculty mentorship across theoretical CS, machine learning, cryptography, and systems, with guaranteed full funding for PhD cohorts.",
     officialWebsiteUrl: "https://www.princeton.edu/",
-    admissionsPortalUrl: "https://gradadmission.princeton.edu/",
+    admissionsPortalUrl: "https://gradschool.princeton.edu/admission-and-aid",
     tuitionScheduleUrl: "https://gradschool.princeton.edu/costs-funding/tuition-fees",
     estimatedLivingAnnual: 29600,
     livingCurrency: "USD",
@@ -245,7 +245,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     heroImage: "/images/universities/uiuc.jpg",
     overview:
       "Public land-grant research powerhouse housing the Siebel School of Computing and Data Science and The Grainger College of Engineering, offering competitive non-resident engineering tuition.",
-    officialWebsiteUrl: "https://illinois.edu/",
+    officialWebsiteUrl: "https://grad.illinois.edu/",
     admissionsPortalUrl: "https://grad.illinois.edu/admissions/apply",
     tuitionScheduleUrl: "https://registrar.illinois.edu/tuition-fees/tuition-fee-rates/",
     estimatedLivingAnnual: 17800,
@@ -599,7 +599,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
       "Central London Russell Group university with Informatics and Cybersecurity programs situated on the Strand / Bush House campus.",
     officialWebsiteUrl: "https://www.kcl.ac.uk/",
     admissionsPortalUrl: "https://www.kcl.ac.uk/study/postgraduate-taught/how-to-apply",
-    tuitionScheduleUrl: "https://www.kcl.ac.uk/study-at-kings/fees-and-funding/tuition-fees",
+    tuitionScheduleUrl: "https://www.kcl.ac.uk/study/postgraduate-taught/fees-and-funding/tuition-fees",
     estimatedLivingAnnual: 21200,
     livingCurrency: "GBP",
     livingCostNotes:
@@ -608,7 +608,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     rankingMethodologyNote:
       "Overseas fees vary between Faculty of Natural, Mathematical & Engineering Sciences courses.",
     campusNotes: "Strand and Bush House campus along the River Thames.",
-    sourceUrl: "https://www.kcl.ac.uk/study-at-kings/fees-and-funding/tuition-fees",
+    sourceUrl: "https://www.kcl.ac.uk/study/postgraduate-taught/fees-and-funding/tuition-fees",
     sourceOrganization: "King's College London",
     lastVerifiedDate: "2026-12-01",
     academicYear: "2025–2026",
@@ -662,7 +662,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     officialWebsiteUrl: "https://www.ubc.ca/",
     admissionsPortalUrl: "https://you.ubc.ca/applying-ubc/",
     tuitionScheduleUrl:
-      "https://vancouver.calendar.ubc.ca/tuition-fees-and-financial-assistance/undergraduate-tuition-and-fees",
+      "https://vancouver.calendar.ubc.ca/fees",
     estimatedLivingAnnual: 23500,
     livingCurrency: "CAD",
     livingCostNotes:
@@ -672,7 +672,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
       "Rankings do not reflect program-level co-op availability or per-credit billing nuances.",
     campusNotes: "Coastal forested peninsula campus overlooking Burrard Inlet and the Pacific.",
     sourceUrl:
-      "https://vancouver.calendar.ubc.ca/tuition-fees-and-financial-assistance/undergraduate-tuition-and-fees",
+      "https://vancouver.calendar.ubc.ca/fees",
     sourceOrganization: "UBC Academic Calendar",
     lastVerifiedDate: "2026-12-01",
     academicYear: "2025–2026",
@@ -692,7 +692,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
       "Canada's premier co-operative education and engineering technology university housing the Cheriton School of Computer Science and Waterloo Cybersecurity and Privacy Institute.",
     officialWebsiteUrl: "https://uwaterloo.ca/",
     admissionsPortalUrl: "https://uwaterloo.ca/future-graduate-students/admissions",
-    tuitionScheduleUrl: "https://uwaterloo.ca/finance/fee-schedule",
+    tuitionScheduleUrl: "https://uwaterloo.ca/finance/student-financial-services/tuition-fee-schedules",
     estimatedLivingAnnual: 19200,
     livingCurrency: "CAD",
     livingCostNotes:
@@ -701,7 +701,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     rankingMethodologyNote:
       "Waterloo bills tuition term-by-term across three terms per year (Fall, Winter, Spring).",
     campusNotes: "Ring Road campus in Waterloo, Ontario's technology corridor.",
-    sourceUrl: "https://uwaterloo.ca/finance/fee-schedule",
+    sourceUrl: "https://uwaterloo.ca/finance/student-financial-services/tuition-fee-schedules",
     sourceOrganization: "University of Waterloo Student Financial Services",
     lastVerifiedDate: "2026-12-01",
     academicYear: "2025–2026",
@@ -721,7 +721,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
       "English-language research university in downtown Montreal offering flat thesis-residency graduate tuition and deep AI ties with Mila (Quebec AI Institute).",
     officialWebsiteUrl: "https://www.mcgill.ca/",
     admissionsPortalUrl: "https://www.mcgill.ca/gradapplicants/",
-    tuitionScheduleUrl: "https://www.mcgill.ca/studentaccounts/tuition-fees/tuition-and-fees-tables-and-rates",
+    tuitionScheduleUrl: "https://www.mcgill.ca/student-accounts/tuition-fees/tuition-and-fees-tables-and-rates",
     estimatedLivingAnnual: 20400,
     livingCurrency: "CAD",
     livingCostNotes:
@@ -730,7 +730,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     rankingMethodologyNote:
       "Thesis Master's/PhD fees use flat residency term rates (~CAD 10,674/term Master's; ~CAD 9,581/term PhD), while course-based tracks bill per credit.",
     campusNotes: "Mount Royal foot campus in downtown Montreal.",
-    sourceUrl: "https://www.mcgill.ca/studentaccounts/tuition-fees/tuition-and-fees-tables-and-rates",
+    sourceUrl: "https://www.mcgill.ca/student-accounts/tuition-fees/tuition-and-fees-tables-and-rates",
     sourceOrganization: "McGill Student Accounts",
     lastVerifiedDate: "2026-12-01",
     academicYear: "2025–2026",
@@ -749,8 +749,8 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     overview:
       "Major Canadian public research institution globally noted for reinforcement learning and AI research (Amii) with competitive prairie-province living costs.",
     officialWebsiteUrl: "https://www.ualberta.ca/",
-    admissionsPortalUrl: "https://www.ualberta.ca/en/graduate-studies/prospective-students/apply-for-admission.html",
-    tuitionScheduleUrl: "https://www.ualberta.ca/en/graduate-studies/tuition-and-fees.html",
+    admissionsPortalUrl: "https://www.ualberta.ca/en/graduate-studies/admissions-programs/apply/index.html",
+    tuitionScheduleUrl: "https://www.ualberta.ca/en/graduate-studies/fees-funding/tuition-fees/index.html",
     estimatedLivingAnnual: 17800,
     livingCurrency: "CAD",
     livingCostNotes:
@@ -759,7 +759,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     rankingMethodologyNote:
       "International differential fees vary between course-based vs. thesis-based graduate tracks.",
     campusNotes: "North Campus overlooking the North Saskatchewan River valley.",
-    sourceUrl: "https://www.ualberta.ca/en/graduate-studies/tuition-and-fees.html",
+    sourceUrl: "https://www.ualberta.ca/en/graduate-studies/fees-funding/tuition-fees/index.html",
     sourceOrganization: "University of Alberta GPS",
     lastVerifiedDate: "2026-12-01",
     academicYear: "2025–2026",
@@ -779,7 +779,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
       "Leading French-language research university hosting DIRO and Mila, offering bilingual English/French thesis research environments in AI and machine learning alongside Quebec tuition exemption tiers.",
     officialWebsiteUrl: "https://www.umontreal.ca/en/",
     admissionsPortalUrl: "https://admission.umontreal.ca/en/",
-    tuitionScheduleUrl: "https://admission.umontreal.ca/en/admissions/planning-your-budget/tuition-fees/",
+    tuitionScheduleUrl: "https://admission.umontreal.ca/en/discover-udem/plan-your-studies/financing-your-studies-at-udem/",
     estimatedLivingAnnual: 19600,
     livingCurrency: "CAD",
     livingCostNotes:
@@ -788,7 +788,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     rankingMethodologyNote:
       "Research thesis tracks allow English research writing even where departmental administration is bilingual.",
     campusNotes: "Mount Royal north-slope campus connected to Mila in Mile Ex.",
-    sourceUrl: "https://admission.umontreal.ca/en/admissions/planning-your-budget/tuition-fees/",
+    sourceUrl: "https://admission.umontreal.ca/en/discover-udem/plan-your-studies/financing-your-studies-at-udem/",
     sourceOrganization: "Université de Montréal Admissions",
     lastVerifiedDate: "2026-12-01",
     academicYear: "2025–2026",
@@ -812,7 +812,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
       "German University of Excellence across Munich, Garching, Weihenstephan, and Heilbronn. Introduced non-EU/EEA degree tuition bands starting Winter 2024/25 while maintaining waiver tracks.",
     officialWebsiteUrl: "https://www.tum.de/en/",
     admissionsPortalUrl: "https://www.tum.de/en/studies/application",
-    tuitionScheduleUrl: "https://www.tum.de/en/studies/fees-and-financial-aid/tuition-fees",
+    tuitionScheduleUrl: "https://www.tum.de/en/studies/fees",
     estimatedLivingAnnual: 15600,
     livingCurrency: "EUR",
     livingCostNotes:
@@ -821,7 +821,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     rankingMethodologyNote:
       "German public universities focus on research specialization rather than league-table branding; evaluate chair research directly.",
     campusNotes: "Central Stammgelände campus and Garching high-tech science campus north of Munich.",
-    sourceUrl: "https://www.tum.de/en/studies/fees-and-financial-aid/tuition-fees",
+    sourceUrl: "https://www.tum.de/en/studies/fees",
     sourceOrganization: "Technical University of Munich",
     lastVerifiedDate: "2026-12-01",
     academicYear: "2025–2026",
@@ -871,8 +871,8 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     overview:
       "Baden-Württemberg technical research university and Helmholtz national laboratory charging EUR 1,500/semester non-EU/EEA tuition plus ~EUR 172/semester administrative fees.",
     officialWebsiteUrl: "https://www.kit.edu/english/",
-    admissionsPortalUrl: "https://www.sle.kit.edu/english/vorstudium/application.php",
-    tuitionScheduleUrl: "https://www.sle.kit.edu/english/imstudium/tuition-fees-international-students.php",
+    admissionsPortalUrl: "https://www.sle.kit.edu/english/vorstudium/1302.php",
+    tuitionScheduleUrl: "https://www.sle.kit.edu/english/imstudium/index.php",
     estimatedLivingAnnual: 12600,
     livingCurrency: "EUR",
     livingCostNotes:
@@ -881,7 +881,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     rankingMethodologyNote:
       "State of Baden-Württemberg charges EUR 1,500/sem for non-EU students across consecutive programs.",
     campusNotes: "Campus South adjacent to Karlsruhe Palace gardens and Campus North.",
-    sourceUrl: "https://www.sle.kit.edu/english/imstudium/tuition-fees-international-students.php",
+    sourceUrl: "https://www.sle.kit.edu/english/imstudium/index.php",
     sourceOrganization: "KIT Student Services",
     lastVerifiedDate: "2026-12-01",
     academicYear: "2025–2026",
@@ -900,8 +900,8 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     overview:
       "Bavarian public University of Excellence charging zero general tuition for regular consecutive Bachelor's and Master's programs (only EUR 97/semester Studierendenwerk contribution).",
     officialWebsiteUrl: "https://www.lmu.de/en/",
-    admissionsPortalUrl: "https://www.lmu.de/en/study/all-degrees-and-programs/international-admissions/",
-    tuitionScheduleUrl: "https://www.lmu.de/en/study/important-contacts/student-fees/",
+    admissionsPortalUrl: "https://www.lmu.de/en/study/all-degrees-and-programs/index.html",
+    tuitionScheduleUrl: "https://www.lmu.de/en/study/",
     estimatedLivingAnnual: 15600,
     livingCurrency: "EUR",
     livingCostNotes:
@@ -910,7 +910,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     rankingMethodologyNote:
       "Check language requirements carefully: select LMU programs require German alongside English MSc tracks.",
     campusNotes: "Historic Geschwister-Scholl-Platz campus in Munich's Maxvorstadt district.",
-    sourceUrl: "https://www.lmu.de/en/study/important-contacts/student-fees/",
+    sourceUrl: "https://www.lmu.de/en/study/",
     sourceOrganization: "LMU Munich Student Office",
     lastVerifiedDate: "2026-12-01",
     academicYear: "2025–2026",
@@ -930,7 +930,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
       "TU9 German public technical university in central Berlin charging zero tuition fees for consecutive Bachelor's and Master's degrees (only ~EUR 379/semester contribution incl. Deutschlandsemesterticket).",
     officialWebsiteUrl: "https://www.tu.berlin/en/",
     admissionsPortalUrl: "https://www.tu.berlin/en/studying/applying-and-enrolling",
-    tuitionScheduleUrl: "https://www.tu.berlin/en/studying/applying-and-enrolling/costs-and-financing",
+    tuitionScheduleUrl: "https://www.tu.berlin/en/studying/organizing-your-studies/financing-your-studies",
     estimatedLivingAnnual: 14200,
     livingCurrency: "EUR",
     livingCostNotes:
@@ -939,7 +939,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     rankingMethodologyNote:
       "Most non-EU undergraduate/graduate applications process through uni-assist prior to TU Berlin review.",
     campusNotes: "Charlottenburg main campus on Straße des 17. Juni.",
-    sourceUrl: "https://www.tu.berlin/en/studying/applying-and-enrolling/costs-and-financing",
+    sourceUrl: "https://www.tu.berlin/en/studying/organizing-your-studies/financing-your-studies",
     sourceOrganization: "TU Berlin Student Administration",
     lastVerifiedDate: "2026-12-01",
     academicYear: "2025–2026",
@@ -958,7 +958,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     overview:
       "Co-located with Max Planck Institutes (MPI-INF, MPI-SWS) and CISPA Helmholtz Center for Information Security, charging EUR 0 tuition (only ~EUR 412/semester contribution incl. transit).",
     officialWebsiteUrl: "https://www.uni-saarland.de/en/home.html",
-    admissionsPortalUrl: "https://saarland-informatics-campus.de/en/studies/",
+    admissionsPortalUrl: "https://saarland-informatics-campus.de/en/studium-studies/",
     tuitionScheduleUrl: "https://www.uni-saarland.de/en/study/organisation/fees.html",
     estimatedLivingAnnual: 11400,
     livingCurrency: "EUR",
@@ -1021,7 +1021,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
       "Swiss federal technical university on Lake Geneva conducting English-taught Master's and PhD programs alongside French-taught Bachelor's tracks. International semester tuition is CHF 2,190 since Autumn 2025.",
     officialWebsiteUrl: "https://www.epfl.ch/en/",
     admissionsPortalUrl: "https://www.epfl.ch/education/admission/admission/master-admission-criteria-application/",
-    tuitionScheduleUrl: "https://www.epfl.ch/education/studies/en/tuition-fees/",
+    tuitionScheduleUrl: "https://www.epfl.ch/education/studies/en/financing-study/",
     estimatedLivingAnnual: 24600,
     livingCurrency: "CHF",
     livingCostNotes:
@@ -1030,7 +1030,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     rankingMethodologyNote:
       "EPFL Master's applications close December 15 for visa-requiring candidates and Excellence Fellowship consideration.",
     campusNotes: "Modern lakeside campus in Écublens connected by Lausanne M1 metro.",
-    sourceUrl: "https://www.epfl.ch/education/studies/en/tuition-fees/",
+    sourceUrl: "https://www.epfl.ch/education/studies/en/financing-study/",
     sourceOrganization: "EPFL Student Services Desk",
     lastVerifiedDate: "2026-12-01",
     academicYear: "2025–2026",
@@ -1050,7 +1050,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
       "Switzerland's largest comprehensive cantonal university charging CHF 820/semester for international Master's students (CHF 720 base + CHF 100 foreign-student surcharge) across Informatics, Data Science, and AI.",
     officialWebsiteUrl: "https://www.uzh.ch/en.html",
     admissionsPortalUrl: "https://www.uzh.ch/cmsssl/en/studies/application/master.html",
-    tuitionScheduleUrl: "https://www.uzh.ch/cmsssl/en/studies/application/generalinformation/fees.html",
+    tuitionScheduleUrl: "https://www.uzh.ch/en/studies/application/master.html",
     estimatedLivingAnnual: 26400,
     livingCurrency: "CHF",
     livingCostNotes:
@@ -1059,7 +1059,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     rankingMethodologyNote:
       "UZH Informatics teaches Master's tracks primarily in English while Bachelor's tracks require German C1.",
     campusNotes: "Zentrum campus adjacent to ETH Zurich and Oerlikon Informatics hub.",
-    sourceUrl: "https://www.uzh.ch/cmsssl/en/studies/application/generalinformation/fees.html",
+    sourceUrl: "https://www.uzh.ch/en/studies/application/master.html",
     sourceOrganization: "University of Zurich Admissions",
     lastVerifiedDate: "2026-12-01",
     academicYear: "2025–2026",
@@ -1079,7 +1079,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
       "Switzerland's oldest university offering uniform CHF 850/semester tuition for all domestic and international students across Computer Science, Machine Intelligence, and Life Sciences.",
     officialWebsiteUrl: "https://www.unibas.ch/en.html",
     admissionsPortalUrl: "https://www.unibas.ch/en/Studies/Application-Admission.html",
-    tuitionScheduleUrl: "https://www.unibas.ch/en/Studies/Application-Admission/Tuition-Fees.html",
+    tuitionScheduleUrl: "https://www.unibas.ch/en/Studies/Advice-and-Support/Funding.html",
     estimatedLivingAnnual: 23800,
     livingCurrency: "CHF",
     livingCostNotes:
@@ -1088,7 +1088,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     rankingMethodologyNote:
       "Uniform semester tuition fee of CHF 850 + CHF 100 administrative/student fees.",
     campusNotes: "Petersplatz and Biozentrum/Schällemätteli life sciences campus.",
-    sourceUrl: "https://www.unibas.ch/en/Studies/Application-Admission/Tuition-Fees.html",
+    sourceUrl: "https://www.unibas.ch/en/Studies/Advice-and-Support/Funding.html",
     sourceOrganization: "University of Basel Student Services",
     lastVerifiedDate: "2026-12-01",
     academicYear: "2025–2026",
@@ -1113,7 +1113,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     officialWebsiteUrl: "https://www.tudelft.nl/en/",
     admissionsPortalUrl: "https://www.tudelft.nl/en/education/admission-and-application",
     tuitionScheduleUrl:
-      "https://www.tudelft.nl/en/education/practical-matters/tuition-fee-finances/tuition-fee",
+      "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances",
     estimatedLivingAnnual: 16200,
     livingCurrency: "EUR",
     livingCostNotes:
@@ -1123,7 +1123,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
       "Subject rankings measure narrow research fields; numerous numerus fixus BSc programs carry strict January 15 deadlines.",
     campusNotes: "Dedicated Mekelweg campus south of historic Delft.",
     sourceUrl:
-      "https://www.tudelft.nl/en/education/practical-matters/tuition-fee-finances/tuition-fee",
+      "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances",
     sourceOrganization: "TU Delft Education & Student Affairs",
     lastVerifiedDate: "2026-12-01",
     academicYear: "2025–2026",
@@ -1172,7 +1172,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
       "Dutch engineering university situated in the Brainport high-tech semiconductor and embedded-systems hub, charging EUR 21,700–22,400/yr non-EEA institutional Master's rates.",
     officialWebsiteUrl: "https://www.tue.nl/en/",
     admissionsPortalUrl: "https://www.tue.nl/en/education/become-a-tue-student/admission-and-enrollment",
-    tuitionScheduleUrl: "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fees/",
+    tuitionScheduleUrl: "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee",
     estimatedLivingAnnual: 15000,
     livingCurrency: "EUR",
     livingCostNotes:
@@ -1181,7 +1181,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     rankingMethodologyNote:
       "Non-EEA BSc tuition is significantly lower than MSc institutional tuition (~EUR 14,700 vs ~EUR 21,700).",
     campusNotes: "Single green urban campus next to Eindhoven Centraal station.",
-    sourceUrl: "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fees/",
+    sourceUrl: "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee",
     sourceOrganization: "TU Eindhoven Education & Student Affairs",
     lastVerifiedDate: "2026-12-01",
     academicYear: "2025–2026",
@@ -1234,7 +1234,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
       "Australia's oldest university offering 48-credit-point (1 EFTSL) indicative annual fee bands across Engineering, Architecture, Business, and Arts.",
     officialWebsiteUrl: "https://www.sydney.edu.au/",
     admissionsPortalUrl: "https://www.sydney.edu.au/study/applying/how-to-apply.html",
-    tuitionScheduleUrl: "https://www.sydney.edu.au/study/fees-and-loans/tuition-fees.html",
+    tuitionScheduleUrl: "https://www.sydney.edu.au/study/fees-and-loans.html",
     estimatedLivingAnnual: 32400,
     livingCurrency: "AUD",
     livingCostNotes:
@@ -1243,7 +1243,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     rankingMethodologyNote:
       "Indicative 1 EFTSL figures adjust annually; confirm exact offer-letter fee schedule before accepting CoE.",
     campusNotes: "Sandstone Camperdown/Darlington campus near central Sydney.",
-    sourceUrl: "https://www.sydney.edu.au/study/fees-and-loans/tuition-fees.html",
+    sourceUrl: "https://www.sydney.edu.au/study/fees-and-loans.html",
     sourceOrganization: "University of Sydney Tuition Schedules",
     lastVerifiedDate: "2026-12-01",
     academicYear: "2026–2027",
@@ -1387,7 +1387,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
       "Foundation-run Swedish technical university in Gothenburg offering English-taught MSc programs in AI, Computer Systems & Cybersecurity, and Software Engineering at SEK 160,000/year for non-EU cohorts.",
     officialWebsiteUrl: "https://www.chalmers.se/en/",
     admissionsPortalUrl: "https://www.chalmers.se/en/education/application-and-admission/",
-    tuitionScheduleUrl: "https://www.chalmers.se/en/education/fees-and-financing/tuition-fees/",
+    tuitionScheduleUrl: "https://www.chalmers.se/en/education/application-and-admission/tuition-fees/",
     estimatedLivingAnnual: 132000,
     livingCurrency: "SEK",
     livingCostNotes:
@@ -1396,7 +1396,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     rankingMethodologyNote:
       "Most engineering MSc programmes cost SEK 80,000/semester (SEK 160,000/yr) for non-EU/EEA students.",
     campusNotes: "Johanneberg and Lindholmen campuses in Gothenburg.",
-    sourceUrl: "https://www.chalmers.se/en/education/fees-and-financing/tuition-fees/",
+    sourceUrl: "https://www.chalmers.se/en/education/application-and-admission/tuition-fees/",
     sourceOrganization: "Chalmers University of Technology",
     lastVerifiedDate: "2026-12-01",
     academicYear: "2025–2026",
@@ -1449,7 +1449,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
       "Public French research university housing the Faculty of Science and Engineering (Pierre and Marie Curie Jussieu campus) alongside historic Humanities in the Latin Quarter.",
     officialWebsiteUrl: "https://www.sorbonne-universite.fr/en",
     admissionsPortalUrl: "https://www.sorbonne-universite.fr/en/admissions",
-    tuitionScheduleUrl: "https://www.sorbonne-universite.fr/en/admissions/tuition-fees",
+    tuitionScheduleUrl: "https://sciences.sorbonne-universite.fr/en/apply/enrollement-fees",
     estimatedLivingAnnual: 17400,
     livingCurrency: "EUR",
     livingCostNotes:
@@ -1458,7 +1458,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     rankingMethodologyNote:
       "Check Etudes en France vs. Mon Master / university portal depending on nationality and residence.",
     campusNotes: "Jussieu science campus (5th arrondissement) and historic Sorbonne courtyard.",
-    sourceUrl: "https://www.sorbonne-universite.fr/en/admissions/tuition-fees",
+    sourceUrl: "https://sciences.sorbonne-universite.fr/en/apply/enrollement-fees",
     sourceOrganization: "Sorbonne University",
     lastVerifiedDate: "2026-12-01",
     academicYear: "2025–2026",
@@ -1481,7 +1481,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     overview:
       "Japan's leading national research university offering uniform statutory tuition (JPY 535,800/year + JPY 282,000 one-time admission fee) across English-taught PEAK UG and IST/Engineering graduate tracks.",
     officialWebsiteUrl: "https://www.u-tokyo.ac.jp/en/",
-    admissionsPortalUrl: "https://www.u-tokyo.ac.jp/en/prospective-students/graduate.html",
+    admissionsPortalUrl: "https://www.u-tokyo.ac.jp/en/academics/graduate_schools.html",
     tuitionScheduleUrl: "https://www.u-tokyo.ac.jp/en/prospective-students/tuition_fees.html",
     estimatedLivingAnnual: 1850000,
     livingCurrency: "JPY",
@@ -1510,8 +1510,8 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     overview:
       "National research university in Kyoto renowned for Informatics, Systems Science, and foundational sciences, charging uniform JPY 535,800/yr tuition across graduate and undergraduate cohorts.",
     officialWebsiteUrl: "https://www.kyoto-u.ac.jp/en",
-    admissionsPortalUrl: "https://www.kyoto-u.ac.jp/en/education-campus/procedures/admissions",
-    tuitionScheduleUrl: "https://www.kyoto-u.ac.jp/en/education-campus/campus/tuition",
+    admissionsPortalUrl: "https://www.kyoto-u.ac.jp/en/education-campus/education-and-admissions",
+    tuitionScheduleUrl: "https://www.kyoto-u.ac.jp/en/current/how-to/tuition",
     estimatedLivingAnnual: 1480000,
     livingCurrency: "JPY",
     livingCostNotes:
@@ -1520,7 +1520,7 @@ const RAW_VERIFIED_UNIVERSITIES: RawUniversityInput[] = [
     rankingMethodologyNote:
       "Prospective graduate applicants frequently contact prospective faculty advisors prior to formal AAO/entrance exams.",
     campusNotes: "Yoshida Main Campus in northeastern Kyoto.",
-    sourceUrl: "https://www.kyoto-u.ac.jp/en/education-campus/campus/tuition",
+    sourceUrl: "https://www.kyoto-u.ac.jp/en/current/how-to/tuition",
     sourceOrganization: "Kyoto University",
     lastVerifiedDate: "2026-12-01",
     academicYear: "2025–2026",

@@ -85,6 +85,7 @@ beforeAll(async () => {
   await pg.exec(readMigration("0006_phase3_features.sql"));
   await pg.exec(readMigration("0007_notifications_and_fx_sync.sql"));
   await pg.exec(readMigration("0004_seed_verified_data.sql"));
+  await pg.exec(readMigration("0008_catalogue_accuracy_and_urls.sql"));
 
   await pg.exec(`
     GRANT USAGE ON SCHEMA public TO avenir_student;
