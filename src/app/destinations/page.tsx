@@ -1,5 +1,5 @@
 import React from "react";
-import Image from "next/image";
+import { CampusImage } from "@/components/ui/CampusImage";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { WorkspaceOrPublicShell } from "@/components/layout/WorkspaceOrPublicShell";
@@ -21,7 +21,7 @@ export default async function DestinationsPage() {
   return (
     <WorkspaceOrPublicShell
       title="Study Destinations"
-      subtitle="Twelve higher-education destinations with grading systems and immigration guides"
+      subtitle={`${countries.length} higher-education destinations with grading systems and immigration guides`}
       activePath="/destinations"
     >
       <div className="space-y-8">
@@ -34,7 +34,7 @@ export default async function DestinationsPage() {
           </h2>
           <p className="text-sm text-[#3E3843]">
             Understand grading conversions, post-study work rules, and estimated monthly living
-            costs across all {countries.length} verified study destinations.
+            costs across all {countries.length} source-linked study destinations.
           </p>
         </div>
 
@@ -47,7 +47,7 @@ export default async function DestinationsPage() {
             return (
               <Card key={country.id} interactive className="overflow-hidden flex flex-col">
                 <div className="relative aspect-[16/9] w-full bg-[#F0EDF1]">
-                  <Image
+                  <CampusImage
                     src={country.heroImage}
                     alt={`${country.name} landscape`}
                     fill

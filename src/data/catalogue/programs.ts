@@ -3,6 +3,7 @@ import { LEGACY_VERIFIED_PROGRAMS } from "./programs-core";
 import { EXPANSION_PROGRAMS_AMERICAS_UK } from "./programs-expansion-americas-uk";
 import { EXPANSION_PROGRAMS_EUR_APAC } from "./programs-expansion-eur-apac";
 import { EXPANSION_PROGRAMS_POSTGRAD } from "./programs-expansion-postgrad";
+import { EXPANSION_PROGRAMS_GLOBAL } from "./programs-expansion-global";
 import type { SeedProgramInput } from "./program-types";
 import { VERIFIED_UNIVERSITIES } from "./universities";
 
@@ -106,6 +107,7 @@ const RAW_PROGRAMS: SeedProgramInput[] = [
   ...EXPANSION_PROGRAMS_AMERICAS_UK,
   ...EXPANSION_PROGRAMS_EUR_APAC,
   ...EXPANSION_PROGRAMS_POSTGRAD,
+  ...EXPANSION_PROGRAMS_GLOBAL,
 ];
 
 export const VERIFIED_PROGRAMS: ProgramRecord[] = RAW_PROGRAMS.map(enrichProgram);

@@ -1,5 +1,5 @@
 import React from "react";
-import Image from "next/image";
+import { CampusImage } from "@/components/ui/CampusImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -53,7 +53,7 @@ export default async function DestinationDetailPage({
 
         <div className="grid gap-6 lg:grid-cols-12 items-stretch">
           <div className="lg:col-span-7 relative min-h-[260px] rounded-xl overflow-hidden border border-[#DDD8DF]">
-            <Image
+            <CampusImage
               src={country.heroImage}
               alt={`${country.name} academic destination`}
               fill
@@ -132,7 +132,7 @@ export default async function DestinationDetailPage({
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="font-serif text-2xl text-[#1B1720]">
-              Verified institutions in {country.name}
+              Universities in {country.name}
             </h3>
             <Link href={`/discover?country=${country.slug}`}>
               <Button variant="secondary" size="sm">
@@ -148,7 +148,7 @@ export default async function DestinationDetailPage({
               return (
                 <Card key={uni.id} className="overflow-hidden flex flex-col">
                   <div className="relative aspect-[16/9] w-full bg-[#F0EDF1]">
-                    <Image
+                    <CampusImage
                       src={uni.heroImage}
                       alt={uni.name}
                       fill

@@ -58,7 +58,7 @@ export default async function HomePage() {
     universityCount: uniCountByCountry.get(c.slug) ?? 0,
   }));
 
-  // Compact typeahead entries across all 50 universities + 210 programs (~30 KB vs >350 KB full objects)
+  // Compact typeahead entries across the entire catalogue (instead of full program records)
   const typeaheadItems: LandingTypeaheadEntry[] = [];
   const countryNameBySlug = new Map(countries.map((c) => [c.slug, c.name]));
   for (const uni of universities) {

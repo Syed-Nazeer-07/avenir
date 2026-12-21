@@ -92,7 +92,7 @@ describe("Production hardening, demo gating, rate limits, and migrations", () =>
       ).cnt;
 
       expect(usersCount).toBe(0);
-      expect(programsCount).toBe(210);
+      expect(programsCount).toBe(250);
     } finally {
       resetSeedStateForTests();
       resetDbCacheForTests();
@@ -137,7 +137,7 @@ describe("Production hardening, demo gating, rate limits, and migrations", () =>
     expect(mailRes).toEqual({ delivered: false, mode: "skipped" });
   });
 
-  it("keeps Supabase SQL migrations up to date with 12/50/210/64 data, Phase 3 schema, and indexes", () => {
+  it("keeps Supabase SQL migrations up to date with 16/60/250/64 data, Phase 3 schema, and indexes", () => {
     const seedSql = fs.readFileSync(
       path.join(process.cwd(), "supabase", "migrations", "0004_seed_verified_data.sql"),
       "utf8",
@@ -159,6 +159,10 @@ describe("Production hardening, demo gating, rate limits, and migrations", () =>
       "utf8",
     );
 
+    const expansionSql = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "0009_catalogue_global_expansion.sql"), "utf8");
+    expect(expansionSql).toContain("uni-harvard");
+    expect(expansionSql).toContain("country-fi");
+    expect(expansionSql).toContain("ON CONFLICT (id) DO NOTHING");
     expect(seedSql).toContain("INSERT INTO public.programs");
     expect(seedSql).toContain("uni-cmu");
     expect(seedSql).toContain("uni-trinity-dublin");

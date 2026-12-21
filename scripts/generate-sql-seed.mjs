@@ -30,6 +30,7 @@ async function main() {
   const { EXPANSION_PROGRAMS_AMERICAS_UK } = await import("../src/data/catalogue/programs-expansion-americas-uk.ts");
   const { EXPANSION_PROGRAMS_EUR_APAC } = await import("../src/data/catalogue/programs-expansion-eur-apac.ts");
   const { EXPANSION_PROGRAMS_POSTGRAD } = await import("../src/data/catalogue/programs-expansion-postgrad.ts");
+  const { EXPANSION_PROGRAMS_GLOBAL } = await import("../src/data/catalogue/programs-expansion-global.ts");
   const { VERIFIED_SCHOLARSHIPS } = await import("../src/data/catalogue/scholarships.ts");
   const { DEFAULT_EXCHANGE_RATES } = await import("../src/lib/currency/converter.ts");
 
@@ -40,6 +41,7 @@ async function main() {
     ...EXPANSION_PROGRAMS_AMERICAS_UK,
     ...EXPANSION_PROGRAMS_EUR_APAC,
     ...EXPANSION_PROGRAMS_POSTGRAD,
+    ...EXPANSION_PROGRAMS_GLOBAL,
   ];
 
   const VERIFIED_PROGRAMS = RAW_PROGRAMS.map((p) => {

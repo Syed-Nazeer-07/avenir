@@ -86,6 +86,7 @@ beforeAll(async () => {
   await pg.exec(readMigration("0007_notifications_and_fx_sync.sql"));
   await pg.exec(readMigration("0004_seed_verified_data.sql"));
   await pg.exec(readMigration("0008_catalogue_accuracy_and_urls.sql"));
+  await pg.exec(readMigration("0009_catalogue_global_expansion.sql"));
 
   await pg.exec(`
     GRANT USAGE ON SCHEMA public TO avenir_student;
@@ -114,7 +115,7 @@ afterAll(async () => {
 });
 
 describe("PostgreSQL runtime & RLS integration suite (PGlite)", () => {
-  it("verifies PostgreSQL schema, driver selection, and 210-program seed data", async () => {
+  it("verifies PostgreSQL schema, driver selection, and 250-program seed data", async () => {
     expect(getDatabaseDriver(true)).toBe("postgres");
     expect(getDbClient().driver).toBe("postgres");
 
@@ -130,8 +131,8 @@ describe("PostgreSQL runtime & RLS integration suite (PGlite)", () => {
       searchProgramsPaginated({ q: "computer", degree: "master" }, 1, 15),
     ]);
 
-    expect(countries).toHaveLength(12);
-    expect(universities).toHaveLength(50);
+    expect(countries).toHaveLength(16);
+    expect(universities).toHaveLength(60);
     expect(scholarships.length).toBeGreaterThanOrEqual(64);
     expect(paginated.total).toBeGreaterThan(30);
     expect(paginated.items).toHaveLength(15);

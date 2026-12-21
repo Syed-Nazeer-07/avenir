@@ -54,7 +54,7 @@ describe("Avenir Match engine & catalogue integrity", () => {
   it("ranks affordable, preference-aligned programs above above-budget mismatches with explainable reasons", () => {
     const allPrograms = buildEnrichedSample();
     const matches = computeProgramMatches(STRONG_PROFILE, allPrograms, DEFAULT_EXCHANGE_RATES);
-    expect(matches.length).toBe(210);
+    expect(matches.length).toBe(250);
 
     const ethMatch = matches.find((m) => m.program.slug === "eth-msc-computer-science")!;
     const stanfordMatch = matches.find((m) => m.program.slug === "stanford-ms-computer-science")!;
@@ -94,8 +94,8 @@ describe("Avenir Match engine & catalogue integrity", () => {
       staleAfterDays: 365,
     });
 
-    expect(report.counts.universities).toBe(50);
-    expect(report.counts.programs).toBe(210);
+    expect(report.counts.universities).toBe(60);
+    expect(report.counts.programs).toBe(250);
     expect(report.counts.scholarships).toBeGreaterThanOrEqual(64);
     expect(report.duplicates).toHaveLength(0);
     expect(report.invalidLinks).toHaveLength(0);

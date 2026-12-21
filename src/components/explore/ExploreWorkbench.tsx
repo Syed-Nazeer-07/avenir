@@ -2,7 +2,7 @@
 
 import React, { useCallback, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
-import Image from "next/image";
+import { CampusImage } from "@/components/ui/CampusImage";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -356,7 +356,7 @@ export function ExploreWorkbench({
                 <strong className="font-mono text-[#1B1720]">
                   {filteredUniversityBundles.length}
                 </strong>{" "}
-                universities with matching verified programs
+                universities with matching programs
               </span>
 
               <div className="flex items-center gap-2">
@@ -423,7 +423,7 @@ export function ExploreWorkbench({
             {selectedBundle ? (
               <Card className="overflow-hidden">
                 <div className="relative aspect-[16/9] w-full bg-[#F0EDF1]">
-                  <Image
+                  <CampusImage
                     src={selectedBundle.university.heroImage}
                     alt={selectedBundle.university.name}
                     fill
@@ -547,7 +547,7 @@ export function ExploreWorkbench({
             return (
               <Card key={bundle.university.id} className="overflow-hidden flex flex-col">
                 <div className="relative aspect-[16/9] w-full bg-[#F0EDF1]">
-                  <Image
+                  <CampusImage
                     src={bundle.university.heroImage}
                     alt={bundle.university.name}
                     fill

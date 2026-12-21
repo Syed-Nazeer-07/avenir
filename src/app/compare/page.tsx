@@ -14,7 +14,7 @@ import { listShortlists } from "@/lib/db/repositories/workspace";
 export default async function ComparePage({
   searchParams,
 }: {
-  searchParams: Promise<{ programs?: string }>;
+  searchParams: Promise<{ programs?: string | string[] }>;
 }) {
   const [params, user, allPrograms, scholarships, rates] = await Promise.all([
     searchParams,
@@ -24,10 +24,8 @@ export default async function ComparePage({
     getExchangeRates(),
   ]);
 
-  const initialSelectedIds = (params.programs ?? "")
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
+  const rawIds = Array.isArray(params.programs) ? params.programs : [params.programs ?? ""];
+  const initialSelectedIds = [...new Set(rawIds.flatMap((value) => value.split(",")).map((id) => id.trim()).filter(Boolean))].slice(0, 4);
 
   const [userProfile, shortlists] = user
     ? await Promise.all([getUserProfile(user.id), listShortlists(user.id)])

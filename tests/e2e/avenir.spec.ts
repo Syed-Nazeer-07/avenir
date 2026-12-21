@@ -65,13 +65,13 @@ test.describe("Avenir Phase 3 end-to-end verification", () => {
       }
     });
 
-    // Verify /api/health & catalogue counts (12 / 50 / 210 / 64)
+    // Verify /api/health & catalogue counts (16 / 60 / 250 / 64)
     const healthRes = await request.get("/api/health");
     expect(healthRes.status()).toBe(200);
     const healthData = await healthRes.json();
-    expect(healthData.catalogue.countries).toBe(12);
-    expect(healthData.catalogue.universities).toBe(50);
-    expect(healthData.catalogue.programs).toBe(210);
+    expect(healthData.catalogue.countries).toBe(16);
+    expect(healthData.catalogue.universities).toBe(60);
+    expect(healthData.catalogue.programs).toBe(250);
     expect(healthData.catalogue.scholarships).toBeGreaterThanOrEqual(64);
 
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -87,6 +87,17 @@ test.describe("Avenir Phase 3 end-to-end verification", () => {
       path: path.join(SCREENSHOT_DIR, "01-landing-1440.png"),
       fullPage: false,
     });
+
+    // The homepage CTA must navigate to Compare with precisely the featured programs.
+    const compareCta = page.getByRole("link", { name: /Compare these programs/i });
+    const compareHref = await compareCta.getAttribute("href");
+    const expectedIds = new URL(compareHref!, page.url()).searchParams.get("programs")!.split(",");
+    expect(expectedIds).toHaveLength(3);
+    await compareCta.click();
+    await expect(page).toHaveURL(/\/compare\?programs=/);
+    expect(new URL(page.url()).searchParams.get("programs")?.split(",")).toEqual(expectedIds);
+    await expect(page.getByRole("button", { name: /Remove .* from comparison/ })).toHaveCount(3);
+    await page.goto("/", { waitUntil: "networkidle" });
 
     // Inspect all 6 required responsive breakpoints
     for (const [label, width, height] of [
@@ -144,9 +155,9 @@ test.describe("Avenir Phase 3 end-to-end verification", () => {
     await expect(page).toHaveURL(/\/discover\?q=ETH\+Zurich/);
     await expect(page.getByText(/MSc in Computer Science/i).first()).toBeVisible();
 
-    // Local discovery filters, Dense Table & 210-program count
+    // Local discovery filters, Dense Table & 250-program count
     await page.goto("/discover", { waitUntil: "networkidle" });
-    await expect(page.getByText(/of 210 programs matching/i)).toBeVisible();
+    await expect(page.getByText(/of 250 programs matching/i)).toBeVisible();
     const filterRequests: string[] = [];
     const observeFilterRequest = (req: { url(): string }) => { if (new URL(req.url()).pathname === "/api/programs") filterRequests.push(req.url()); };
     page.on("request", observeFilterRequest);
@@ -156,7 +167,7 @@ test.describe("Avenir Phase 3 end-to-end verification", () => {
     await expect(page.locator("table")).toBeVisible();
     await page.getByRole("button", { name: /Card grid view/i }).click();
     await page.getByRole("button", { name: /Reset/i }).click();
-    await expect(page.getByText(/210 of 210 programs matching/i)).toBeVisible();
+    await expect(page.getByText(/250 of 250 programs matching/i)).toBeVisible();
     expect(filterRequests).toEqual([]);
     page.off("request", observeFilterRequest);
     await assertCleanPage(page, consoleErrors, failedResponses);
@@ -424,7 +435,7 @@ test.describe("Avenir Phase 3 end-to-end verification", () => {
     // Avenir Match (/match): explainable program alignment & INR currency selector
     await page.goto("/match", { waitUntil: "networkidle" });
     await expect(page.getByRole("heading", { name: "Avenir Match", level: 2 })).toBeVisible();
-    await expect(page.getByText(/210 verified/i)).toBeVisible();
+    await expect(page.getByText(/250 source-linked/i)).toBeVisible();
     await page.getByLabel("Tuition display currency").selectOption("INR");
     await assertCleanPage(page, consoleErrors, failedResponses);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "13-match-1440.png"), fullPage: false });

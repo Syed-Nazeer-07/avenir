@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { CampusImage } from "@/components/ui/CampusImage";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, GitCompare, Target, Award, CalendarCheck, Calculator, Bookmark } from "lucide-react";
 import { HeroSearchBar } from "@/components/landing/HeroSearchBar";
@@ -50,7 +50,7 @@ export function LandingShowcase({ featuredPrograms, countries, typeaheadItems, u
           </div>
           <figure className="relative min-w-0 overflow-hidden rounded-[24px] bg-[#E5DED8]">
             <div className="relative aspect-[5/3] sm:aspect-[7/5] lg:aspect-[7/5]">
-              <Image src="/images/universities/oxford.jpg" alt="Historic limestone architecture of Radcliffe Square at the University of Oxford" fill priority fetchPriority="high" quality={82} sizes="(max-width: 1023px) 96vw, (max-width: 1400px) 44vw, 620px" className="object-cover object-center" />
+              <CampusImage src="/images/universities/oxford.jpg" alt="Historic limestone architecture of Radcliffe Square at the University of Oxford" fill priority fetchPriority="high" quality={82} sizes="(max-width: 1023px) 96vw, (max-width: 1400px) 44vw, 620px" className="object-cover object-center" />
               <div className="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-black/85 via-black/25 to-transparent" aria-hidden="true" />
               <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-white sm:p-6">
                 <div>
@@ -81,13 +81,13 @@ export function LandingShowcase({ featuredPrograms, countries, typeaheadItems, u
                 <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Make your shortlist.</h2>
                 <p className="mt-2 text-sm text-ink-secondary">Explore actual programs and compare published annual tuition.</p>
               </div>
-              {featuredPrograms.length > 1 ? <Link prefetch={false} href={"/compare?programs=" + featuredPrograms.map(program => program.id).join(",")} className="inline-flex items-center gap-2 rounded-lg border border-hairline-strong bg-white px-4 py-2.5 text-sm font-semibold text-ink hover:border-forest hover:text-forest transition-colors"><GitCompare size={17} aria-hidden="true" /> Compare these programs <ArrowRight size={16} /></Link> : null}
+              {featuredPrograms.length > 1 ? <a href={`/compare?${new URLSearchParams({ programs: featuredPrograms.map(program => program.id).join(",") })}`} className="inline-flex items-center gap-2 rounded-lg border border-hairline-strong bg-white px-4 py-2.5 text-sm font-semibold text-ink hover:border-forest hover:text-forest transition-colors"><GitCompare size={17} aria-hidden="true" /> Compare these programs <ArrowRight size={16} /></a> : null}
             </div>
             <div className="mt-5 grid gap-4 md:grid-cols-3">
               {featuredPrograms.map(program => (
                 <Link key={program.id} prefetch={false} href={"/programs/" + program.slug} className="landing-card group flex flex-col overflow-hidden rounded-2xl border border-hairline bg-white">
                   <div className="relative aspect-[16/8] overflow-hidden bg-subtle">
-                    <Image src={program.universityImage} alt={program.universityName} fill sizes="(max-width:767px) 94vw, (max-width:1400px) 31vw, 400px" className="object-cover object-center" />
+                    <CampusImage src={program.universityImage} alt={program.universityName} fill sizes="(max-width:767px) 94vw, (max-width:1400px) 31vw, 400px" className="object-cover object-center" />
                     <div className="absolute left-3 top-3"><VerificationBadge status={program.verificationStatus} /></div>
                   </div>
                   <div className="flex flex-1 flex-col p-4 sm:p-5">
@@ -109,7 +109,7 @@ export function LandingShowcase({ featuredPrograms, countries, typeaheadItems, u
         <div className="mx-auto max-w-[1400px] px-5 py-9 sm:px-8 lg:px-12 lg:py-11">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Explore study destinations</h2>
+              <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Explore {countries.length} study destinations</h2>
               <p className="mt-2 text-sm text-ink-secondary">Find the country that works for your goals and budget.</p>
             </div>
             <Link href="/destinations" className="inline-flex items-center gap-2 text-sm font-bold text-forest hover:text-forest-hover">All destinations <ArrowRight size={17} /></Link>
@@ -118,7 +118,7 @@ export function LandingShowcase({ featuredPrograms, countries, typeaheadItems, u
             {destinations.map(country => (
               <Link key={country.slug} href={`/destinations/${country.slug}`} prefetch={false} className="landing-card group overflow-hidden rounded-2xl border border-hairline bg-white">
                 <div className="relative aspect-[16/9] overflow-hidden bg-subtle">
-                  <Image src={country.heroImage} alt={country.name} fill quality={75} sizes="(max-width: 1023px) 48vw, 320px" className="object-cover" />
+                  <CampusImage src={country.heroImage} alt={country.name} fill quality={75} sizes="(max-width: 1023px) 48vw, 320px" className="object-cover" />
                 </div>
                 <div className="flex items-center justify-between gap-2 p-3 sm:p-4">
                   <div className="min-w-0"><h3 className="text-sm font-bold sm:text-base">{country.name}</h3><p className="mt-1 text-xs text-ink-secondary">{country.universityCount} universities</p></div>

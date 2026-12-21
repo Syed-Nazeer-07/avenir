@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import Image from "next/image";
+import { CampusImage } from "@/components/ui/CampusImage";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -165,7 +165,7 @@ export function UniversityProfileView({
       <section className="grid gap-6 lg:grid-cols-12 items-stretch">
         <div className="lg:col-span-7 flex flex-col overflow-hidden rounded-xl border border-[#DDD8DF] bg-[#FFFFFF]">
           <div className="relative aspect-[16/10] w-full bg-[#F0EDF1]">
-            <Image
+            <CampusImage
               src={university.heroImage}
               alt={`${university.name} campus architecture`}
               fill

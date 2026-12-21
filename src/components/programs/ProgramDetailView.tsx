@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import { CampusImage } from "@/components/ui/CampusImage";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -214,7 +214,7 @@ export function ProgramDetailView({
         </Card>
 
         <div className="lg:col-span-4 relative min-h-[240px] rounded-xl overflow-hidden border border-[#DDD8DF] bg-[#F0EDF1]">
-          <Image
+          <CampusImage
             src={university.heroImage}
             alt={`${university.name} campus`}
             fill
@@ -298,7 +298,7 @@ export function ProgramDetailView({
                   Application Window &amp; Fee
                 </p>
                 <p className="font-mono text-sm text-[#8A263F]">
-                  {deadlineCalc.formattedDate} ({program.applicationStatus})
+                  {deadlineCalc.formattedDate} ({!program.applicationDeadline && program.applicationStatus !== "rolling" ? "Status not verified" : program.applicationStatus})
                 </p>
                 <p className="text-[#47414C] leading-relaxed">{program.deadlineNotes}</p>
                 {program.applicationFeeAmount !== null && program.applicationFeeCurrency ? (

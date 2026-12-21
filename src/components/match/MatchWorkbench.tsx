@@ -125,7 +125,7 @@ export function MatchWorkbench({
           </p>
           <h2 className="font-serif text-3xl text-[#1B1720]">Avenir Match</h2>
           <p className="text-sm text-[#47414C] max-w-2xl">
-            Ranked profile, financial, and prerequisite alignment across {matches.length} verified
+            Ranked profile, financial, and prerequisite alignment across {matches.length} source-linked
             programs. Compatibility scores reflect fit against published criteria — never
             admission probabilities or guarantees.
           </p>

@@ -11,7 +11,7 @@
 ### Discovery, Mapping & Program Intelligence
 - **Editorial Landing Showcase (`/`)**: Server-Component landing architecture with isolated interactive client islands (`HeroSearchBar`, `CatalogPreviewSection`, `InteractiveComparisonSection`, `JourneyAndScholarshipsSection`, and `FaqAccordion`), WebP hero optimization (`fetchPriority="high"`), sticky responsive navigation, accessible typeahead search (`role="listbox"`), 12 country spotlights, multi-currency fee comparison preview (including `INR`), eligibility & cost examples, roadmap phase scrubber, scholarship ledger, and `prefers-reduced-motion` support.
 - **Server-Paginated Program Workbench (`/discover`)**: Modular filter sidebar and mobile drawer filtering across `12` destinations, cities, degree levels (`bachelor`, `master`, `phd`), disciplines, specializations, study format (`coursework` / `research` / `hybrid`), duration bounds, USD tuition ceilings, intakes, GPA/IELTS/TOEFL floors, GRE policy, scholarships, deadlines, and shortlist status — backed by SQL server-side pagination (`searchProgramsPaginated()`, `24` rows/page, sorting active upcoming deadlines first), Card Grid vs. Dense Table views, saved presets, and shareable filter URLs.
-- **Avenir Explore Geographic Discovery (`/explore`)**: Interactive university campus discovery powered by dynamically loaded Leaflet (`https://tile.openstreetmap.org`) over `50` verified institutional WGS84 coordinates, with **automatic tile-failure / timeout detection (`2.5s`)** that switches seamlessly to the built-in **zero-tile vector SVG world atlas** (`GeographicFallbackView`), Grid view, Table view, budget/degree filters, and one-click shortlisting & comparison launch.
+- **Avenir Explore Geographic Discovery (`/explore`)**: Interactive university campus discovery powered by dynamically loaded Leaflet (`https://tile.openstreetmap.org`) over `60` institutional location markers, with **automatic tile-failure / timeout detection (`2.5s`)** that switches seamlessly to the built-in **zero-tile vector SVG world atlas** (`GeographicFallbackView`), Grid view, Table view, budget/degree filters, and one-click shortlisting & comparison launch.
 - **Individual Program Detail Pages (`/programs/[slug]`)**: Dedicated academic curriculum profiles separating department, admissions cycle, official format/duration, published academic & language prerequisites, GRE policy, active vs. expired cycle deadline labels (`Cycle closed · verify next`), linked scholarships, field-level source references (`fieldSources`), explicit unavailable-data notices, and inline eligibility checks.
 - **University & Country Guides (`/universities/[slug]`, `/destinations`, `/destinations/[slug]`)**: Institutional profiles and grading/work-visa summaries across **United States, United Kingdom, Canada, Germany, Switzerland, Australia, Netherlands, Singapore, Sweden, France, Japan, and Ireland**.
 
@@ -36,11 +36,11 @@
 
 ## Verified Dataset Statistics (`npm run catalogue:audit`)
 
-- **Study Destinations**: `12` verified national guides with grading scale and post-study work rules
-- **Universities**: `50` institutions enriched with verified WGS84 geographic coordinates and Wikimedia Commons photography (`64` licensed local images catalogued in `public/images/ATTRIBUTION.md`)
-- **Academic Programs**: `210` verified programs (`153` verified, `57` partial, `0` unverified) spanning Computer Science, AI, Machine Learning, Software Engineering, Cybersecurity, Data Science, and ECE (`bachelor`, `master`, `phd`) with departmental provenance, admissions cycles, and field-level source links
+- **Study Destinations**: `16` source-linked national guides with grading scale and post-study work rules
+- **Universities**: `60` institutions with approximate campus location markers; existing licensed photography is retained and new missing photos are explicitly marked.
+- **Academic Programs**: `250` source-linked programs (`153` verified, `97` partial, `0` unverified) spanning Computer Science, AI, Machine Learning, Software Engineering, Cybersecurity, Data Science, and ECE (`bachelor`, `master`, `phd`) with departmental provenance, admissions cycles, and field-level source links
 - **Scholarships**: `64` unique verified funding opportunities separating `fully_funded`, `partially_funded`, and `tuition_only` awards
-- **Integrity Audit (`npm run catalogue:audit -- --check-links`)**: `0` duplicates, `0` invalid link syntaxes, `0` currency mismatches, `0` stale (`>180d`) records; `62` past cycle deadlines (`53` programs, `9` scholarships) sorted below active upcoming cycles (`deadline_asc`) and flagged in `/admin` for next-cycle rollover; **`448` unique URLs verified (`391` HTTP 2xx, `57` WAF HTTP 403, `0` HTTP 404/410, `0` DNS `ENOTFOUND`)**
+- **Previous 210-program release audit (`npm run catalogue:audit -- --check-links`)**: `0` duplicates, `0` invalid link syntaxes, `0` currency mismatches, `0` stale (`>180d`) records; `62` past cycle deadlines (`53` programs, `9` scholarships) sorted below active upcoming cycles (`deadline_asc`) and flagged in `/admin` for next-cycle rollover; **`448` unique URLs verified (`391` HTTP 2xx, `57` WAF HTTP 403, `0` HTTP 404/410, `0` DNS `ENOTFOUND`)**
 - **Currencies**: `10` supported currencies (`USD`, `EUR`, `GBP`, `CAD`, `CHF`, `AUD`, `SGD`, `SEK`, `JPY`, `INR`) anchored to `2026-12-01` seed rates and updatable via `/api/cron/exchange-rates`
 
 ---
@@ -69,7 +69,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). In local development (`NODE_ENV !== "production"`), Avenir initializes `data/avenir.db`, syncs all `12 / 50 / 210 / 64` verified records, and seeds local evaluation accounts:
+Open [http://localhost:3000](http://localhost:3000). In local development (`NODE_ENV !== "production"`), Avenir initializes `data/avenir.db`, syncs all `16 / 60 / 250 / 64` catalogue records, and seeds local evaluation accounts:
 
 | Role | Email | Password |
 | :--- | :--- | :--- |
@@ -124,4 +124,4 @@ For PostgreSQL / Supabase deployment, copy `.env.example` to `.env.local` and fo
 1. **External Cloud Provisioning**: Zero-config SQLite (`node:sqlite`), in-process PostgreSQL (`PGlite`), and GitHub Actions PostgreSQL 16 CI (`postgres:16-alpine`) are verified; live remote deployment to **Vercel**, **Supabase Cloud** (DB + Storage bucket), **Google Cloud OAuth 2.0**, and **SMTP email delivery** require supplying your own credentials ([docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)). Note Vercel Hobby tier limits legacy `vercel.json` crons to daily schedules (`06:00 UTC` FX sync and `08:00 UTC` deadline notifications).
 2. **External Map Tile Availability**: `/explore` queries public OpenStreetMap tiles (`tile.openstreetmap.org`); offline or rate-limited networks trigger automatic switch-over (`2.5s` / tile error handler) to the built-in zero-tile WGS84 SVG atlas (`GeographicFallbackView`).
 3. **Past Cycle Rollovers & WAF Links**: `62` records carry past 2025/2026 application cutoffs sorted below active intakes and surfaced in `/admin` for next-cycle date rollover; `57` official university/government domains apply Cloudflare/Akamai bot filtering (`HTTP 403` to headless probes) while remaining live for browsers, and all `448` unique URLs returned `0` `404`/`ENOTFOUND` errors.
-4. **Catalogue Coverage**: Expanding beyond `50` universities / `210` programs requires steward verification in `/admin` or canonical official feeds rather than unverified scraping ([docs/DATA_INTEGRITY.md](docs/DATA_INTEGRITY.md)).
+4. **Catalogue Coverage**: Expanding beyond `60` universities / `250` programs requires steward verification in `/admin` or canonical official feeds rather than unverified scraping ([docs/DATA_INTEGRITY.md](docs/DATA_INTEGRITY.md)).

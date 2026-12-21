@@ -10,7 +10,7 @@ import { DEFAULT_EXCHANGE_RATES } from "@/lib/currency/converter";
 import { getDbClient, toNumber, type DbClient } from "@/lib/db/adapter";
 import { invalidateCatalogueCache } from "@/lib/db/cache";
 
-const CATALOGUE_VERSION = "2026.12.v3";
+const CATALOGUE_VERSION = "2026.12.v4";
 
 const globalSeed = globalThis as unknown as {
   __avenirSeededKeys?: Set<string>;

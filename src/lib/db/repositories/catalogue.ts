@@ -347,6 +347,9 @@ export async function searchProgramsPaginated(
 
   if (options.status && options.status !== "all") {
     clauses.push(`p.application_status = ${pushParam(options.status)}`);
+    if (options.status === "upcoming" || options.status === "open") {
+      clauses.push("p.application_deadline IS NOT NULL");
+    }
   }
 
   if (options.grePolicy && options.grePolicy !== "all") {
@@ -522,7 +525,7 @@ export async function filterPrograms(options: ProgramFilterOptions = {}): Promis
     ) {
       return false;
     }
-    if (options.status && options.status !== "all" && program.applicationStatus !== options.status) {
+    if (options.status && options.status !== "all" && (program.applicationStatus !== options.status || ((options.status === "upcoming" || options.status === "open") && !program.applicationDeadline))) {
       return false;
     }
     if (options.grePolicy && options.grePolicy !== "all" && program.grePolicy !== options.grePolicy) {

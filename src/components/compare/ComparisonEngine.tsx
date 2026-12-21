@@ -45,7 +45,7 @@ export function ComparisonEngine({
   );
 
   const defaultIds = useMemo(() => {
-    const valid = initialSelectedIds.filter((id) => programMap.has(id)).slice(0, 4);
+    const valid = [...new Set(initialSelectedIds.filter((id) => programMap.has(id)))].slice(0, 4);
     if (valid.length >= 2) return valid;
     const fallback = [
       "prog-eth-msc-cs",

@@ -31,18 +31,18 @@ afterAll(() => {
 });
 
 describe("Verified international education catalogue integrity", () => {
-  it("contains 12 destinations, 50 universities, 210 programs, and >= 50 scholarships", () => {
-    expect(VERIFIED_COUNTRIES.length).toBe(12);
-    expect(VERIFIED_UNIVERSITIES.length).toBe(50);
-    expect(VERIFIED_PROGRAMS.length).toBe(210);
+  it("contains 16 destinations, 60 universities, 250 programs, and >= 50 scholarships", () => {
+    expect(VERIFIED_COUNTRIES.length).toBe(16);
+    expect(VERIFIED_UNIVERSITIES.length).toBe(60);
+    expect(VERIFIED_PROGRAMS.length).toBe(250);
     expect(VERIFIED_SCHOLARSHIPS.length).toBeGreaterThanOrEqual(50);
 
-    expect(new Set(VERIFIED_COUNTRIES.map((c) => c.id)).size).toBe(12);
-    expect(new Set(VERIFIED_COUNTRIES.map((c) => c.slug)).size).toBe(12);
-    expect(new Set(VERIFIED_UNIVERSITIES.map((u) => u.id)).size).toBe(50);
-    expect(new Set(VERIFIED_UNIVERSITIES.map((u) => u.slug)).size).toBe(50);
-    expect(new Set(VERIFIED_PROGRAMS.map((p) => p.id)).size).toBe(210);
-    expect(new Set(VERIFIED_PROGRAMS.map((p) => p.slug)).size).toBe(210);
+    expect(new Set(VERIFIED_COUNTRIES.map((c) => c.id)).size).toBe(16);
+    expect(new Set(VERIFIED_COUNTRIES.map((c) => c.slug)).size).toBe(16);
+    expect(new Set(VERIFIED_UNIVERSITIES.map((u) => u.id)).size).toBe(60);
+    expect(new Set(VERIFIED_UNIVERSITIES.map((u) => u.slug)).size).toBe(60);
+    expect(new Set(VERIFIED_PROGRAMS.map((p) => p.id)).size).toBe(250);
+    expect(new Set(VERIFIED_PROGRAMS.map((p) => p.slug)).size).toBe(250);
     expect(
       new Set(VERIFIED_SCHOLARSHIPS.map((s) => s.id)).size,
     ).toBe(VERIFIED_SCHOLARSHIPS.length);
@@ -84,24 +84,31 @@ describe("Verified international education catalogue integrity", () => {
     }
   });
 
-  it("verifies all country and university hero images exist on disk and in media manifest", () => {
+  it("verifies licensed hero images and explicitly partial records without photographs", () => {
     const publicDir = path.join(process.cwd(), "public");
     const manifestEntries = new Set(
       Object.values(mediaManifest).map((entry) => entry.src),
     );
 
     for (const c of VERIFIED_COUNTRIES) {
+      if (!c.heroImage) { expect(c.verificationStatus).toBe("partial"); continue; }
       expect(manifestEntries.has(c.heroImage)).toBe(true);
       expect(fs.existsSync(path.join(publicDir, c.heroImage.replace(/^\//, "")))).toBe(true);
     }
 
     for (const u of VERIFIED_UNIVERSITIES) {
+      if (!u.heroImage) { expect(u.verificationStatus).toBe("partial"); continue; }
       expect(manifestEntries.has(u.heroImage)).toBe(true);
       expect(fs.existsSync(path.join(publicDir, u.heroImage.replace(/^\//, "")))).toBe(true);
     }
   });
 
   it("supports Priority 4 discovery filtering across studyFormat, city, tuition range, duration, and TOEFL", async () => {
+    const finland = await filterPrograms({ country: "finland" });
+    expect(finland.length).toBe(8);
+    expect(finland.every((item) => item.country.slug === "finland")).toBe(true);
+    const upcoming = await filterPrograms({ status: "upcoming" });
+    expect(upcoming.every((item) => item.program.applicationDeadline !== null)).toBe(true);
     const researchOnly = await filterPrograms({ studyFormat: "research" });
     expect(researchOnly.length).toBeGreaterThan(20);
     expect(researchOnly.every((r) => r.program.studyFormat === "research")).toBe(true);

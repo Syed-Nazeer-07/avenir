@@ -467,7 +467,7 @@ export function DiscoverWorkbench({
             {items.length === 0 ? (
               <EmptyState
                 icon={<Search className="h-5 w-5" />}
-                title="No matching programs in this verified view"
+                title="No matching programs"
                 description="Broaden your tuition range, study format, language threshold, or destination filter."
                 action={
                   <Button type="button" variant="secondary" onClick={resetFilters}>

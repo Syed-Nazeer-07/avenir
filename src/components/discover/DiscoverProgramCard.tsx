@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
+import { CampusImage } from "@/components/ui/CampusImage";
 import Link from "next/link";
 import { ArrowRight, Bookmark, BookmarkCheck, GitCompare } from "lucide-react";
 import { Badge, VerificationBadge } from "@/components/ui/Badge";
@@ -39,7 +39,7 @@ export function DiscoverProgramCard({
   return (
     <Card interactive className="overflow-hidden flex flex-col">
       <div className="relative h-40 w-full bg-[#F0EDF1]">
-        <Image
+        <CampusImage
           src={university.heroImage}
           alt={university.name}
           fill

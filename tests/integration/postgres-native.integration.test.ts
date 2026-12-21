@@ -105,6 +105,7 @@ describe.skipIf(!nativePgUrl)("Native PostgreSQL pg.Pool TCP integration suite",
         "0007_notifications_and_fx_sync.sql",
         "0004_seed_verified_data.sql",
         "0008_catalogue_accuracy_and_urls.sql",
+        "0009_catalogue_global_expansion.sql",
       ]) {
         await bootstrapClient.query(readMigrationVerbatim(migration));
       }
