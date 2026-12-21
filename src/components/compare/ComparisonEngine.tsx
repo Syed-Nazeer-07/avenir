@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import dynamic from "next/dynamic";
+import ComparisonCostChart from "@/components/compare/ComparisonCostChart";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { EligibilityBadge, VerificationBadge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { Card, Skeleton } from "@/components/ui/Card";
+import { Card } from "@/components/ui/Card";
 import { NativeSelect } from "@/components/ui/Input";
 import { convertCurrency, formatMoney } from "@/lib/currency/converter";
 import { computeDeadlineState } from "@/lib/deadlines/calculator";
@@ -23,10 +23,6 @@ import type {
   ScholarshipRecord,
 } from "@/types/domain";
 
-const ComparisonCostChart = dynamic(() => import("@/components/compare/ComparisonCostChart"), {
-  ssr: false,
-  loading: () => <Skeleton className="h-72 w-full rounded-md" />,
-});
 
 export function ComparisonEngine({
   allPrograms,

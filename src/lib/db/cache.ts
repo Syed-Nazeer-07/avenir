@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { unstable_cache, revalidateTag, revalidatePath } from "next/cache";
 import { getActiveDbDriverName } from "@/lib/db/adapter";
 
 /**
@@ -11,6 +13,12 @@ type CacheEntry<T> = {
 };
 
 const DEFAULT_TTL_MS = 60_000;
+const PUBLIC_CATALOGUE_TAG = "avenir-public-catalogue-v4";
+const PERSISTENT_TTL_SECONDS = 180;
+
+function usePersistentCatalogueCache(): boolean {
+  return process.env.VERCEL === "1" && process.env.NODE_ENV === "production" && Boolean(process.env.DATABASE_URL) && process.env.VITEST !== "true" && process.env.PLAYWRIGHT_TEST !== "1";
+}
 
 const globalStore = globalThis as unknown as {
   __avenirCatalogueCache?: Map<string, CacheEntry<unknown>>;
@@ -35,7 +43,7 @@ function buildCacheKey(key: string): string {
   const driver = getActiveDbDriverName();
   const target =
     driver === "postgres"
-      ? (process.env.DATABASE_URL ?? "pg-test").slice(0, 64)
+      ? createHash("sha256").update(process.env.DATABASE_URL ?? "pg-test").digest("hex")
       : (process.env.AVENIR_DB_PATH ?? "default");
   return `${driver}:${target}::${key}`;
 }
@@ -60,7 +68,11 @@ export async function getCachedCatalogueValue<T>(
     return (await pending) as T;
   }
 
-  const promise = loader()
+  // Only catalogue reads use this cache; no cookies, sessions, profile or student data are included.
+  const load = usePersistentCatalogueCache()
+    ? unstable_cache(loader, [PUBLIC_CATALOGUE_TAG, fullKey], { revalidate: PERSISTENT_TTL_SECONDS, tags: [PUBLIC_CATALOGUE_TAG] })
+    : loader;
+  const promise = load()
     .then((value) => {
       store.set(fullKey, { value, expiresAt: Date.now() + ttlMs });
       return value;
@@ -76,4 +88,13 @@ export async function getCachedCatalogueValue<T>(
 export function invalidateCatalogueCache(): void {
   getStore().clear();
   getInflight().clear();
+}
+
+/** Called after successful catalogue edits from admin route handlers (never from seeding). */
+export function revalidatePublicCatalogue(): void {
+  invalidateCatalogueCache();
+  if (usePersistentCatalogueCache()) {
+    revalidateTag(PUBLIC_CATALOGUE_TAG, { expire: 0 });
+    revalidatePath("/");
+  }
 }

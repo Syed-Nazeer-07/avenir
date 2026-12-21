@@ -118,7 +118,7 @@ export function AuthWorkspace({
   return (
     <div className="min-h-screen grid lg:grid-cols-12 bg-white">
       {/* Left: Unified Authentication Panel */}
-      <div className="lg:col-span-5 flex flex-col justify-between px-6 py-7 sm:px-12 lg:px-10 xl:px-16">
+      <div className="lg:col-span-6 flex flex-col justify-between px-6 py-7 sm:px-12 lg:px-12 xl:px-20">
         <div className="flex items-center justify-between">
           <Link href="/" aria-label="Return to Avenir home" className="inline-flex items-center">
             <AvenirLogo size="md" />
@@ -131,8 +131,8 @@ export function AuthWorkspace({
           </Link>
         </div>
 
-        <main className="mx-auto w-full max-w-[440px] py-10">
-          <div className="mb-8">
+        <main className="mx-auto w-full max-w-[430px] py-8 lg:py-10">
+          <div className="mb-6">
             <h1 className="font-serif text-[2.2rem] sm:text-4xl leading-[1.1] tracking-[-0.02em] text-[#1B1720]">
               {mode === "signin"
                 ? "Welcome back."
@@ -224,6 +224,21 @@ export function AuthWorkspace({
             </div>
           ) : null}
 
+          {googleOAuthEnabled && mode !== "reset" ? (
+            <div className="mb-5">
+              <a href={`/api/auth/google?next=${encodeURIComponent(nextPath || "/dashboard")}`} className="inline-flex h-12 w-full items-center justify-center gap-3 rounded-lg border border-hairline-strong bg-white text-sm font-bold text-ink transition-colors hover:bg-canvas hover:border-forest">
+                <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+                  <path fill="#4285F4" d="M43.61 24.46c0-1.36-.12-2.67-.35-3.92H24v7.42h11c-.47 2.54-1.9 4.69-4.06 6.15v5h6.56c3.84-3.54 6.11-8.76 6.11-14.65z"/>
+                  <path fill="#34A853" d="M24 44c5.4 0 9.93-1.79 13.24-4.86l-6.56-5c-1.82 1.22-4.14 1.94-6.68 1.94-5.22 0-9.64-3.52-11.22-8.25H6v5.17C9.29 39.52 16.1 44 24 44z"/>
+                  <path fill="#FBBC05" d="M12.78 27.83a12 12 0 0 1 0-7.66V15H6a20 20 0 0 0 0 18z"/>
+                  <path fill="#EA4335" d="M24 11.92c2.94 0 5.58 1.01 7.66 3l5.75-5.75C33.92 5.93 29.4 4 24 4 16.1 4 9.29 8.48 6 15l6.78 5.17c1.58-4.73 6-8.25 11.22-8.25z"/>
+                </svg>
+                Continue with Google
+              </a>
+              <div className="mt-5 flex items-center gap-3"><div className="h-px flex-1 bg-hairline" /><span className="text-xs font-medium text-ink-muted">or use your email</span><div className="h-px flex-1 bg-hairline" /></div>
+            </div>
+          ) : null}
+
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
             {mode === "register" ? (
               <Input
@@ -312,21 +327,7 @@ export function AuthWorkspace({
             ) : null}
           </form>
 
-          {googleOAuthEnabled && mode !== "reset" ? (
-            <div className="mt-5">
-              <div className="relative my-4 flex items-center">
-                <div className="flex-1 border-t border-[#DDD8DF]" />
-                <span className="px-3 text-[11px] uppercase tracking-wider text-[#56505A]">or</span>
-                <div className="flex-1 border-t border-[#DDD8DF]" />
-              </div>
-              <a
-                href={`/api/auth/google?next=${encodeURIComponent(nextPath || "/dashboard")}`}
-                className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md border border-[#C6C0C9] bg-[#FFFFFF] px-4 text-sm font-medium text-[#1B1720] shadow-[0_1px_2px_rgba(24,24,24,0.04)] transition-colors duration-150 hover:border-[#A197A3] hover:bg-[#F0EDF1] active:bg-[#EDE7EC]"
-              >
-                Continue with Google
-              </a>
-            </div>
-          ) : null}
+
 
           {showDemoLogin && demoCredentials ? (
             <div className="mt-8 rounded-lg border border-[#DDD8DF] bg-[#FFFFFF] p-4">
@@ -359,13 +360,19 @@ export function AuthWorkspace({
         </footer>
       </div>
 
-      <aside className="hidden lg:flex lg:col-span-7 relative flex-col justify-end overflow-hidden m-3 rounded-2xl bg-[#221C25] text-white p-9 xl:p-12">
-        <Image src="/images/universities/cambridge.jpg" alt="Historic Trinity College Great Court at the University of Cambridge" fill priority quality={82} sizes="(min-width: 1024px) 58vw, 1px" className="object-cover object-center" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" aria-hidden="true" />
-        <div className="relative z-10 max-w-lg">
-          <h2 className="editorial-heading text-5xl leading-[1.05] text-white xl:text-6xl">Your next chapter starts here.</h2>
-          <p className="mt-5 text-sm font-semibold text-white">Trinity College, University of Cambridge</p>
-          <a href="https://commons.wikimedia.org/wiki/File:Fountain_in_Great_Court,_Trinity_College_-_geograph.org.uk_-_3187203.jpg" target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs text-white/90 underline underline-offset-2">Peter Shimmon · CC BY-SA 2.0</a>
+      <aside className="hidden lg:flex lg:col-span-6 relative min-h-[calc(100vh-24px)] flex-col justify-center gap-7 overflow-hidden m-3 rounded-[24px] bg-[#2C1B23] px-7 py-8 xl:px-11">
+        <figure className="overflow-hidden rounded-2xl bg-[#E7DFDA] shadow-lg">
+          <div className="relative aspect-[1200/803]">
+            <Image src="/images/universities/sydney.jpg" alt="Historic sandstone architecture of the University of Sydney Main Quadrangle" fill priority fetchPriority="high" quality={82} sizes="(min-width: 1536px) 43vw, (min-width: 1024px) 44vw, 1px" className="object-cover object-center" />
+          </div>
+          <figcaption className="flex items-center justify-between gap-2 bg-white px-4 py-3">
+            <span className="text-xs font-bold text-ink">University of Sydney, Australia</span>
+            <a href="https://commons.wikimedia.org/wiki/File:The_University_of_Sydney%27s_Main_Quadrangle.jpg" target="_blank" rel="noreferrer" className="text-[11px] font-medium text-ink-secondary underline underline-offset-2">Jason Tong · CC BY-SA 3.0</a>
+          </figcaption>
+        </figure>
+        <div className="max-w-lg text-white">
+          <h2 className="editorial-heading text-4xl leading-[1.05] xl:text-5xl">Your next chapter starts here.</h2>
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#EDE0E5]">Discover university opportunities and organize your applications with confidence.</p>
         </div>
       </aside>
     </div>

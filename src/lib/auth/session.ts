@@ -142,7 +142,12 @@ export const getCurrentUser = cache(async (): Promise<AuthenticatedUser | null> 
     if (localUser) return localUser;
   }
 
-  if (isSupabaseServerConfigured()) {
+  // Do not create an auth client or check the provider for public visitors without a session.
+  // Cookie presence is only a fast-path check; existing sessions are still verified by the provider.
+  const hasSupabaseSession = cookieStore.getAll().some(({ name, value }) =>
+    name.startsWith("sb-") && /-auth-token(?:\.\d+)?$/.test(name) && Boolean(value),
+  );
+  if (hasSupabaseSession && isSupabaseServerConfigured()) {
     try {
       const supabase = await createSupabaseServerClient();
       const { data } = await supabase.auth.getUser();

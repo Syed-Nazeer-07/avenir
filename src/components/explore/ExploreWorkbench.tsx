@@ -24,13 +24,16 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Input, NativeSelect } from "@/components/ui/Input";
 import { convertCurrency, formatMoney } from "@/lib/currency/converter";
-import type { EnrichedProgram } from "@/lib/db/repositories/catalogue";
 import type {
   CountryRecord,
   CurrencyCode,
   ExchangeRateSnapshot,
   UniversityRecord,
+  ProgramRecord,
 } from "@/types/domain";
+
+type ExploreProgram = { program: Pick<ProgramRecord,
+  "id" | "slug" | "universityId" | "name" | "degreeLevel" | "subject" | "specialization" | "tuitionAnnualAmount" | "currency"> };
 
 const InteractiveUniversityMap = dynamic(
   () => import("@/components/explore/InteractiveUniversityMap"),
@@ -52,7 +55,7 @@ export function ExploreWorkbench({
   isAuthenticated: boolean;
   countries: CountryRecord[];
   universities: UniversityRecord[];
-  programs: EnrichedProgram[];
+  programs: ExploreProgram[];
   subjects: string[];
   rates: Record<CurrencyCode, ExchangeRateSnapshot>;
   initialShortlistIds: string[];
@@ -90,13 +93,18 @@ export function ExploreWorkbench({
     [countries],
   );
 
+  const universityMap = useMemo(() => new Map(universities.map(u => [u.id, u])), [universities]);
+
   const filteredUniversityBundles = useMemo(() => {
     const qLower = query.trim().toLowerCase();
     const maxBudget = maxBudgetUsd.trim() ? Number(maxBudgetUsd) : null;
 
-    const byUni = new Map<string, EnrichedProgram[]>();
+    const byUni = new Map<string, ExploreProgram[]>();
     for (const item of programs) {
-      if (countryFilter !== "all" && item.country.slug !== countryFilter) continue;
+      const university = universityMap.get(item.program.universityId);
+      if (!university) continue;
+      const country = countryMap.get(university.countrySlug);
+      if (!country || (countryFilter !== "all" && country.slug !== countryFilter)) continue;
       if (degreeFilter !== "all" && item.program.degreeLevel !== degreeFilter) continue;
       if (subjectFilter !== "all" && item.program.subject !== subjectFilter) continue;
 
@@ -112,13 +120,13 @@ export function ExploreWorkbench({
       }
 
       if (qLower) {
-        const hay = `${item.university.name} ${item.university.shortName} ${item.university.city} ${item.country.name} ${item.program.name} ${item.program.specialization}`.toLowerCase();
+        const hay = `${university.name} ${university.shortName} ${university.city} ${country.name} ${item.program.name} ${item.program.specialization}`.toLowerCase();
         if (!hay.includes(qLower)) continue;
       }
 
-      const arr = byUni.get(item.university.id) ?? [];
+      const arr = byUni.get(university.id) ?? [];
       arr.push(item);
-      byUni.set(item.university.id, arr);
+      byUni.set(university.id, arr);
     }
 
     return universities
@@ -157,6 +165,7 @@ export function ExploreWorkbench({
     programs,
     universities,
     countryMap,
+    universityMap,
     countryFilter,
     degreeFilter,
     subjectFilter,

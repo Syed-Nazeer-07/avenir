@@ -9,8 +9,7 @@ export default async function AuthPage({
 }: {
   searchParams: Promise<{ next?: string; mode?: string; reset?: string; error?: string }>;
 }) {
-  const user = await getCurrentUser();
-  const params = await searchParams;
+  const [user, params] = await Promise.all([getCurrentUser(), searchParams]);
   const safeNext = sanitizeRedirectPath(params.next);
 
   if (user) {

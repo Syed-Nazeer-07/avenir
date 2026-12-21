@@ -63,3 +63,16 @@ export interface LandingScholarshipRow {
   deadline: string | null;
   sourceUrl: string;
 }
+
+export interface FeaturedLandingProgram {
+  id: string;
+  slug: string;
+  name: string;
+  universityName: string;
+  universityImage: string;
+  countryName: string;
+  durationMonths: number;
+  tuitionAnnualAmount: number | null;
+  currency: CurrencyCode;
+  verificationStatus: VerificationStatus;
+}

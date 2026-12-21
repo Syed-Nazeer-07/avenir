@@ -3,7 +3,9 @@ import { LandingShowcase } from "@/components/landing/LandingShowcase";
 import type { LandingCountryCard, LandingTypeaheadEntry } from "@/components/landing/landing-types";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { getCurrentUser } from "@/lib/auth/session";
+import { PublicSessionProvider } from "@/components/layout/PublicSession";
+import { VERIFIED_COUNTRIES, VERIFIED_UNIVERSITIES, VERIFIED_PROGRAMS, VERIFIED_SCHOLARSHIPS } from "@/data/verified-catalogue";
+import type { EnrichedProgram } from "@/lib/db/repositories/catalogue";
 import {
   getAllCountries,
   getAllEnrichedPrograms,
@@ -11,14 +13,32 @@ import {
   getAllUniversities,
 } from "@/lib/db/repositories/catalogue";
 
+// Pre-render the homepage and refresh its public catalogue on a bounded interval.
+export const revalidate = 300;
+
+async function loadPublicCatalogue() {
+  // Hosted builds/ISR use the live PostgreSQL catalogue. CI and zero-config builds
+  // without a database use the same verified release dataset that seeds SQLite.
+  if (process.env.DATABASE_URL || process.env.NODE_ENV === "development") {
+    const [countries, universities, programs, scholarships] = await Promise.all([
+      getAllCountries(), getAllUniversities(), getAllEnrichedPrograms(), getAllScholarships(),
+    ]);
+    return { countries, universities, programs, scholarships };
+  }
+  const countries = VERIFIED_COUNTRIES;
+  const universities = VERIFIED_UNIVERSITIES;
+  const countryMap = new Map(countries.map(c => [c.slug, c]));
+  const universityMap = new Map(universities.map(u => [u.id, u]));
+  const programs: EnrichedProgram[] = VERIFIED_PROGRAMS.flatMap(program => {
+    const university = universityMap.get(program.universityId);
+    const country = countryMap.get(program.countrySlug);
+    return university && country ? [{ program, university, country }] : [];
+  });
+  return { countries, universities, programs, scholarships: VERIFIED_SCHOLARSHIPS };
+}
+
 export default async function HomePage() {
-  const [user, countries, universities, programs, scholarships] = await Promise.all([
-    getCurrentUser(),
-    getAllCountries(),
-    getAllUniversities(),
-    getAllEnrichedPrograms(),
-    getAllScholarships(),
-  ]);
+  const { countries, universities, programs, scholarships } = await loadPublicCatalogue();
 
   const uniCountByCountry = new Map<string, number>();
   for (const uni of universities) {
@@ -66,12 +86,26 @@ export default async function HomePage() {
     });
   }
 
+  const featuredPrograms = ["oxford", "eth-zurich", "utoronto"].flatMap(slug => {
+    const match = programs.find(({ university, program }) => university.slug === slug && program.degreeLevel === "master" && program.subject === "Computer Science")
+      ?? programs.find(({ university, program }) => university.slug === slug && program.degreeLevel === "master");
+    if (!match) return [];
+    const { program, university, country } = match;
+    return [{
+      id: program.id, slug: program.slug, name: program.name, universityName: university.name,
+      universityImage: university.heroImage, countryName: country.name, durationMonths: program.durationMonths,
+      tuitionAnnualAmount: program.tuitionAnnualAmount, currency: program.currency,
+      verificationStatus: program.verificationStatus,
+    }];
+  });
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F5F7]">
-      <SiteHeader user={user} activePath="/" />
+    <PublicSessionProvider>
+    <div className="min-h-screen flex flex-col bg-canvas">
+      <SiteHeader user={null} activePath="/" />
       <main className="flex-1">
         <LandingShowcase
-          isAuthenticated={Boolean(user)}
+          featuredPrograms={featuredPrograms}
           countries={landingCountries}
           typeaheadItems={typeaheadItems}
           universityCount={universities.length}
@@ -81,5 +115,6 @@ export default async function HomePage() {
       </main>
       <SiteFooter />
     </div>
+    </PublicSessionProvider>
   );
 }

@@ -61,3 +61,10 @@ Set these variables in Vercel / your hosting environment:
 1. **Supabase**: Provision project, run `0001`–`0008`, set `role: "admin"` inside Supabase `app_metadata` for steward accounts, and copy `DATABASE_URL` + Supabase API keys to Vercel.
 2. **Vercel Hosting**: Import GitHub repository `Syed-Nazeer-07/avenir`, populate environment variables above (`AVENIR_DB_DRIVER=postgres`, `AVENIR_SESSION_SECRET`, `CRON_SECRET`), and deploy.
 3. **Google OAuth & SMTP**: Register `https://<your-domain>/auth/callback` in Google Cloud Console (and Supabase Auth if using Supabase OAuth) and supply free-tier SMTP credentials (`SMTP_HOST` / `PORT` / `USER` / `PASS` / `SMTP_FROM`) for password reset & scheduled digests.
+
+
+### Enable Google sign-in on the live Avenir deployment
+
+Avenir supports the direct Google OAuth authorization-code flow with PKCE. In [Google Auth Platform](https://console.cloud.google.com/auth/clients), configure your app branding and audience, then create an OAuth client of type **Web application**. Set the authorized origin to `https://avenir-navy.vercel.app` and the exact authorized redirect URI to `https://avenir-navy.vercel.app/auth/callback`. For an External app in Testing, add the intended Google accounts as test users.
+
+In Vercel, set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` for Production and confirm `NEXT_PUBLIC_APP_URL=https://avenir-navy.vercel.app`. Store the secret only in Vercel environment settings, never in the repository or chat. Redeploy, confirm `/api/health` reports `googleOAuth: true`, and test sign-in using a permitted Google account. The Google button is displayed only when the provider is configured.

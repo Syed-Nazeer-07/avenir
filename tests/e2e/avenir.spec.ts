@@ -77,6 +77,11 @@ test.describe("Avenir Phase 3 end-to-end verification", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/", { waitUntil: "networkidle" });
     await expect(page.getByRole("heading", { name: /A world beyond borders/i })).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Home", exact: true })).toHaveAttribute("aria-current", "page");
+    await expect(page.getByRole("link", { name: /Compare these programs/i })).toBeVisible();
+    const publicSession = await request.get("/api/auth/session?summary=1");
+    expect(publicSession.status()).toBe(200);
+    expect(publicSession.headers()["cache-control"]).toContain("no-store");
     await assertCleanPage(page, consoleErrors, failedResponses);
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, "01-landing-1440.png"),

@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #F6F5F7;
+  --bg-canvas: #F8F7F5;
   --bg-surface: #FFFFFF;
-  --bg-subtle: #F0EDF1;
+  --bg-subtle: #F2EFEC;
   --bg-forest: #8A263F;
   --bg-forest-hover: #6C1E32;
-  --bg-forest-soft: #F5E6EB;
+  --bg-forest-soft: #F6E8EC;
   --bg-gold-soft: #F5EDF1;
 
   --text-primary: #1B1720;
@@ -18,8 +18,8 @@
   --accent-forest: #8A263F;
   --accent-gold: #A94C68;
 
-  --border-hairline: #DDD8DF;
-  --border-strong: #C6C0C9;
+  --border-hairline: #E3DED9;
+  --border-strong: #C9C2BD;
 
   --status-verified: #1D5C43;
   --status-verified-bg: #E8F2ED;
@@ -123,3 +123,18 @@ input[type="radio"]:not(:disabled) {
 .editorial-heading { font-family: var(--font-newsreader), Georgia, serif; font-weight: 580; }
 :where(h1,h2) { text-wrap: balance; }
 :where(a,button,input,select,textarea) { -webkit-tap-highlight-color: transparent; }
+
+/* Motion stays local to interaction; no entrance delays on content. */
+.site-nav-link { position: relative; isolation: isolate; }
+.site-nav-link::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #F4ECEE; border-radius: 9px; opacity: 0; transform: scale(.94); transition: opacity 160ms ease, transform 160ms ease; }
+.site-nav-link:hover::before, .site-nav-link[aria-current="page"]::before { opacity: 1; transform: scale(1); }
+.site-nav-link::after { content: ""; position: absolute; left: 12px; right: 12px; height: 2px; bottom: 4px; border-radius: 999px; background: var(--accent-forest); transform: scaleX(0); transform-origin: center; transition: transform 180ms ease; }
+.site-nav-link[aria-current="page"]::after { transform: scaleX(1); }
+@keyframes nav-enter { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+.mobile-nav-enter { animation: nav-enter 160ms ease-out both; }
+.landing-card { transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
+.landing-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(29,23,25,.07); border-color: #C9A3AF; }
+@media (prefers-reduced-motion: reduce) {
+  .site-nav-link::before, .site-nav-link::after, .landing-card, .mobile-nav-enter { transition: none !important; animation: none !important; }
+  .landing-card:hover { transform: none; }
+}

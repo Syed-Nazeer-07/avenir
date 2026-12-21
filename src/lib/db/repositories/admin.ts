@@ -5,7 +5,7 @@ import {
   type CatalogueIntegrityReport,
 } from "@/lib/catalogue/integrity";
 import { getDbClient, toIsoTimestamp } from "@/lib/db/adapter";
-import { invalidateCatalogueCache } from "@/lib/db/cache";
+import { revalidatePublicCatalogue } from "@/lib/db/cache";
 import {
   getAllEnrichedPrograms,
   getAllScholarships,
@@ -264,7 +264,7 @@ export async function adminUpsertProgram(
     );
   });
 
-  invalidateCatalogueCache();
+  revalidatePublicCatalogue();
   return id;
 }
 
@@ -301,7 +301,7 @@ export async function adminMarkProgramVerified(
     );
   });
 
-  invalidateCatalogueCache();
+  revalidatePublicCatalogue();
   return true;
 }
 

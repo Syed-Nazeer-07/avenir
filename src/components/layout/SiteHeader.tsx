@@ -1,131 +1,69 @@
 "use client";
-
-import React, { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { AvenirLogo } from "@/components/brand/AvenirLogo";
-import { Button } from "@/components/ui/Button";
+import { usePublicSession } from "@/components/layout/PublicSession";
 import { cn } from "@/lib/utils/cn";
 
-export function SiteHeader({
-  user,
-  activePath = "/",
-}: {
-  user: { id: string; fullName: string; role: string } | null;
-  activePath?: string;
+const NAV_ITEMS = [
+  { label: "Home", href: "/" }, { label: "Discover", href: "/discover" },
+  { label: "Explore Map", href: "/explore" }, { label: "Compare", href: "/compare" },
+  { label: "Destinations", href: "/destinations" }, { label: "Scholarships", href: "/scholarships" },
+];
+
+export function SiteHeader({ user: serverUser, activePath = "/" }: {
+  user: { id: string; fullName: string; role: string } | null; activePath?: string;
 }) {
   const router = useRouter();
+  const clientUser = usePublicSession();
+  const user = serverUser ?? clientUser;
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  const navItems = [
-    { label: "Discover", href: "/discover" },
-    { label: "Explore Map", href: "/explore" },
-    { label: "Compare", href: "/compare" },
-    { label: "Destinations", href: "/destinations" },
-    { label: "Scholarships", href: "/scholarships" },
-  ];
-
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (hoverTimer.current) clearTimeout(hoverTimer.current); }, []);
+  function clearIntent() { if (hoverTimer.current) clearTimeout(hoverTimer.current); }
+  function prefetchOnIntent(href: string) {
+    clearIntent();
+    if (href !== activePath) hoverTimer.current = setTimeout(() => router.prefetch(href), 120);
+  }
+  function isActive(href: string) {
+    return href === "/" ? activePath === "/" : activePath === href || activePath.startsWith(href + "/");
+  }
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#DDD8DF] bg-white">
-      <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 sm:px-8 lg:px-12">
-        <Link href="/" aria-label="Avenir home" className="shrink-0">
-          <AvenirLogo size="md" />
-        </Link>
-
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6">
-          {navItems.map((item) => {
-            const isActive =
-              (activePath === item.href || activePath.startsWith(`${item.href}/`));
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                prefetch={item.href === "/discover" ? true : false}
-                onMouseEnter={() => router.prefetch(item.href)}
-                onFocus={() => router.prefetch(item.href)}
-                className={cn(
-                  "relative py-1.5 text-sm font-semibold transition-colors",
-                  isActive ? "text-[#8A263F]" : "text-[#3E3843] hover:text-[#1B1720]",
-                )}
-              >
-                {item.label}
-                {isActive ? (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-[2px] h-[2px] rounded-full bg-[#8A263F]"
-                  />
-                ) : null}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="hidden lg:flex items-center gap-3">
-          {user ? (
-            <Link href="/dashboard">
-              <Button size="sm">Open workspace</Button>
+    <header className="sticky top-0 z-40 w-full border-b border-hairline bg-white/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
+        <Link href="/" aria-label="Avenir home" className="shrink-0 transition-opacity hover:opacity-80" prefetch={false}><AvenirLogo size="md" /></Link>
+        <nav aria-label="Primary navigation" className="hidden lg:flex min-w-0 items-center gap-0.5">
+          {NAV_ITEMS.map(item => (
+            <Link key={item.href} href={item.href} prefetch={false}
+              onMouseEnter={() => prefetchOnIntent(item.href)} onMouseLeave={clearIntent} onFocus={() => prefetchOnIntent(item.href)} onBlur={clearIntent}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={cn("site-nav-link whitespace-nowrap rounded-lg px-2.5 py-3 text-[13px] font-semibold transition-colors xl:px-3 xl:text-sm", isActive(item.href) ? "text-forest" : "text-ink-secondary hover:text-ink")}>
+              {item.label}
             </Link>
-          ) : (
-            <>
-              <Link
-                href="/auth"
-                className="px-3 py-2 text-sm font-semibold text-[#1B1720] hover:text-[#8A263F] transition-colors"
-              >
-                Sign in
-              </Link>
-              <Link href="/auth?mode=register">
-                <Button size="sm">Get started</Button>
-              </Link>
-            </>
-          )}
+          ))}
+        </nav>
+        <div className="hidden lg:flex min-w-[172px] justify-end items-center gap-2">
+          {user ? <Link href="/dashboard" prefetch={false} className="inline-flex h-10 items-center gap-2 rounded-lg bg-forest px-4 text-sm font-semibold text-white transition-colors hover:bg-forest-hover">Open workspace <ArrowUpRight size={15} /></Link> : <>
+            <Link href="/auth" prefetch={false} className="rounded-lg px-3 py-2 text-sm font-semibold text-ink transition-colors hover:text-forest">Sign in</Link>
+            <Link href="/auth?mode=register" prefetch={false} className="inline-flex h-10 items-center rounded-lg bg-forest px-4 text-sm font-semibold text-white transition-colors hover:bg-forest-hover">Get started</Link>
+          </>}
         </div>
-
-        <button
-          type="button"
-          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={mobileOpen}
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="lg:hidden rounded-md p-2 text-[#1B1720] hover:bg-[#F0EDF1]"
-        >
+        <button type="button" aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={mobileOpen} aria-controls={mobileOpen ? "mobile-site-menu" : undefined} onClick={() => setMobileOpen(v => !v)} className="lg:hidden rounded-lg border border-hairline p-2.5 text-ink hover:bg-canvas">
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
-
       {mobileOpen ? (
-        <div className="lg:hidden border-t border-[#DDD8DF] bg-[#F6F5F7] px-5 py-4 space-y-3">
-          <nav aria-label="Mobile navigation" className="flex flex-col space-y-1.5">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                prefetch={false}
-                onMouseEnter={() => router.prefetch(item.href)}
-                onFocus={() => router.prefetch(item.href)}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-md px-2.5 py-2 text-sm font-medium text-[#1B1720] hover:bg-[#F0EDF1]"
-              >
-                {item.label}
-              </Link>
-            ))}
+        <div id="mobile-site-menu" className="mobile-nav-enter absolute left-0 right-0 top-full lg:hidden border-b border-hairline bg-white px-5 py-4 shadow-lg">
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+            {NAV_ITEMS.map(item => <Link key={item.href} href={item.href} prefetch={false} onClick={() => setMobileOpen(false)} aria-current={isActive(item.href) ? "page" : undefined} className={cn("rounded-lg px-3 py-3 text-sm font-semibold transition-colors", isActive(item.href) ? "bg-forest-soft text-forest" : "text-ink hover:bg-canvas")}>{item.label}</Link>)}
           </nav>
-          <div className="flex flex-col gap-2 pt-3 border-t border-[#DDD8DF]">
-            {user ? (
-              <Link href="/dashboard" onClick={() => setMobileOpen(false)}>
-                <Button className="w-full">Open workspace</Button>
-              </Link>
-            ) : (
-              <>
-                <Link href="/auth" onClick={() => setMobileOpen(false)}>
-                  <Button variant="secondary" className="w-full">
-                    Sign in
-                  </Button>
-                </Link>
-                <Link href="/auth?mode=register" onClick={() => setMobileOpen(false)}>
-                  <Button className="w-full">Get started</Button>
-                </Link>
-              </>
-            )}
+          <div className="mt-4 grid gap-2 border-t border-hairline pt-4">
+            {user ? <Link href="/dashboard" prefetch={false} onClick={() => setMobileOpen(false)} className="rounded-lg bg-forest px-4 py-3 text-center text-sm font-semibold text-white">Open workspace</Link> : <>
+              <Link href="/auth" prefetch={false} onClick={() => setMobileOpen(false)} className="rounded-lg border border-hairline px-4 py-3 text-center text-sm font-semibold text-ink">Sign in</Link>
+              <Link href="/auth?mode=register" prefetch={false} onClick={() => setMobileOpen(false)} className="rounded-lg bg-forest px-4 py-3 text-center text-sm font-semibold text-white">Get started</Link>
+            </>}
           </div>
         </div>
       ) : null}

@@ -33,7 +33,11 @@ export default async function ExplorePage() {
         isAuthenticated={Boolean(user)}
         countries={countries}
         universities={universities}
-        programs={programs}
+        programs={programs.map(({ program }) => ({ program: {
+          id: program.id, slug: program.slug, universityId: program.universityId, name: program.name,
+          degreeLevel: program.degreeLevel, subject: program.subject, specialization: program.specialization,
+          tuitionAnnualAmount: program.tuitionAnnualAmount, currency: program.currency,
+        } }))}
         subjects={subjects}
         rates={rates}
         initialShortlistIds={shortlists.map((s) => s.programId)}
