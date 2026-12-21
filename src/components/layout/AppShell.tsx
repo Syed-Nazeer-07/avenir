@@ -152,24 +152,24 @@ export function AppShell({
   const sidebarContent = (
     <div className="flex h-full flex-col justify-between">
       <div>
-        <div className="flex h-16 items-center justify-between border-b border-[#E2E2DF] px-5">
+        <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
           <Link href="/" aria-label="Avenir home">
-            <AvenirLogo size="sm" />
+            <AvenirLogo tone="light" size="md" />
           </Link>
           <button
             type="button"
             aria-label="Close sidebar"
             onClick={() => setMobileNavOpen(false)}
-            className="lg:hidden rounded p-1 text-[#494949] hover:bg-[#F0F0EE]"
+            className="lg:hidden rounded p-1 text-white hover:bg-white/10"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <nav aria-label="Workspace navigation" className="px-3 py-4 space-y-5">
+        <nav aria-label="Workspace navigation" className="px-3 py-5 space-y-5">
           {groups.map((group) => (
             <div key={group.label}>
-              <p className="px-3 pb-1.5 text-[11px] font-medium text-[#626262]">
+              <p className="px-3 pb-2 text-xs font-semibold text-[#C3BAC6]">
                 {group.label}
               </p>
               <div className="space-y-0.5">
@@ -182,23 +182,20 @@ export function AppShell({
                     <Link
                       key={item.href}
                       href={item.href}
+                      prefetch={false}
+                      onMouseEnter={() => router.prefetch(item.href)}
+                      onFocus={() => router.prefetch(item.href)}
                       onClick={() => setMobileNavOpen(false)}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "relative flex items-center gap-3 rounded-md px-3 py-2 text-[13px] font-medium transition-colors",
+                        "relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-semibold transition-colors",
                         active
-                          ? "bg-[#EBEBE8] text-[#191919] font-semibold"
-                          : "text-[#494949] hover:bg-[#F0F0EE] hover:text-[#191919]",
+                          ? "bg-[#8A263F] text-white font-bold"
+                          : "text-[#E8E2E9] hover:bg-white/10 hover:text-white",
                       )}
                     >
-                      {active ? (
-                        <span
-                          aria-hidden="true"
-                          className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-[#242424]"
-                        />
-                      ) : null}
                       <Icon
-                        className={cn("h-4 w-4 shrink-0", active ? "text-[#191919]" : "text-[#626262]")}
+                        className={cn("h-4 w-4 shrink-0", active ? "text-white" : "text-[#C3BAC6]")}
                         aria-hidden="true"
                       />
                       <span className="truncate">{item.label}</span>
@@ -211,10 +208,10 @@ export function AppShell({
         </nav>
       </div>
 
-      <div className="border-t border-[#E2E2DF] p-4 space-y-3">
-        <div className="rounded-md bg-[#F7F7F5] px-3 py-2.5 border border-[#E2E2DF]">
-          <p className="text-xs font-semibold text-[#191919] truncate">{user.fullName}</p>
-          <p className="text-[11px] text-[#626262] truncate">{user.email}</p>
+      <div className="border-t border-white/10 p-4 space-y-3">
+        <div className="rounded-lg bg-white/10 px-3 py-3 border border-white/10">
+          <p className="text-sm font-semibold text-white truncate">{user.fullName}</p>
+          <p className="text-xs text-[#D3C9D5] truncate">{user.email}</p>
         </div>
         <Button
           type="button"
@@ -222,7 +219,7 @@ export function AppShell({
           size="sm"
           loading={loggingOut}
           onClick={handleSignOut}
-          className="w-full justify-start text-[#494949] hover:text-[#9E342D]"
+          className="w-full justify-start !text-[#E8E2E9] hover:!bg-white/10 hover:!text-white"
         >
           <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
           Sign out
@@ -232,9 +229,9 @@ export function AppShell({
   );
 
   return (
-    <div className="min-h-screen bg-[#F7F7F5] flex">
+    <div className="min-h-screen bg-[#F6F5F7] flex">
       {/* Desktop Rail */}
-      <aside className="hidden lg:block w-60 shrink-0 border-r border-[#E2E2DF] bg-[#FFFFFF] sticky top-0 h-screen overflow-y-auto">
+      <aside className="hidden lg:block w-60 shrink-0 border-r border-[#221C25] bg-[#221C25] sticky top-0 h-screen overflow-y-auto">
         {sidebarContent}
       </aside>
 
@@ -242,11 +239,11 @@ export function AppShell({
       {mobileNavOpen ? (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-[#191919]/40"
+            className="fixed inset-0 bg-[#1B1720]/40"
             onClick={() => setMobileNavOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative z-10 w-64 max-w-[82vw] bg-[#FFFFFF] h-full border-r border-[#E2E2DF] overflow-y-auto">
+          <aside className="relative z-10 w-64 max-w-[82vw] bg-[#221C25] h-full border-r border-[#221C25] overflow-y-auto">
             {sidebarContent}
           </aside>
         </div>
@@ -254,31 +251,31 @@ export function AppShell({
 
       {/* Main Content Canvas */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 border-b border-[#E2E2DF] bg-[#FFFFFF] ">
-          <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 border-b border-[#DDD8DF] bg-[#FFFFFF] ">
+          <div className="mx-auto flex min-h-16 max-w-[1600px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2.5 sm:flex-nowrap sm:px-6 lg:px-8">
             <div className="flex items-center gap-3 min-w-0">
               <button
                 type="button"
                 aria-label="Open workspace navigation"
                 onClick={() => setMobileNavOpen(true)}
-                className="lg:hidden rounded-md p-2 text-[#191919] hover:bg-[#F0F0EE]"
+                className="lg:hidden rounded-md p-2 text-[#1B1720] hover:bg-[#F0EDF1]"
               >
                 <Menu className="h-5 w-5" />
               </button>
               <div className="min-w-0">
-                <h1 className="text-base sm:text-lg font-semibold text-[#191919] truncate">
+                <h1 className="text-base sm:text-xl font-bold tracking-tight text-[#1B1720] truncate">
                   {title}
                 </h1>
                 {subtitle ? (
-                  <p className="hidden sm:block text-xs text-[#626262] truncate">{subtitle}</p>
+                  <p className="hidden sm:block text-xs text-[#56505A] truncate">{subtitle}</p>
                 ) : null}
               </div>
             </div>
 
-            <div className="flex items-center gap-3 shrink-0">
-              <form onSubmit={handleQuickSearch} className="hidden md:flex items-center relative">
+            <div className="flex max-w-full flex-wrap items-center gap-2 sm:shrink-0 sm:flex-nowrap">
+              <form onSubmit={handleQuickSearch} className="hidden xl:flex items-center relative">
                 <Search
-                  className="h-3.5 w-3.5 text-[#626262] absolute left-3 pointer-events-none"
+                  className="h-3.5 w-3.5 text-[#56505A] absolute left-3 pointer-events-none"
                   aria-hidden="true"
                 />
                 <input
@@ -288,7 +285,7 @@ export function AppShell({
                   placeholder="Search directory (press /)"
                   value={quickQuery}
                   onChange={(e) => setQuickQuery(e.target.value)}
-                  className="h-8 w-56 xl:w-64 rounded-md border border-[#E2E2DF] bg-[#FFFFFF] pl-8 pr-3 text-xs text-[#191919] placeholder:text-[#626262] focus:border-[#242424]"
+                  className="h-10 w-56 xl:w-64 rounded-md border border-[#DDD8DF] bg-[#FFFFFF] pl-8 pr-3 text-xs text-[#1B1720] placeholder:text-[#56505A] focus:border-[#8A263F]"
                 />
               </form>
               {actions}

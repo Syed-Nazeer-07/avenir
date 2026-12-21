@@ -5,9 +5,8 @@ import { WorkspaceOrPublicShell } from "@/components/layout/WorkspaceOrPublicShe
 import { getCurrentUser } from "@/lib/auth/session";
 import {
   getAllCountries,
-  getAllEnrichedPrograms,
   getDistinctCities,
-  getDistinctSubjects,
+  getAllEnrichedPrograms,
   getExchangeRates,
 } from "@/lib/db/repositories/catalogue";
 import { listSavedFilters, listShortlists } from "@/lib/db/repositories/workspace";
@@ -17,16 +16,16 @@ export default async function DiscoverPage({
 }: {
   searchParams: Promise<Record<string, string | undefined>>;
 }) {
-  const [params, user, allPrograms, countries, subjects, cities, rates] = await Promise.all([
+  const [params, user, allPrograms, countries, cities, rates] = await Promise.all([
     searchParams,
     getCurrentUser(),
     getAllEnrichedPrograms(),
     getAllCountries(),
-    getDistinctSubjects(),
     getDistinctCities(),
     getExchangeRates(),
   ]);
 
+  const subjects = [...new Set(allPrograms.map(({program}) => program.subject))].sort((a,b) => a.localeCompare(b));
   const page = Math.max(1, Math.floor(Number(params.page ?? 1)) || 1);
   const sort =
     (params.sort as

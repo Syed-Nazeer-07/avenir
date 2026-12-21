@@ -156,13 +156,13 @@ export function ComparisonEngine({
   return (
     <div className="space-y-6">
       {/* Header & Controls */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#E2E2DF] pb-5">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#DDD8DF] pb-5">
         <div>
-          <h2 className="mt-1 font-serif text-3xl sm:text-4xl text-[#191919]">
-            Compare 2 to 4 verified programs
+          <h2 className="mt-1 font-serif text-3xl sm:text-4xl text-[#1B1720]">
+            Compare programs
           </h2>
-          <p className="mt-1 text-sm text-[#505050]">
-            Evaluate fees, living estimates, entry criteria, deadlines, and official verification side by side.
+          <p className="mt-1 text-sm text-[#47414C]">
+            Compare up to four programs by fees, entry requirements, deadlines and living costs.
           </p>
         </div>
 
@@ -174,12 +174,12 @@ export function ComparisonEngine({
             </Button>
           ) : null}
 
-          <label className="inline-flex items-center gap-2 rounded-md border border-[#E2E2DF] bg-[#FFFFFF] px-3 h-9 text-xs font-medium text-[#191919]">
+          <label className="inline-flex items-center gap-2 rounded-md border border-[#DDD8DF] bg-[#FFFFFF] px-3 h-9 text-xs font-medium text-[#1B1720]">
             <input
               type="checkbox"
               checked={highlightDiffs}
               onChange={(e) => setHighlightDiffs(e.target.checked)}
-              className="h-3.5 w-3.5 accent-[#242424]"
+              className="h-3.5 w-3.5 accent-[#8A263F]"
             />
             Highlight differences
           </label>
@@ -208,7 +208,7 @@ export function ComparisonEngine({
       {/* Add Program Slot */}
       {selectedItems.length < 4 ? (
         <Card className="p-4 flex flex-wrap items-center gap-3">
-          <span className="text-xs font-medium text-[#505050]">
+          <span className="text-xs font-medium text-[#47414C]">
             Add program to comparison ({selectedItems.length}/4):
           </span>
           <NativeSelect
@@ -234,7 +234,7 @@ export function ComparisonEngine({
 
       {/* Currency & Non-Comparability Notices */}
       <div className="grid gap-3 md:grid-cols-2">
-        <div className="rounded-md border border-[#D6D6D1] bg-[#EBEBE8] px-4 py-2.5 text-xs text-[#242424]">
+        <div className="rounded-md border border-[#E1BFCB] bg-[#F5E6EB] px-4 py-2.5 text-xs text-[#8A263F]">
           <strong>Exchange Rate Disclosure:</strong> {rateBanner}
         </div>
         <div className="rounded-md border border-[#E8D5B2] bg-[#F7EFE0] px-4 py-2.5 text-xs text-[#7E5514] flex items-start gap-2">
@@ -248,31 +248,31 @@ export function ComparisonEngine({
 
       {/* Side-by-Side Comparison Matrix */}
       {selectedItems.length === 0 ? (
-        <Card className="p-8 text-center text-sm text-[#505050]">
+        <Card className="p-8 text-center text-sm text-[#47414C]">
           Select at least two programs above to compare side by side.
         </Card>
       ) : (
         <div className="space-y-2">
-          <p className="md:hidden text-xs font-medium text-[#626262]">
+          <p className="md:hidden text-xs font-semibold text-[#56505A]">
             Swipe horizontally to compare all columns →
           </p>
-          <div className="overflow-x-auto rounded-lg border border-[#E2E2DF] bg-[#FFFFFF]">
+          <div className="overflow-x-auto rounded-lg border border-[#DDD8DF] bg-[#FFFFFF]">
           <table className="w-full min-w-[780px] border-collapse text-left text-xs sm:text-sm">
             <thead>
-              <tr className="border-b border-[#E2E2DF] bg-[#F7F7F5]">
-                <th className="p-4 text-xs font-semibold uppercase tracking-wider text-[#626262] w-52 align-top">
-                  Comparison Attribute
+              <tr className="border-b border-[#DDD8DF] bg-[#F6F5F7]">
+                <th className="p-4 text-xs font-semibold uppercase tracking-wider text-[#56505A] w-52 align-top">
+                  Criteria
                 </th>
                 {selectedItems.map(({ program, university, country }, idx) => (
-                  <th key={program.id} className="p-4 align-top min-w-[210px] border-l border-[#E2E2DF]">
+                  <th key={program.id} className="p-4 align-top min-w-[210px] border-l border-[#DDD8DF]">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#515151]">
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#684657]">
                           {university.shortName} · {country.name}
                         </p>
                         <Link
                           href={`/programs/${program.slug}`}
-                          className="mt-0.5 block text-sm font-semibold text-[#191919] hover:text-[#242424]"
+                          className="mt-0.5 block text-sm font-semibold text-[#1B1720] hover:text-[#8A263F]"
                         >
                           {program.name}
                         </Link>
@@ -282,7 +282,7 @@ export function ComparisonEngine({
                           type="button"
                           aria-label={`Remove ${program.name} from comparison`}
                           onClick={() => removeProgram(program.id)}
-                          className="rounded p-1 text-[#626262] hover:bg-[#F0F0EE] hover:text-[#9E342D]"
+                          className="rounded p-1 text-[#56505A] hover:bg-[#F0EDF1] hover:text-[#9E342D]"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -293,7 +293,7 @@ export function ComparisonEngine({
                         aria-label={`Change program in column ${idx + 1}`}
                         value={program.id}
                         onChange={(e) => swapProgram(idx, e.target.value)}
-                        className="h-8 w-full rounded border border-[#E2E2DF] bg-[#FFFFFF] px-2 text-[11px] text-[#505050]"
+                        className="h-8 w-full rounded border border-[#DDD8DF] bg-[#FFFFFF] px-2 text-[11px] text-[#47414C]"
                       >
                         {allPrograms.map((opt) => (
                           <option
@@ -314,12 +314,12 @@ export function ComparisonEngine({
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-[#E2E2DF]">
+            <tbody className="divide-y divide-[#DDD8DF]">
               {/* Verification Status */}
               <tr>
-                <td className="p-3.5 font-medium text-[#505050]">Verification status</td>
+                <td className="p-3.5 font-medium text-[#47414C]">Verification status</td>
                 {selectedItems.map(({ program }) => (
-                  <td key={program.id} className="p-3.5 border-l border-[#E2E2DF]">
+                  <td key={program.id} className="p-3.5 border-l border-[#DDD8DF]">
                     <VerificationBadge status={program.verificationStatus} />
                   </td>
                 ))}
@@ -332,10 +332,10 @@ export function ComparisonEngine({
                 );
                 const diff = isRowDifferent(vals);
                 return (
-                  <tr className={diff ? "bg-[#F7F7F5]/75" : ""}>
-                    <td className="p-3.5 font-medium text-[#494949]">Degree, format & duration</td>
+                  <tr className={diff ? "bg-[#F6F5F7]/75" : ""}>
+                    <td className="p-3.5 font-medium text-[#3E3843]">Degree, format & duration</td>
                     {selectedItems.map(({ program }) => (
-                      <td key={program.id} className="p-3.5 border-l border-[#E2E2DF] capitalize">
+                      <td key={program.id} className="p-3.5 border-l border-[#DDD8DF] capitalize">
                         {program.degreeLevel} · {program.studyFormat} · {program.durationMonths} months
                       </td>
                     ))}
@@ -345,9 +345,9 @@ export function ComparisonEngine({
 
               {/* Location */}
               <tr>
-                <td className="p-3.5 font-medium text-[#505050]">Location</td>
+                <td className="p-3.5 font-medium text-[#47414C]">Location</td>
                 {selectedItems.map(({ program, university, country }) => (
-                  <td key={program.id} className="p-3.5 border-l border-[#E2E2DF]">
+                  <td key={program.id} className="p-3.5 border-l border-[#DDD8DF]">
                     {university.city}, {country.name}
                   </td>
                 ))}
@@ -360,14 +360,14 @@ export function ComparisonEngine({
                 );
                 const diff = isRowDifferent(vals);
                 return (
-                  <tr className={diff ? "bg-[#F7F7F5]/75" : ""}>
-                    <td className="p-3.5 font-medium text-[#505050]">Annual tuition</td>
+                  <tr className={diff ? "bg-[#F6F5F7]/75" : ""}>
+                    <td className="p-3.5 font-medium text-[#47414C]">Annual tuition</td>
                     {selectedItems.map(({ program }, i) => (
-                      <td key={program.id} className="p-3.5 border-l border-[#E2E2DF]">
-                        <span className="font-mono font-semibold text-[#191919] tabular-nums">
+                      <td key={program.id} className="p-3.5 border-l border-[#DDD8DF]">
+                        <span className="font-mono font-semibold text-[#1B1720] tabular-nums">
                           {vals[i]}
                         </span>
-                        <p className="mt-0.5 text-[11px] text-[#626262]">{program.feeCategory}</p>
+                        <p className="mt-0.5 text-[11px] text-[#56505A]">{program.feeCategory}</p>
                       </td>
                     ))}
                   </tr>
@@ -376,24 +376,24 @@ export function ComparisonEngine({
 
               {/* Estimated Living */}
               <tr>
-                <td className="p-3.5 font-medium text-[#505050]">Estimated living (annual)</td>
+                <td className="p-3.5 font-medium text-[#47414C]">Estimated living (annual)</td>
                 {selectedItems.map(({ program, university }) => (
-                  <td key={program.id} className="p-3.5 border-l border-[#E2E2DF]">
-                    <span className="font-mono text-[#191919] tabular-nums">
+                  <td key={program.id} className="p-3.5 border-l border-[#DDD8DF]">
+                    <span className="font-mono text-[#1B1720] tabular-nums">
                       {formatWithConversion(university.estimatedLivingAnnual, university.livingCurrency)}
                     </span>
-                    <p className="mt-0.5 text-[11px] text-[#626262]">Estimate</p>
+                    <p className="mt-0.5 text-[11px] text-[#56505A]">Estimate</p>
                   </td>
                 ))}
               </tr>
 
               {/* Estimated Total Annual */}
-              <tr className="bg-[#EBEBE8]/40">
-                <td className="p-3.5 font-semibold text-[#242424]">Est. total annual outlay</td>
+              <tr className="bg-[#F5E6EB]/40">
+                <td className="p-3.5 font-semibold text-[#8A263F]">Est. total annual outlay</td>
                 {selectedItems.map(({ program, university }) => {
                   if (program.tuitionAnnualAmount === null || university.estimatedLivingAnnual === null) {
                     return (
-                      <td key={program.id} className="p-3.5 border-l border-[#E2E2DF] text-xs text-[#626262]">
+                      <td key={program.id} className="p-3.5 border-l border-[#DDD8DF] text-xs text-[#56505A]">
                         Incomplete — verify missing figure
                       </td>
                     );
@@ -412,11 +412,11 @@ export function ComparisonEngine({
                     rates,
                   );
                   return (
-                    <td key={program.id} className="p-3.5 border-l border-[#E2E2DF]">
-                      <span className="font-mono font-semibold text-[#242424] tabular-nums">
+                    <td key={program.id} className="p-3.5 border-l border-[#DDD8DF]">
+                      <span className="font-mono font-semibold text-[#8A263F] tabular-nums">
                         {formatMoney((t?.amount ?? 0) + (l?.amount ?? 0), targetCurr)}
                       </span>
-                      <p className="text-[11px] text-[#505050]">Tuition + living estimate</p>
+                      <p className="text-[11px] text-[#47414C]">Tuition + living estimate</p>
                     </td>
                   );
                 })}
@@ -429,12 +429,12 @@ export function ComparisonEngine({
                 );
                 const diff = isRowDifferent(vals);
                 return (
-                  <tr className={diff ? "bg-[#F7F7F5]/75" : ""}>
-                    <td className="p-3.5 font-medium text-[#505050]">Application deadline</td>
+                  <tr className={diff ? "bg-[#F6F5F7]/75" : ""}>
+                    <td className="p-3.5 font-medium text-[#47414C]">Application deadline</td>
                     {selectedItems.map(({ program }, i) => (
-                      <td key={program.id} className="p-3.5 border-l border-[#E2E2DF]">
-                        <span className="font-mono text-[#191919]">{vals[i]}</span>
-                        <p className="mt-0.5 text-[11px] text-[#626262]">{program.intakeTerms.join(", ")}</p>
+                      <td key={program.id} className="p-3.5 border-l border-[#DDD8DF]">
+                        <span className="font-mono text-[#1B1720]">{vals[i]}</span>
+                        <p className="mt-0.5 text-[11px] text-[#56505A]">{program.intakeTerms.join(", ")}</p>
                       </td>
                     ))}
                   </tr>
@@ -443,15 +443,15 @@ export function ComparisonEngine({
 
               {/* Academic & Eligibility */}
               <tr>
-                <td className="p-3.5 font-medium text-[#505050]">Entry GPA / threshold</td>
+                <td className="p-3.5 font-medium text-[#47414C]">Entry GPA / threshold</td>
                 {selectedItems.map(({ program }) => (
-                  <td key={program.id} className="p-3.5 border-l border-[#E2E2DF] text-xs">
-                    <span className="font-mono font-medium text-[#191919]">
+                  <td key={program.id} className="p-3.5 border-l border-[#DDD8DF] text-xs">
+                    <span className="font-mono font-medium text-[#1B1720]">
                       {program.minGpa4Scale !== null
                         ? `~${program.minGpa4Scale.toFixed(2)} / 4.0`
                         : "Not published (Holistic)"}
                     </span>
-                    <p className="mt-1 text-[11px] text-[#505050]">
+                    <p className="mt-1 text-[11px] text-[#47414C]">
                       {program.academicRequirementSummary}
                     </p>
                   </td>
@@ -460,10 +460,10 @@ export function ComparisonEngine({
 
               {hasProfile ? (
                 <tr>
-                  <td className="p-3.5 font-medium text-[#505050]">Your eligibility status</td>
+                  <td className="p-3.5 font-medium text-[#47414C]">Your eligibility status</td>
                   {selectedItems.map(({ program, eligibilityStatus }) => {
                     return (
-                      <td key={program.id} className="p-3.5 border-l border-[#E2E2DF]">
+                      <td key={program.id} className="p-3.5 border-l border-[#DDD8DF]">
                         {eligibilityStatus ? <EligibilityBadge status={eligibilityStatus} /> : "Not evaluated"}
                       </td>
                     );
@@ -473,15 +473,15 @@ export function ComparisonEngine({
 
               {/* Language */}
               <tr>
-                <td className="p-3.5 font-medium text-[#505050]">Language cutoffs</td>
+                <td className="p-3.5 font-medium text-[#47414C]">Language cutoffs</td>
                 {selectedItems.map(({ program }) => (
-                  <td key={program.id} className="p-3.5 border-l border-[#E2E2DF] text-xs">
-                    <span className="font-mono text-[#191919]">
+                  <td key={program.id} className="p-3.5 border-l border-[#DDD8DF] text-xs">
+                    <span className="font-mono text-[#1B1720]">
                       {program.ieltsMin ? `IELTS ${program.ieltsMin}` : "IELTS N/P"}
                       {" · "}
                       {program.toeflMin ? `TOEFL ${program.toeflMin}` : "TOEFL N/P"}
                     </span>
-                    <p className="mt-1 text-[11px] text-[#626262]">{program.languagePolicyNotes}</p>
+                    <p className="mt-1 text-[11px] text-[#56505A]">{program.languagePolicyNotes}</p>
                   </td>
                 ))}
               </tr>
@@ -491,14 +491,14 @@ export function ComparisonEngine({
                 const vals = selectedItems.map(({ program }) => program.grePolicy);
                 const diff = isRowDifferent(vals);
                 return (
-                  <tr className={diff ? "bg-[#F7F7F5]/75" : ""}>
-                    <td className="p-3.5 font-medium text-[#505050]">GRE / GMAT</td>
+                  <tr className={diff ? "bg-[#F6F5F7]/75" : ""}>
+                    <td className="p-3.5 font-medium text-[#47414C]">GRE / GMAT</td>
                     {selectedItems.map(({ program }) => (
-                      <td key={program.id} className="p-3.5 border-l border-[#E2E2DF] text-xs">
-                        <span className="font-medium capitalize text-[#191919]">
+                      <td key={program.id} className="p-3.5 border-l border-[#DDD8DF] text-xs">
+                        <span className="font-medium capitalize text-[#1B1720]">
                           {program.grePolicy.replace("_", " ")}
                         </span>
-                        <p className="mt-1 text-[11px] text-[#626262]">{program.greNotes}</p>
+                        <p className="mt-1 text-[11px] text-[#56505A]">{program.greNotes}</p>
                       </td>
                     ))}
                   </tr>
@@ -507,19 +507,19 @@ export function ComparisonEngine({
 
               {/* Scholarships */}
               <tr>
-                <td className="p-3.5 font-medium text-[#505050]">Funding opportunities</td>
+                <td className="p-3.5 font-medium text-[#47414C]">Funding opportunities</td>
                 {selectedItems.map(({ program }) => {
                   const list = program.scholarshipIds
                     .map((id) => scholarshipMap.get(id))
                     .filter((s): s is Pick<ScholarshipRecord, "id" | "name"> => Boolean(s));
                   return (
-                    <td key={program.id} className="p-3.5 border-l border-[#E2E2DF] text-xs">
+                    <td key={program.id} className="p-3.5 border-l border-[#DDD8DF] text-xs">
                       {list.length === 0 ? (
-                        <span className="text-[#626262]">Check departmental fellowships</span>
+                        <span className="text-[#56505A]">Check departmental fellowships</span>
                       ) : (
                         <ul className="space-y-1">
                           {list.map((s) => (
-                            <li key={s.id} className="text-[#242424] font-medium">
+                            <li key={s.id} className="text-[#8A263F] font-medium">
                               {s.name}
                             </li>
                           ))}
@@ -532,9 +532,9 @@ export function ComparisonEngine({
 
               {/* Official Ranking Reference */}
               <tr>
-                <td className="p-3.5 font-medium text-[#505050]">Ranking reference</td>
+                <td className="p-3.5 font-medium text-[#47414C]">Ranking reference</td>
                 {selectedItems.map(({ program, university }) => (
-                  <td key={program.id} className="p-3.5 border-l border-[#E2E2DF] text-xs text-[#505050]">
+                  <td key={program.id} className="p-3.5 border-l border-[#DDD8DF] text-xs text-[#47414C]">
                     {university.rankingSummary ?? "Not published"}
                   </td>
                 ))}
@@ -542,19 +542,19 @@ export function ComparisonEngine({
 
               {/* Official Verification */}
               <tr>
-                <td className="p-3.5 font-medium text-[#505050]">Official source</td>
+                <td className="p-3.5 font-medium text-[#47414C]">Official source</td>
                 {selectedItems.map(({ program }) => (
-                  <td key={program.id} className="p-3.5 border-l border-[#E2E2DF] text-xs">
+                  <td key={program.id} className="p-3.5 border-l border-[#DDD8DF] text-xs">
                     <a
                       href={program.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-[#242424] hover:underline"
+                      className="inline-flex items-center gap-1 font-medium text-[#8A263F] hover:underline"
                     >
                       {program.sourceOrganization}
                       <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                     </a>
-                    <p className="mt-0.5 font-mono text-[10px] text-[#626262]">
+                    <p className="mt-0.5 font-mono text-[10px] text-[#56505A]">
                       Verified {program.lastVerifiedDate}
                     </p>
                   </td>
@@ -571,14 +571,14 @@ export function ComparisonEngine({
         <Card className="p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-base font-semibold text-[#191919]">
+              <h3 className="text-base font-semibold text-[#1B1720]">
                 Annual Tuition vs. Estimated Living Outlay ({chartCurrency})
               </h3>
-              <p className="text-xs text-[#505050]">
+              <p className="text-xs text-[#47414C]">
                 Visualizes first-year tuition alongside estimated annual living costs in {chartCurrency}.
               </p>
             </div>
-            <span className="font-mono text-[11px] text-[#626262]">
+            <span className="font-mono text-[11px] text-[#56505A]">
               FX date: {rates[chartCurrency].rateDate}
             </span>
           </div>

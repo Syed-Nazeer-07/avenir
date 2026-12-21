@@ -56,9 +56,13 @@ export default function InteractiveUniversityMap({
       zoom: 2,
       minZoom: 2,
       maxZoom: 14,
-      scrollWheelZoom: false,
+      scrollWheelZoom: true,
+      wheelDebounceTime: 40,
       attributionControl: true,
     });
+
+    el.dataset.zoom = String(map.getZoom());
+    map.on("zoomend", () => { el.dataset.zoom = String(map.getZoom()); });
 
     const tileLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
@@ -121,7 +125,7 @@ export default function InteractiveUniversityMap({
 
       const icon = L.divIcon({
         className: "avenir-map-pin",
-        html: `<div style="width:${isSelected ? 18 : 13}px;height:${isSelected ? 18 : 13}px;border-radius:9999px;background:${isSelected ? "#D0D0CC" : "#242424"};border:2.5px solid #FFFFFF;box-shadow:0 2px 6px rgba(24,24,24,0.35);"></div>`,
+        html: `<div style="width:${isSelected ? 18 : 13}px;height:${isSelected ? 18 : 13}px;border-radius:9999px;background:${isSelected ? "#8A263F" : "#221C25"};border:2.5px solid #FFFFFF;box-shadow:0 2px 6px rgba(24,24,24,0.35);"></div>`,
         iconSize: [isSelected ? 18 : 13, isSelected ? 18 : 13],
         iconAnchor: [isSelected ? 9 : 6, isSelected ? 9 : 6],
       });
@@ -162,7 +166,7 @@ export default function InteractiveUniversityMap({
       ref={containerRef}
       data-testid="leaflet-explore-map"
       aria-label="Interactive university world map"
-      className="h-[460px] w-full rounded-lg border border-[#E2E2DF] bg-[#F0F0EE] z-0"
+      className="h-[460px] w-full rounded-xl border border-[#DDD8DF] bg-[#F0EDF1] z-0 overscroll-contain"
     />
   );
 }

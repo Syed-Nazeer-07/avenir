@@ -35,7 +35,7 @@ function reasonIcon(status: MatchReasonItem["status"]) {
   if (status === "not_satisfied") {
     return <XCircle className="h-3.5 w-3.5 text-[#9E342D] shrink-0 mt-0.5" aria-hidden="true" />;
   }
-  return <CircleHelp className="h-3.5 w-3.5 text-[#626262] shrink-0 mt-0.5" aria-hidden="true" />;
+  return <CircleHelp className="h-3.5 w-3.5 text-[#56505A] shrink-0 mt-0.5" aria-hidden="true" />;
 }
 
 export function MatchWorkbench({
@@ -118,13 +118,13 @@ export function MatchWorkbench({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#E2E2DF] pb-5">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#DDD8DF] pb-5">
         <div className="space-y-1.5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#515151]">
+          <p className="text-xs font-semibold tracking-normal text-[#684657]">
             Personalized Compatibility Engine
           </p>
-          <h2 className="font-serif text-3xl text-[#191919]">Avenir Match</h2>
-          <p className="text-sm text-[#505050] max-w-2xl">
+          <h2 className="font-serif text-3xl text-[#1B1720]">Avenir Match</h2>
+          <p className="text-sm text-[#47414C] max-w-2xl">
             Ranked profile, financial, and prerequisite alignment across {matches.length} verified
             programs. Compatibility scores reflect fit against published criteria — never
             admission probabilities or guarantees.
@@ -140,20 +140,20 @@ export function MatchWorkbench({
       </div>
 
       {/* Explicit Transparency Notice */}
-      <Card className="p-4 border-[#D6D2C6] bg-[#FFFFFF] flex items-start gap-3 text-xs text-[#494949]">
-        <Info className="h-4 w-4 text-[#242424] shrink-0 mt-0.5" aria-hidden="true" />
+      <Card className="p-4 border-[#D6CDD8] bg-[#FFFFFF] flex items-start gap-3 text-xs text-[#3E3843]">
+        <Info className="h-4 w-4 text-[#8A263F] shrink-0 mt-0.5" aria-hidden="true" />
         <p>
-          Evaluating <strong className="text-[#191919]">{profile.preferredDegree ?? "all"}</strong>{" "}
+          Evaluating <strong className="text-[#1B1720]">{profile.preferredDegree ?? "all"}</strong>{" "}
           tracks · GPA{" "}
-          <strong className="font-mono text-[#191919]">
+          <strong className="font-mono text-[#1B1720]">
             {profile.gpaValue !== null ? `${profile.gpaValue} (${profile.gpaScale})` : "Not set"}
           </strong>{" "}
           · Budget{" "}
-          <strong className="font-mono text-[#191919]">
+          <strong className="font-mono text-[#1B1720]">
             {profile.budgetAmountUsd !== null ? formatMoney(profile.budgetAmountUsd, "USD") : "Not set"}
           </strong>{" "}
           · Countries:{" "}
-          <strong className="text-[#191919]">
+          <strong className="text-[#1B1720]">
             {profile.targetCountries.length > 0 ? profile.targetCountries.join(", ") : "All"}
           </strong>
           . Holistic programs without published numeric cutoffs remain marked as partially
@@ -164,22 +164,22 @@ export function MatchWorkbench({
       {/* Summary Metrics */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Card className="p-4">
-          <p className="text-xs text-[#626262]">Strong profile & budget alignment</p>
-          <p className="font-mono text-2xl font-semibold text-[#242424] mt-1">{counts.strong}</p>
+          <p className="text-xs text-[#56505A]">Strong profile & budget alignment</p>
+          <p className="text-[1.75rem] font-bold tracking-tight text-[#8A263F] mt-1">{counts.strong}</p>
         </Card>
         <Card className="p-4">
-          <p className="text-xs text-[#626262]">Meets all checked minimums</p>
-          <p className="font-mono text-2xl font-semibold text-[#1D5C43] mt-1">{counts.meetsMin}</p>
+          <p className="text-xs text-[#56505A]">Meets all checked minimums</p>
+          <p className="text-[1.75rem] font-bold tracking-tight text-[#1D5C43] mt-1">{counts.meetsMin}</p>
         </Card>
         <Card className="p-4">
-          <p className="text-xs text-[#626262]">Tuition within recorded budget</p>
-          <p className="font-mono text-2xl font-semibold text-[#191919] mt-1">
+          <p className="text-xs text-[#56505A]">Tuition within recorded budget</p>
+          <p className="text-[1.75rem] font-bold tracking-tight text-[#1B1720] mt-1">
             {counts.withinBudget}
           </p>
         </Card>
         <Card className="p-4">
-          <p className="text-xs text-[#626262]">Holistic / partial verification</p>
-          <p className="font-mono text-2xl font-semibold text-[#7E5514] mt-1">
+          <p className="text-xs text-[#56505A]">Holistic / partial verification</p>
+          <p className="text-[1.75rem] font-bold tracking-tight text-[#7E5514] mt-1">
             {counts.partialOrInsufficient}
           </p>
         </Card>
@@ -200,8 +200,8 @@ export function MatchWorkbench({
               onClick={() => setScope(btn.id as typeof scope)}
               className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                 scope === btn.id
-                  ? "bg-[#242424] text-[#F7F7F5]"
-                  : "border border-[#E2E2DF] bg-[#FFFFFF] text-[#494949] hover:bg-[#F7F7F5]"
+                  ? "bg-[#8A263F] text-[#F6F5F7]"
+                  : "border border-[#DDD8DF] bg-[#FFFFFF] text-[#3E3843] hover:bg-[#F6F5F7]"
               }`}
             >
               {btn.label}
@@ -214,7 +214,7 @@ export function MatchWorkbench({
             aria-label="Filter degree level"
             value={degreeFilter}
             onChange={(e) => setDegreeFilter(e.target.value)}
-            className="h-9 rounded-md border border-[#CDCDCA] bg-[#FFFFFF] px-3 text-xs text-[#191919]"
+            className="h-9 rounded-md border border-[#C6C0C9] bg-[#FFFFFF] px-3 text-xs text-[#1B1720]"
           >
             <option value="all">All degrees</option>
             <option value="bachelor">Bachelor&apos;s</option>
@@ -226,7 +226,7 @@ export function MatchWorkbench({
             aria-label="Filter requirement status"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="h-9 rounded-md border border-[#CDCDCA] bg-[#FFFFFF] px-3 text-xs text-[#191919]"
+            className="h-9 rounded-md border border-[#C6C0C9] bg-[#FFFFFF] px-3 text-xs text-[#1B1720]"
           >
             <option value="all">All requirement states</option>
             <option value="meets_minimum">Meets published minimum</option>
@@ -239,7 +239,7 @@ export function MatchWorkbench({
             aria-label="Tuition display currency"
             value={displayCurrency}
             onChange={(e) => setDisplayCurrency(e.target.value as typeof displayCurrency)}
-            className="h-9 rounded-md border border-[#CDCDCA] bg-[#FFFFFF] px-3 text-xs text-[#191919]"
+            className="h-9 rounded-md border border-[#C6C0C9] bg-[#FFFFFF] px-3 text-xs text-[#1B1720]"
           >
             <option value="ORIGINAL">Original currency</option>
             <option value="USD">Show USD</option>
@@ -275,7 +275,7 @@ export function MatchWorkbench({
               <div className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div className="space-y-1.5 min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#515151]">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#684657]">
                       {university.name} · {country.name}
                     </span>
                     <VerificationBadge status={program.verificationStatus} />
@@ -292,18 +292,18 @@ export function MatchWorkbench({
                     </Badge>
                   </div>
 
-                  <h3 className="text-base sm:text-lg font-semibold text-[#191919]">
+                  <h3 className="text-base sm:text-lg font-semibold text-[#1B1720]">
                     <Link
                       href={`/programs/${program.slug}`}
-                      className="hover:text-[#242424] hover:underline"
+                      className="hover:text-[#8A263F] hover:underline"
                     >
                       {program.name}
                     </Link>
                   </h3>
 
-                  <p className="text-xs text-[#505050]">
+                  <p className="text-xs text-[#47414C]">
                     {program.department} · {program.durationMonths} months ·{" "}
-                    <span className="font-mono text-[#191919]">{tuitionText}</span>
+                    <span className="font-mono text-[#1B1720]">{tuitionText}</span>
                     {program.applicationDeadline
                       ? ` · Deadline ${program.applicationDeadline}`
                       : " · Rolling / Cohort"}
@@ -311,11 +311,11 @@ export function MatchWorkbench({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 shrink-0">
-                  <div className="rounded-md border border-[#E2E2DF] bg-[#F7F7F5] px-3.5 py-2 text-right">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-[#626262]">
+                  <div className="rounded-md border border-[#DDD8DF] bg-[#F6F5F7] px-3.5 py-2 text-right">
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-[#56505A]">
                       Compatibility
                     </p>
-                    <p className="font-mono text-xl font-semibold text-[#242424] tabular-nums">
+                    <p className="font-mono text-xl font-semibold text-[#8A263F] tabular-nums">
                       {match.compatibilityScore}/100
                     </p>
                   </div>
@@ -353,28 +353,28 @@ export function MatchWorkbench({
               </div>
 
               {isOpen ? (
-                <div className="border-t border-[#E2E2DF] bg-[#F7F7F5]/60 px-5 py-4 space-y-3">
+                <div className="border-t border-[#DDD8DF] bg-[#F6F5F7]/60 px-5 py-4 space-y-3">
                   <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
                     {match.reasons.map((r, idx) => (
                       <div
                         key={`${r.label}-${idx}`}
-                        className="rounded-md border border-[#E2E2DF] bg-[#FFFFFF] p-3 space-y-1"
+                        className="rounded-md border border-[#DDD8DF] bg-[#FFFFFF] p-3 space-y-1"
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <span className="text-xs font-semibold text-[#191919]">{r.label}</span>
+                          <span className="text-xs font-semibold text-[#1B1720]">{r.label}</span>
                           {reasonIcon(r.status)}
                         </div>
-                        <p className="text-[11px] uppercase tracking-wider font-medium text-[#626262]">
+                        <p className="text-[11px] uppercase tracking-wider font-medium text-[#56505A]">
                           {r.dimension} · {r.status.replaceAll("_", " ")}
                         </p>
-                        <p className="text-xs text-[#505050] leading-relaxed">{r.detail}</p>
+                        <p className="text-xs text-[#47414C] leading-relaxed">{r.detail}</p>
                       </div>
                     ))}
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs">
                     <Link
                       href={`/programs/${program.slug}`}
-                      className="font-medium text-[#242424] hover:underline"
+                      className="font-medium text-[#8A263F] hover:underline"
                     >
                       Inspect full program dossier →
                     </Link>
@@ -382,7 +382,7 @@ export function MatchWorkbench({
                       href={program.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[#505050] hover:text-[#242424]"
+                      className="inline-flex items-center gap-1 text-[#47414C] hover:text-[#8A263F]"
                     >
                       Official department source ({program.lastVerifiedDate})
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

@@ -26,8 +26,8 @@ export default async function AdminPage() {
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#F8E9E8] text-[#9E342D]">
             <ShieldAlert className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h2 className="font-serif text-2xl text-[#191919]">Administrator role required</h2>
-          <p className="text-sm text-[#505050]">
+          <h2 className="font-serif text-2xl text-[#1B1720]">Administrator role required</h2>
+          <p className="text-sm text-[#47414C]">
             Your account ({user.email}) holds student workspace access. Catalogue stewardship edits
             are restricted to designated data stewards.
           </p>

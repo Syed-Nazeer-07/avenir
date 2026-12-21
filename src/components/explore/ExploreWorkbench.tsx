@@ -21,7 +21,7 @@ import { GeographicFallbackView } from "@/components/explore/GeographicFallbackV
 import type { ExploreMapPoint } from "@/components/explore/InteractiveUniversityMap";
 import { Badge, VerificationBadge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { Card, Skeleton } from "@/components/ui/Card";
+import { Card } from "@/components/ui/Card";
 import { Input, NativeSelect } from "@/components/ui/Input";
 import { convertCurrency, formatMoney } from "@/lib/currency/converter";
 import type { EnrichedProgram } from "@/lib/db/repositories/catalogue";
@@ -36,7 +36,7 @@ const InteractiveUniversityMap = dynamic(
   () => import("@/components/explore/InteractiveUniversityMap"),
   {
     ssr: false,
-    loading: () => <Skeleton className="h-[460px] w-full rounded-lg" />,
+    loading: () => <div className="h-[460px] w-full rounded-xl border border-hairline bg-white" aria-hidden="true" />,
   },
 );
 
@@ -213,16 +213,11 @@ export function ExploreWorkbench({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#E2E2DF] pb-5">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#DDD8DF] pb-5">
         <div className="space-y-1.5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#515151]">
-            Geographic Campus Discovery
-          </p>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#191919]">Avenir Explore</h2>
-          <p className="text-sm text-[#505050] max-w-2xl">
-            Inspect {filteredUniversityBundles.length} verified universities by geographic
-            coordinates, switch seamlessly between interactive map, card grid, and tabular views,
-            or compare destinations side by side.
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#1B1720]">Explore universities</h2>
+          <p className="text-sm text-[#47414C] max-w-2xl">
+            Find universities around the world. Scroll over the map to zoom, or use the grid and table views.
           </p>
         </div>
 
@@ -230,7 +225,7 @@ export function ExploreWorkbench({
           <div
             role="group"
             aria-label="Explore view mode"
-            className="inline-flex rounded-md border border-[#CDCDCA] bg-[#FFFFFF] p-0.5"
+            className="inline-flex rounded-md border border-[#C6C0C9] bg-[#FFFFFF] p-0.5"
           >
             {[
               { id: "map", label: "Map", icon: MapIcon },
@@ -246,8 +241,8 @@ export function ExploreWorkbench({
                   onClick={() => setViewMode(mode.id as typeof viewMode)}
                   className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium transition-colors ${
                     viewMode === mode.id
-                      ? "bg-[#242424] text-[#F7F7F5]"
-                      : "text-[#505050] hover:text-[#191919]"
+                      ? "bg-[#8A263F] text-[#F6F5F7]"
+                      : "text-[#47414C] hover:text-[#1B1720]"
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -273,7 +268,7 @@ export function ExploreWorkbench({
         <div className="grid gap-3 md:grid-cols-12 items-end">
           <div className="md:col-span-4 relative flex items-center">
             <Search
-              className="h-4 w-4 text-[#626262] absolute left-3 pointer-events-none"
+              className="h-4 w-4 text-[#56505A] absolute left-3 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -282,7 +277,7 @@ export function ExploreWorkbench({
               placeholder="City, campus, specialization..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="h-10 w-full rounded-md border border-[#CDCDCA] bg-[#FFFFFF] pl-9 pr-3 text-sm text-[#191919] placeholder:text-[#626262] focus:border-[#242424]"
+              className="h-10 w-full rounded-md border border-[#C6C0C9] bg-[#FFFFFF] pl-9 pr-3 text-sm text-[#1B1720] placeholder:text-[#56505A] focus:border-[#8A263F]"
             />
           </div>
 
@@ -347,9 +342,9 @@ export function ExploreWorkbench({
         <div className="grid gap-6 xl:grid-cols-12 items-start">
           <div className="xl:col-span-8 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="text-[#505050]">
+              <span className="text-[#47414C]">
                 Showing{" "}
-                <strong className="font-mono text-[#191919]">
+                <strong className="font-mono text-[#1B1720]">
                   {filteredUniversityBundles.length}
                 </strong>{" "}
                 universities with matching verified programs
@@ -367,7 +362,7 @@ export function ExploreWorkbench({
                     if (mapEngine === "fallback") setTileNotice(false);
                     setMapEngine((prev) => (prev === "leaflet" ? "fallback" : "leaflet"));
                   }}
-                  className="text-xs font-medium text-[#242424] underline underline-offset-2"
+                  className="text-xs font-medium text-[#8A263F] underline underline-offset-2"
                 >
                   {mapEngine === "leaflet"
                     ? "Switch to zero-tile vector map"
@@ -403,8 +398,8 @@ export function ExploreWorkbench({
                     onClick={() => setSelectedUniId(bundle.university.id)}
                     className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors ${
                       active
-                        ? "bg-[#242424] text-[#F7F7F5]"
-                        : "border border-[#E2E2DF] bg-[#FFFFFF] text-[#494949] hover:border-[#242424]"
+                        ? "bg-[#8A263F] text-[#F6F5F7]"
+                        : "border border-[#DDD8DF] bg-[#FFFFFF] text-[#3E3843] hover:border-[#8A263F]"
                     }`}
                   >
                     {bundle.university.shortName}
@@ -418,7 +413,7 @@ export function ExploreWorkbench({
           <div className="xl:col-span-4">
             {selectedBundle ? (
               <Card className="overflow-hidden">
-                <div className="relative aspect-[16/9] w-full bg-[#F0F0EE]">
+                <div className="relative aspect-[16/9] w-full bg-[#F0EDF1]">
                   <Image
                     src={selectedBundle.university.heroImage}
                     alt={selectedBundle.university.name}
@@ -435,32 +430,32 @@ export function ExploreWorkbench({
 
                 <div className="p-5 space-y-4">
                   <div className="space-y-1">
-                    <div className="flex items-center justify-between gap-2 text-xs text-[#515151] font-medium">
+                    <div className="flex items-center justify-between gap-2 text-xs text-[#684657] font-medium">
                       <span className="inline-flex items-center gap-1">
                         <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                         {selectedBundle.university.city}, {selectedBundle.country.name}
                       </span>
-                      <span className="font-mono text-[10.5px] text-[#626262]">
+                      <span className="font-mono text-[10.5px] text-[#56505A]">
                         {selectedBundle.university.latitude.toFixed(2)},{" "}
                         {selectedBundle.university.longitude.toFixed(2)}
                       </span>
                     </div>
 
-                    <h3 className="font-serif text-2xl text-[#191919]">
+                    <h3 className="font-serif text-2xl text-[#1B1720]">
                       <Link
                         href={`/universities/${selectedBundle.university.slug}`}
-                        className="hover:text-[#242424] hover:underline"
+                        className="hover:text-[#8A263F] hover:underline"
                       >
                         {selectedBundle.university.name}
                       </Link>
                     </h3>
-                    <p className="text-xs leading-relaxed text-[#505050]">
+                    <p className="text-xs leading-relaxed text-[#47414C]">
                       {selectedBundle.university.overview}
                     </p>
                   </div>
 
-                  <div className="border-t border-[#E2E2DF] pt-3 space-y-2.5">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#626262]">
+                  <div className="border-t border-[#DDD8DF] pt-3 space-y-2.5">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#56505A]">
                       Matching programs ({selectedBundle.matchingPrograms.length})
                     </p>
                     <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
@@ -470,16 +465,16 @@ export function ExploreWorkbench({
                         return (
                           <div
                             key={program.id}
-                            className="rounded-md border border-[#E2E2DF] bg-[#F7F7F5] p-2.5 space-y-1.5"
+                            className="rounded-md border border-[#DDD8DF] bg-[#F6F5F7] p-2.5 space-y-1.5"
                           >
                             <div className="flex items-start justify-between gap-2">
                               <Link
                                 href={`/programs/${program.slug}`}
-                                className="text-xs font-semibold text-[#191919] hover:text-[#242424] hover:underline"
+                                className="text-xs font-semibold text-[#1B1720] hover:text-[#8A263F] hover:underline"
                               >
                                 {program.name}
                               </Link>
-                              <span className="font-mono text-[11px] text-[#191919] shrink-0">
+                              <span className="font-mono text-[11px] text-[#1B1720] shrink-0">
                                 {formatMoney(program.tuitionAnnualAmount, program.currency)}
                               </span>
                             </div>
@@ -490,7 +485,7 @@ export function ExploreWorkbench({
                                   type="button"
                                   onClick={() => toggleCompare(program.id)}
                                   className={`font-medium ${
-                                    inCompare ? "text-[#242424] underline" : "text-[#626262]"
+                                    inCompare ? "text-[#8A263F] underline" : "text-[#56505A]"
                                   }`}
                                 >
                                   {inCompare ? "Compared" : "+ Compare"}
@@ -499,7 +494,7 @@ export function ExploreWorkbench({
                                   type="button"
                                   disabled={isSaved || savingProgId === program.id}
                                   onClick={() => saveProgramToShortlist(program.id)}
-                                  className="font-medium text-[#242424] hover:underline disabled:opacity-60"
+                                  className="font-medium text-[#8A263F] hover:underline disabled:opacity-60"
                                 >
                                   {isSaved ? "Shortlisted" : "Shortlist"}
                                 </button>
@@ -511,17 +506,17 @@ export function ExploreWorkbench({
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-3 border-t border-[#E2E2DF] pt-3 text-xs">
+                  <div className="flex items-center justify-between gap-3 border-t border-[#DDD8DF] pt-3 text-xs">
                     <Link
                       href={`/universities/${selectedBundle.university.slug}`}
-                      className="font-medium text-[#242424] hover:underline inline-flex items-center gap-1"
+                      className="font-medium text-[#8A263F] hover:underline inline-flex items-center gap-1"
                     >
                       University profile
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
                     <Link
                       href={`/destinations/${selectedBundle.country.slug}`}
-                      className="text-[#505050] hover:text-[#242424]"
+                      className="text-[#47414C] hover:text-[#8A263F]"
                     >
                       {selectedBundle.country.name} guide
                     </Link>
@@ -529,7 +524,7 @@ export function ExploreWorkbench({
                 </div>
               </Card>
             ) : (
-              <Card className="p-6 text-xs text-[#505050]">
+              <Card className="p-6 text-xs text-[#47414C]">
                 No universities match the current filters. Adjust your criteria above.
               </Card>
             )}
@@ -542,7 +537,7 @@ export function ExploreWorkbench({
             const isSaved = topProg ? shortlistIds.has(topProg.program.id) : false;
             return (
               <Card key={bundle.university.id} className="overflow-hidden flex flex-col">
-                <div className="relative aspect-[16/9] w-full bg-[#F0F0EE]">
+                <div className="relative aspect-[16/9] w-full bg-[#F0EDF1]">
                   <Image
                     src={bundle.university.heroImage}
                     alt={bundle.university.name}
@@ -556,28 +551,28 @@ export function ExploreWorkbench({
                 </div>
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-2">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#515151]">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#684657]">
                       {bundle.university.city} · {bundle.country.name}
                     </p>
-                    <h3 className="font-serif text-2xl text-[#191919]">
+                    <h3 className="font-serif text-2xl text-[#1B1720]">
                       <Link
                         href={`/universities/${bundle.university.slug}`}
-                        className="hover:text-[#242424] hover:underline"
+                        className="hover:text-[#8A263F] hover:underline"
                       >
                         {bundle.university.name}
                       </Link>
                     </h3>
-                    <p className="text-xs text-[#505050] line-clamp-2">
+                    <p className="text-xs text-[#47414C] line-clamp-2">
                       {bundle.university.overview}
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-[#E2E2DF] pt-3 text-xs">
+                  <div className="flex items-center justify-between border-t border-[#DDD8DF] pt-3 text-xs">
                     <div>
-                      <p className="text-[#626262]">
+                      <p className="text-[#56505A]">
                         {bundle.matchingPrograms.length} matching tracks
                       </p>
-                      <p className="font-mono font-semibold text-[#191919]">
+                      <p className="font-mono font-semibold text-[#1B1720]">
                         From {bundle.lowestTuitionLabel}
                       </p>
                     </div>
@@ -613,7 +608,7 @@ export function ExploreWorkbench({
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-[#E2E2DF] bg-[#F7F7F5] text-[11px] uppercase tracking-wider text-[#626262]">
+                <tr className="border-b border-[#DDD8DF] bg-[#F6F5F7] text-[11px] uppercase tracking-wider text-[#56505A]">
                   <th className="py-3 px-4">University</th>
                   <th className="py-3 px-4">City / Country</th>
                   <th className="py-3 px-4">Coordinates</th>
@@ -622,28 +617,28 @@ export function ExploreWorkbench({
                   <th className="py-3 px-4">Official Portal</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E2DF]">
+              <tbody className="divide-y divide-[#DDD8DF]">
                 {filteredUniversityBundles.map((bundle) => (
-                  <tr key={bundle.university.id} className="hover:bg-[#F7F7F5]/70">
-                    <td className="py-3 px-4 font-semibold text-[#191919]">
+                  <tr key={bundle.university.id} className="hover:bg-[#F6F5F7]/70">
+                    <td className="py-3 px-4 font-semibold text-[#1B1720]">
                       <Link
                         href={`/universities/${bundle.university.slug}`}
-                        className="hover:text-[#242424] hover:underline"
+                        className="hover:text-[#8A263F] hover:underline"
                       >
                         {bundle.university.name}
                       </Link>
                     </td>
-                    <td className="py-3 px-4 text-[#505050]">
+                    <td className="py-3 px-4 text-[#47414C]">
                       {bundle.university.city}, {bundle.country.name}
                     </td>
-                    <td className="py-3 px-4 font-mono text-[11px] text-[#626262]">
+                    <td className="py-3 px-4 font-mono text-[11px] text-[#56505A]">
                       {bundle.university.latitude.toFixed(2)},{" "}
                       {bundle.university.longitude.toFixed(2)}
                     </td>
-                    <td className="py-3 px-4 font-mono text-[#191919]">
+                    <td className="py-3 px-4 font-mono text-[#1B1720]">
                       {bundle.matchingPrograms.length}
                     </td>
-                    <td className="py-3 px-4 font-mono text-[#191919]">
+                    <td className="py-3 px-4 font-mono text-[#1B1720]">
                       {bundle.lowestTuitionLabel}
                     </td>
                     <td className="py-3 px-4">
@@ -651,7 +646,7 @@ export function ExploreWorkbench({
                         href={bundle.university.officialWebsiteUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[#242424] hover:underline"
+                        className="inline-flex items-center gap-1 text-[#8A263F] hover:underline"
                       >
                         Website
                         <ArrowUpRight className="h-3 w-3" aria-hidden="true" />

@@ -22,27 +22,27 @@ export function DialogContent({
 }) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-[#191919]/40 backdrop-blur-[2px]" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-[#1B1720]/40 backdrop-blur-[2px]" />
       <DialogPrimitive.Content
         className={cn(
-          "fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 -translate-y-1/2 rounded-lg border border-[#E2E2DF] bg-[#FFFFFF] p-6 shadow-lg focus:outline-none max-h-[88vh] overflow-y-auto",
+          "fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 -translate-y-1/2 rounded-lg border border-[#DDD8DF] bg-[#FFFFFF] p-6 shadow-lg focus:outline-none max-h-[88vh] overflow-y-auto",
           className,
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[#E2E2DF] pb-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[#DDD8DF] pb-4">
           <div>
-            <DialogPrimitive.Title className="text-lg font-semibold text-[#191919]">
+            <DialogPrimitive.Title className="text-lg font-semibold text-[#1B1720]">
               {title}
             </DialogPrimitive.Title>
             {description ? (
-              <DialogPrimitive.Description className="mt-1 text-sm text-[#505050]">
+              <DialogPrimitive.Description className="mt-1 text-sm text-[#47414C]">
                 {description}
               </DialogPrimitive.Description>
             ) : null}
           </div>
           <DialogPrimitive.Close
             aria-label="Close dialog"
-            className="rounded-md p-1.5 text-[#505050] transition-colors hover:bg-[#F0F0EE] hover:text-[#191919]"
+            className="rounded-md p-1.5 text-[#47414C] transition-colors hover:bg-[#F0EDF1] hover:text-[#1B1720]"
           >
             <X className="h-4 w-4" />
           </DialogPrimitive.Close>

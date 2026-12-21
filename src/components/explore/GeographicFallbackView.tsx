@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import type { ExploreMapPoint } from "@/components/explore/InteractiveUniversityMap";
 
 const REGIONS = [
@@ -48,26 +48,50 @@ export function GeographicFallbackView({
   selectedUniversityId: string | null;
   onSelectUniversity: (id: string) => void;
 }) {
+  const svgRef = useRef<SVGSVGElement>(null);
+  const [view, setView] = useState({ x: 0, y: 0, w: 960, h: 460 });
+  const zoomAt = useCallback((scale: number, px: number, py: number) => {
+    setView(prev => {
+      const w = Math.max(160, Math.min(960, prev.w * scale));
+      const h = w * 460 / 960;
+      return { w, h, x: Math.max(0, Math.min(960 - w, prev.x + (prev.w - w) * px)), y: Math.max(0, Math.min(460 - h, prev.y + (prev.h - h) * py)) };
+    });
+  }, []);
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    function onWheel(event: WheelEvent) {
+      event.preventDefault();
+      event.stopPropagation();
+      const rect = svg!.getBoundingClientRect();
+      zoomAt(event.deltaY > 0 ? 1.25 : 0.8, (event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height);
+    }
+    svg.addEventListener("wheel", onWheel, { passive: false });
+    return () => svg.removeEventListener("wheel", onWheel);
+  }, [zoomAt]);
   return (
     <div
+      data-zoom={(960 / view.w).toFixed(2)}
       data-testid="svg-explore-fallback"
-      className="rounded-lg border border-[#E2E2DF] bg-[#F7F7F5] p-4 space-y-3"
+      className="rounded-lg border border-[#DDD8DF] bg-[#F6F5F7] p-4 space-y-3"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#505050]">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#47414C]">
         <span>
-          Coordinate projection grid ({points.length} institutions plotted by verified WGS84
-          latitude &amp; longitude)
+          {points.length} university locations · Scroll to zoom
         </span>
-        <span className="font-mono text-[11px] text-[#626262]">
-          Zero external tile dependency
-        </span>
+        <div className="flex gap-1">
+          <button type="button" aria-label="Zoom in" onClick={() => zoomAt(0.8, 0.5, 0.5)} className="h-8 w-8 rounded-md border border-hairline bg-white text-lg font-bold text-ink hover:bg-forest-soft">+</button>
+          <button type="button" aria-label="Zoom out" onClick={() => zoomAt(1.25, 0.5, 0.5)} className="h-8 w-8 rounded-md border border-hairline bg-white text-lg font-bold text-ink hover:bg-forest-soft">−</button>
+          <button type="button" onClick={() => setView({ x: 0, y: 0, w: 960, h: 460 })} className="h-8 rounded-md border border-hairline bg-white px-2 font-semibold text-ink hover:bg-forest-soft">Reset map</button>
+        </div>
       </div>
 
       <svg
-        viewBox="0 0 960 460"
+        ref={svgRef}
+        viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
         role="img"
         aria-label="Global coordinate map of verified universities"
-        className="w-full h-auto rounded-md border border-[#E2E2DF] bg-[#FFFFFF]"
+        className="w-full aspect-[960/460] overscroll-contain rounded-md border border-[#DDD8DF] bg-[#FFFFFF]"
       >
         {/* Equator & meridian graticule */}
         {[-120, -60, 0, 60, 120].map((lon) => (
@@ -77,7 +101,7 @@ export function GeographicFallbackView({
             x2={projectX(lon)}
             y1={0}
             y2={460}
-            stroke="#F0F0EE"
+            stroke="#F0EDF1"
             strokeWidth="1"
           />
         ))}
@@ -88,7 +112,7 @@ export function GeographicFallbackView({
             x2={960}
             y1={projectY(lat)}
             y2={projectY(lat)}
-            stroke={lat === 0 ? "#E2E2DF" : "#F0F0EE"}
+            stroke={lat === 0 ? "#DDD8DF" : "#F0EDF1"}
             strokeWidth="1"
           />
         ))}
@@ -99,8 +123,8 @@ export function GeographicFallbackView({
             <path
               key={idx}
               d={d}
-              fill="#EFECE3"
-              stroke="#DBD6C9"
+              fill="#EAE4E8"
+              stroke="#D9D0D9"
               strokeWidth="1"
               strokeLinejoin="round"
             />
@@ -121,14 +145,14 @@ export function GeographicFallbackView({
                 width={w}
                 height={h}
                 rx={8}
-                fill="#F7F7F5"
+                fill="#F6F5F7"
                 fillOpacity="0.65"
-                stroke="#E2E2DF"
+                stroke="#DDD8DF"
               />
               <text
                 x={x + 10}
                 y={y + 18}
-                fill="#515151"
+                fill="#684657"
                 fontSize="11"
                 fontWeight="600"
                 letterSpacing="0.06em"
@@ -160,13 +184,13 @@ export function GeographicFallbackView({
               }}
             >
               {isSelected ? (
-                <circle cx={cx} cy={cy} r={11} fill="#D0D0CC" fillOpacity="0.35" />
+                <circle cx={cx} cy={cy} r={11} fill="#A94C68" fillOpacity="0.35" />
               ) : null}
               <circle
                 cx={cx}
                 cy={cy}
                 r={isSelected ? 6.5 : 4.8}
-                fill={isSelected ? "#D0D0CC" : "#242424"}
+                fill={isSelected ? "#8A263F" : "#221C25"}
                 stroke="#FFFFFF"
                 strokeWidth="1.5"
               >

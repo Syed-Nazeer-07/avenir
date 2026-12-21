@@ -12,12 +12,12 @@ export type BadgeTone =
   | "alert";
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
-  neutral: "bg-[#F0F0EE] text-[#505050] border-[#E2E2DF]",
-  forest: "bg-[#EBEBE8] text-[#242424] border-[#D6D6D1]",
-  gold: "bg-[#F2F2EF] text-[#515151] border-[#D6D6D1]",
+  neutral: "bg-[#F0EDF1] text-[#47414C] border-[#DDD8DF]",
+  forest: "bg-[#F5E6EB] text-[#8A263F] border-[#E1BFCB]",
+  gold: "bg-[#F5EDF1] text-[#684657] border-[#E1BFCB]",
   verified: "bg-[#E8F2ED] text-[#1D5C43] border-[#C3DFD0]",
   partial: "bg-[#F7EFE0] text-[#7E5514] border-[#E8D5B2]",
-  unverified: "bg-[#F0F0EF] text-[#606060] border-[#DCDCD8]",
+  unverified: "bg-[#F0EDF1] text-[#56505A] border-[#E8DDE3]",
   alert: "bg-[#F8E9E8] text-[#9E342D] border-[#EBCAC8]",
 };
 

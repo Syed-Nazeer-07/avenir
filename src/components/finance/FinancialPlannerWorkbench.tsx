@@ -265,10 +265,10 @@ export function FinancialPlannerWorkbench({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#E2E2DF] pb-5">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#DDD8DF] pb-5">
         <div>
-          <h2 className="font-serif text-3xl text-[#191919]">Study-Abroad Cost Estimator</h2>
-          <p className="text-sm text-[#505050]">
+          <h2 className="font-serif text-3xl text-[#1B1720]">Study-Abroad Cost Estimator</h2>
+          <p className="text-sm text-[#47414C]">
             Separate confirmed university tuition from living, visa, travel, and insurance estimates across the full degree duration.
           </p>
         </div>
@@ -309,14 +309,14 @@ export function FinancialPlannerWorkbench({
       {/* Saved Scenarios Strip */}
       {plans.length > 0 ? (
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-medium text-[#626262]">Saved scenarios:</span>
+          <span className="text-xs font-semibold text-[#56505A]">Saved scenarios:</span>
           {plans.map((p) => (
             <div
               key={p.id}
               className={`inline-flex items-center gap-1 rounded-full border pl-3 pr-1.5 py-1 text-xs ${
                 editingId === p.id
-                  ? "border-[#242424] bg-[#EBEBE8] text-[#242424]"
-                  : "border-[#E2E2DF] bg-[#FFFFFF] text-[#505050]"
+                  ? "border-[#8A263F] bg-[#F5E6EB] text-[#8A263F]"
+                  : "border-[#DDD8DF] bg-[#FFFFFF] text-[#47414C]"
               }`}
             >
               <button
@@ -330,7 +330,7 @@ export function FinancialPlannerWorkbench({
                 type="button"
                 aria-label={`Delete plan ${p.title}`}
                 onClick={() => handleDelete(p.id)}
-                className="p-0.5 text-[#626262] hover:text-[#9E342D]"
+                className="p-0.5 text-[#56505A] hover:text-[#9E342D]"
               >
                 <Trash2 className="h-3 w-3" />
               </button>
@@ -373,15 +373,15 @@ export function FinancialPlannerWorkbench({
               />
             </div>
 
-            <div className="rounded-md border border-[#E2E2DF] bg-[#F7F7F5] p-4 space-y-3">
+            <div className="rounded-md border border-[#DDD8DF] bg-[#F6F5F7] p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-[#191919]">Annual Tuition</span>
-                <label className="inline-flex items-center gap-2 text-xs text-[#505050]">
+                <span className="text-xs font-semibold text-[#1B1720]">Annual Tuition</span>
+                <label className="inline-flex items-center gap-2 text-xs text-[#47414C]">
                   <input
                     type="checkbox"
                     checked={tuitionIsConfirmed}
                     onChange={(e) => setTuitionIsConfirmed(e.target.checked)}
-                    className="h-3.5 w-3.5 accent-[#242424]"
+                    className="h-3.5 w-3.5 accent-[#8A263F]"
                   />
                   Mark tuition as confirmed official rate
                 </label>
@@ -454,7 +454,7 @@ export function FinancialPlannerWorkbench({
               {feedback ? (
                 <span className="text-xs font-medium text-[#1D5C43]">{feedback}</span>
               ) : (
-                <span className="text-xs text-[#626262]">
+                <span className="text-xs text-[#56505A]">
                   Estimates are indicative planning assumptions, never guaranteed charges.
                 </span>
               )}
@@ -469,11 +469,11 @@ export function FinancialPlannerWorkbench({
         {/* Summary & Chart */}
         <div className="lg:col-span-5 lg:sticky lg:top-24 lg:self-start space-y-5">
           <Card className="p-6 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E2DF] pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DDD8DF] pb-3">
               <div
                 role="group"
                 aria-label="Cost calculation horizon"
-                className="inline-flex rounded-md border border-[#CDCDCA] bg-[#F7F7F5] p-0.5 text-xs"
+                className="inline-flex rounded-md border border-[#C6C0C9] bg-[#F6F5F7] p-0.5 text-xs"
               >
                 <button
                   type="button"
@@ -481,8 +481,8 @@ export function FinancialPlannerWorkbench({
                   onClick={() => setCostHorizon("annual")}
                   className={`rounded px-2.5 py-1 font-medium transition-colors ${
                     costHorizon === "annual"
-                      ? "bg-[#242424] text-[#F7F7F5]"
-                      : "text-[#303030] hover:text-[#191919]"
+                      ? "bg-[#8A263F] text-[#F6F5F7]"
+                      : "text-[#332837] hover:text-[#1B1720]"
                   }`}
                 >
                   Year 1 Annual
@@ -493,8 +493,8 @@ export function FinancialPlannerWorkbench({
                   onClick={() => setCostHorizon("total_program")}
                   className={`rounded px-2.5 py-1 font-medium transition-colors ${
                     costHorizon === "total_program"
-                      ? "bg-[#242424] text-[#F7F7F5]"
-                      : "text-[#505050]"
+                      ? "bg-[#8A263F] text-[#F6F5F7]"
+                      : "text-[#47414C]"
                   }`}
                 >
                   Full {summary.programDurationMonths}m Program
@@ -508,7 +508,7 @@ export function FinancialPlannerWorkbench({
 
             <div className="space-y-2.5 text-sm">
               <div className="flex justify-between">
-                <span className="text-[#505050]">
+                <span className="text-[#47414C]">
                   Confirmed costs ({costHorizon === "total_program" ? `${summary.durationYears} yrs` : "Year 1"})
                 </span>
                 <span className="font-mono font-medium text-[#1D5C43] tabular-nums">
@@ -520,8 +520,8 @@ export function FinancialPlannerWorkbench({
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#505050]">Estimated living, visa &amp; fees</span>
-                <span className="font-mono font-medium text-[#191919] tabular-nums">
+                <span className="text-[#47414C]">Estimated living, visa &amp; fees</span>
+                <span className="font-mono font-medium text-[#1B1720] tabular-nums">
                   {formatInOutput(
                     costHorizon === "total_program"
                       ? summary.totalProgramEstimated
@@ -542,13 +542,13 @@ export function FinancialPlannerWorkbench({
                 </div>
               ) : null}
 
-              <div className="flex justify-between border-t border-[#E2E2DF] pt-3">
-                <span className="font-semibold text-[#191919]">
+              <div className="flex justify-between border-t border-[#DDD8DF] pt-3">
+                <span className="font-semibold text-[#1B1720]">
                   {costHorizon === "total_program"
                     ? `Net ${summary.programDurationMonths}-month total`
                     : "Net Year 1 total"}
                 </span>
-                <span className="font-mono text-xl font-semibold text-[#242424] tabular-nums">
+                <span className="font-mono text-xl font-semibold text-[#8A263F] tabular-nums">
                   {formatInOutput(
                     costHorizon === "total_program"
                       ? summary.totalProgramNet
@@ -557,7 +557,7 @@ export function FinancialPlannerWorkbench({
                 </span>
               </div>
 
-              <div className="flex flex-wrap justify-between gap-2 text-xs text-[#626262]">
+              <div className="flex flex-wrap justify-between gap-2 text-xs text-[#56505A]">
                 <span>FX snapshot ({rates[outputCurrency].rateDate})</span>
                 <span className="font-mono">
                   USD{" "}
@@ -599,7 +599,7 @@ export function FinancialPlannerWorkbench({
           </Card>
 
           <Card className="p-5 space-y-3">
-            <h3 className="text-sm font-semibold text-[#191919]">
+            <h3 className="text-sm font-bold text-[#1B1720]">
               Expense Breakdown ({outputCurrency} ·{" "}
               {costHorizon === "total_program" ? `${summary.programDurationMonths}m` : "Annual"})
             </h3>
@@ -613,10 +613,10 @@ export function FinancialPlannerWorkbench({
         <Card className="p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-base font-semibold text-[#191919]">
+              <h3 className="text-base font-semibold text-[#1B1720]">
                 Compare Alternative Budget Scenarios
               </h3>
-              <p className="text-xs text-[#505050]">
+              <p className="text-xs text-[#47414C]">
                 Side-by-side comparison across your saved budgets converted using dated reference rates ({rates[outputCurrency].rateDate}).
               </p>
             </div>
@@ -625,7 +625,7 @@ export function FinancialPlannerWorkbench({
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-[#E2E2DF] bg-[#F7F7F5] text-[11px] uppercase tracking-wider text-[#626262]">
+                <tr className="border-b border-[#DDD8DF] bg-[#F6F5F7] text-[11px] uppercase tracking-wider text-[#56505A]">
                   <th className="py-2.5 px-3">Scenario</th>
                   <th className="py-2.5 px-3">Duration</th>
                   <th className="py-2.5 px-3">Native Net (Yr 1)</th>
@@ -634,30 +634,30 @@ export function FinancialPlannerWorkbench({
                   <th className="py-2.5 px-3">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E2DF]">
+              <tbody className="divide-y divide-[#DDD8DF]">
                 {plans.map((p) => {
                   const s = calculateFinancialSummary(p, budgetAmountUsd, rates);
                   const totalInr = convertCurrency(s.totalProgramNet, p.currency, "INR", rates)?.amount ?? null;
                   return (
                     <tr key={p.id}>
-                      <td className="py-2.5 px-3 font-semibold text-[#191919]">{p.title}</td>
-                      <td className="py-2.5 px-3 font-mono text-[#505050]">
+                      <td className="py-2.5 px-3 font-semibold text-[#1B1720]">{p.title}</td>
+                      <td className="py-2.5 px-3 font-mono text-[#47414C]">
                         {s.programDurationMonths}m
                       </td>
-                      <td className="py-2.5 px-3 font-mono text-[#191919]">
+                      <td className="py-2.5 px-3 font-mono text-[#1B1720]">
                         {formatMoney(s.netAfterScholarship, p.currency)}
                       </td>
-                      <td className="py-2.5 px-3 font-mono text-[#242424] font-semibold">
+                      <td className="py-2.5 px-3 font-mono text-[#8A263F] font-semibold">
                         {formatMoney(s.totalProgramUsdEquivalentNet, "USD")}
                       </td>
-                      <td className="py-2.5 px-3 font-mono text-[#191919]">
+                      <td className="py-2.5 px-3 font-mono text-[#1B1720]">
                         {formatMoney(totalInr, "INR")}
                       </td>
                       <td className="py-2.5 px-3">
                         <button
                           type="button"
                           onClick={() => loadSavedPlan(p)}
-                          className="font-medium text-[#242424] hover:underline"
+                          className="font-medium text-[#8A263F] hover:underline"
                         >
                           Load
                         </button>

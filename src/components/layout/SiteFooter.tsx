@@ -1,122 +1,19 @@
-import React from "react";
 import Link from "next/link";
 import { AvenirLogo } from "@/components/brand/AvenirLogo";
 
-const DESTINATIONS = [
-  { label: "United States", slug: "united-states" },
-  { label: "United Kingdom", slug: "united-kingdom" },
-  { label: "Canada", slug: "canada" },
-  { label: "Germany", slug: "germany" },
-  { label: "Switzerland", slug: "switzerland" },
-  { label: "Australia", slug: "australia" },
-  { label: "Netherlands", slug: "netherlands" },
-  { label: "Singapore", slug: "singapore" },
-  { label: "Sweden", slug: "sweden" },
-  { label: "France", slug: "france" },
-  { label: "Japan", slug: "japan" },
-  { label: "Ireland", slug: "ireland" },
+const groups = [
+  { title: "Explore", links: [["Discover","/discover"],["Destinations","/destinations"],["Explore map","/explore"],["Compare","/compare"],["Scholarships","/scholarships"]] },
+  { title: "Workspace", links: [["Dashboard","/dashboard"],["Eligibility","/eligibility"],["Applications","/applications"],["Cost estimator","/financial-planner"],["Roadmap","/roadmap"]] },
 ];
-
 export function SiteFooter() {
   return (
-    <footer className="border-t border-[#E2E2DF] bg-[#F7F7F5] text-[#494949]">
-      <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 lg:px-12">
-        <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-4 space-y-3">
-            <AvenirLogo size="md" />
-            <p className="text-sm leading-relaxed text-[#494949] max-w-xs">
-              A world beyond borders. Built for transparent international discovery, verified
-              requirements, and structured admissions management.
-            </p>
-            <p className="text-xs text-[#626262]">
-              Catalogue spans 12 study destinations, 50 universities, 210 academic programs, and 64
-              verified scholarships. Always confirm final deadlines on the host portal.
-            </p>
-          </div>
-
-          <div className="md:col-span-2 space-y-2.5 text-sm">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#191919]">Explore</p>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/discover" className="hover:text-[#242424] transition-colors">
-                  University Directory
-                </Link>
-              </li>
-              <li>
-                <Link href="/destinations" className="hover:text-[#242424] transition-colors">
-                  Study Destinations
-                </Link>
-              </li>
-              <li>
-                <Link href="/compare" className="hover:text-[#242424] transition-colors">
-                  Side-by-Side Compare
-                </Link>
-              </li>
-              <li>
-                <Link href="/scholarships" className="hover:text-[#242424] transition-colors">
-                  Scholarships
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="md:col-span-2 space-y-2.5 text-sm">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#191919]">
-              Workspace
-            </p>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/dashboard" className="hover:text-[#242424] transition-colors">
-                  Student Dashboard
-                </Link>
-              </li>
-              <li>
-                <Link href="/eligibility" className="hover:text-[#242424] transition-colors">
-                  Eligibility Audit
-                </Link>
-              </li>
-              <li>
-                <Link href="/applications" className="hover:text-[#242424] transition-colors">
-                  Application Tracker
-                </Link>
-              </li>
-              <li>
-                <Link href="/financial-planner" className="hover:text-[#242424] transition-colors">
-                  Cost Estimator
-                </Link>
-              </li>
-              <li>
-                <Link href="/roadmap" className="hover:text-[#242424] transition-colors">
-                  Admissions Roadmap
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="md:col-span-4 space-y-2.5 text-sm">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#191919]">
-              12 Study Destinations
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2">
-              {DESTINATIONS.map((dest) => (
-                <Link
-                  key={dest.slug}
-                  href={`/destinations/${dest.slug}`}
-                  className="hover:text-[#242424] transition-colors truncate"
-                >
-                  {dest.label}
-                </Link>
-              ))}
-            </div>
-          </div>
+    <footer className="border-t border-hairline bg-canvas text-ink-secondary">
+      <div className="mx-auto max-w-[1400px] px-5 py-8 sm:px-8 lg:px-12">
+        <div className="grid gap-6 sm:grid-cols-[1fr_1fr_1fr]">
+          <div><Link href="/" aria-label="Avenir home"><AvenirLogo size="md"/></Link><p className="mt-3 max-w-xs text-sm">A world beyond borders. Find, compare and plan your international education.</p></div>
+          {groups.map(group => <div key={group.title}><p className="text-sm font-bold text-ink">{group.title}</p><ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">{group.links.map(([label,href]) => <li key={href}><Link href={href} className="hover:text-forest">{label}</Link></li>)}</ul></div>)}
         </div>
-
-        <div className="mt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-[#E2E2DF] pt-6 text-xs text-[#626262]">
-          <span>Avenir Education Platform · Verified admissions reference workspace.</span>
-          <span>
-            Campus imagery sourced from Wikimedia Commons under open Creative Commons / Public Domain licenses.
-          </span>
-        </div>
+        <div className="mt-6 grid gap-2 border-t border-hairline pt-4 text-xs sm:grid-cols-2"><span>Confirm final requirements and deadlines with each university.</span><span className="sm:text-right">Campus photographs: Wikimedia Commons, open licenses.</span></div>
       </div>
     </footer>
   );

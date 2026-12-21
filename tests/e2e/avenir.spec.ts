@@ -175,6 +175,18 @@ test.describe("Avenir Phase 3 end-to-end verification", () => {
       await page.getByRole("button", { name: /Switch to zero-tile vector map/i }).click();
     }
     await expect(page.locator('[data-testid="svg-explore-fallback"]')).toBeVisible();
+    const fallbackMap = page.getByTestId("svg-explore-fallback");
+    const mapCanvas = fallbackMap.locator("svg");
+    await mapCanvas.scrollIntoViewIfNeeded();
+    const mapRect = await mapCanvas.boundingBox();
+    expect(mapRect).not.toBeNull();
+    const beforeScroll = await page.evaluate(() => window.scrollY);
+    await page.mouse.move(mapRect!.x + mapRect!.width / 2, mapRect!.y + mapRect!.height / 2);
+    await page.mouse.wheel(0, -160);
+    await expect.poll(async () => Number(await fallbackMap.getAttribute("data-zoom"))).toBeGreaterThan(1);
+    expect(await page.evaluate(() => window.scrollY)).toBe(beforeScroll);
+    await fallbackMap.getByRole("button", { name: "Reset map" }).click();
+    await expect(fallbackMap).toHaveAttribute("data-zoom", "1.00");
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, "11b-explore-vector-1440.png"),
       fullPage: false,

@@ -1,32 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #F7F7F5;
+  --bg-canvas: #F6F5F7;
   --bg-surface: #FFFFFF;
-  --bg-subtle: #F0F0EE;
-  --bg-forest: #242424;
-  --bg-forest-hover: #393939;
-  --bg-forest-soft: #EBEBE8;
-  --bg-gold-soft: #F2F2EF;
+  --bg-subtle: #F0EDF1;
+  --bg-forest: #8A263F;
+  --bg-forest-hover: #6C1E32;
+  --bg-forest-soft: #F5E6EB;
+  --bg-gold-soft: #F5EDF1;
 
-  --text-primary: #191919;
-  --text-secondary: #494949;
-  --text-muted: #626262;
-  --text-inverse: #F7F7F5;
-  --text-gold: #515151;
+  --text-primary: #1B1720;
+  --text-secondary: #3E3843;
+  --text-muted: #56505A;
+  --text-inverse: #F6F5F7;
+  --text-gold: #684657;
 
-  --accent-forest: #242424;
-  --accent-gold: #D0D0CC;
+  --accent-forest: #8A263F;
+  --accent-gold: #A94C68;
 
-  --border-hairline: #E2E2DF;
-  --border-strong: #CDCDCA;
+  --border-hairline: #DDD8DF;
+  --border-strong: #C6C0C9;
 
   --status-verified: #1D5C43;
   --status-verified-bg: #E8F2ED;
   --status-partial: #7E5514;
   --status-partial-bg: #F7EFE0;
-  --status-unverified: #545454;
-  --status-unverified-bg: #F0F0EF;
+  --status-unverified: #504958;
+  --status-unverified-bg: #F0EDF1;
   --status-alert: #9E342D;
   --status-alert-bg: #F8E9E8;
 }
@@ -47,8 +47,8 @@
   --color-hairline: var(--border-hairline);
   --color-hairline-strong: var(--border-strong);
 
-  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -62,7 +62,7 @@ body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-weight: 450;
   font-synthesis: none;
 }
 
@@ -93,11 +93,11 @@ input[type="radio"]:not(:disabled) {
   background: var(--bg-canvas);
 }
 ::-webkit-scrollbar-thumb {
-  background: #CDCDCA;
+  background: #C6C0C9;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #A4A4A0;
+  background: #A8A0AC;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -115,6 +115,11 @@ input[type="radio"]:not(:disabled) {
 
 /* The legacy display utility now uses the unified sans-serif identity. */
 :where(h1, h2, h3, h4, blockquote).font-serif {
-  font-weight: 600;
+  font-weight: 750;
   letter-spacing: -0.035em;
 }
+
+/* Strong visual hierarchy without decorative or slow motion. */
+.editorial-heading { font-family: var(--font-newsreader), Georgia, serif; font-weight: 580; }
+:where(h1,h2) { text-wrap: balance; }
+:where(a,button,input,select,textarea) { -webkit-tap-highlight-color: transparent; }

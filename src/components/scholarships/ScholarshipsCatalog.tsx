@@ -57,15 +57,15 @@ export function ScholarshipsCatalog({
   return (
     <div className="space-y-6">
       {/* Header + Compact Funding Breakdown */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#E2E2DF] pb-5">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#DDD8DF] pb-5">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#515151]">
+          <p className="text-xs font-semibold tracking-normal text-[#684657]">
             Verified Funding Ledger · {scholarships.length} Awards
           </p>
-          <h2 className="mt-1 font-serif text-3xl sm:text-4xl text-[#191919]">
+          <h2 className="mt-1 font-serif text-3xl sm:text-4xl text-[#1B1720]">
             Scholarships & fellowships
           </h2>
-          <p className="mt-1 text-sm text-[#494949]">
+          <p className="mt-1 text-sm text-[#3E3843]">
             Distinguish fully funded awards, partial stipends, and tuition waivers across {countries.length} destinations.
           </p>
         </div>
@@ -74,10 +74,10 @@ export function ScholarshipsCatalog({
           <div className="rounded-md border border-[#C3DFD0] bg-[#E8F2ED] px-3 py-2 text-[#1D5C43]">
             <span className="font-mono font-semibold tabular-nums">{counts.fully}</span> Fully funded
           </div>
-          <div className="rounded-md border border-[#D6D6D1] bg-[#F2F2EF] px-3 py-2 text-[#515151]">
+          <div className="rounded-md border border-[#E1BFCB] bg-[#F5EDF1] px-3 py-2 text-[#684657]">
             <span className="font-mono font-semibold tabular-nums">{counts.partial}</span> Partially funded
           </div>
-          <div className="rounded-md border border-[#E2E2DF] bg-[#FFFFFF] px-3 py-2 text-[#494949]">
+          <div className="rounded-md border border-[#DDD8DF] bg-[#FFFFFF] px-3 py-2 text-[#3E3843]">
             <span className="font-mono font-semibold tabular-nums">{counts.tuitionOnly}</span> Tuition-only
           </div>
         </div>
@@ -86,7 +86,7 @@ export function ScholarshipsCatalog({
       <Card className="p-4 grid gap-3 md:grid-cols-12">
         <div className="md:col-span-5 relative flex items-center">
           <Search
-            className="h-4 w-4 text-[#626262] absolute left-3 pointer-events-none"
+            className="h-4 w-4 text-[#56505A] absolute left-3 pointer-events-none"
             aria-hidden="true"
           />
           <input
@@ -95,7 +95,7 @@ export function ScholarshipsCatalog({
             placeholder="Search scholarship name, provider, stipend..."
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            className="h-10 w-full rounded-md border border-[#CDCDCA] bg-[#FFFFFF] pl-9 pr-3 text-sm text-[#191919] placeholder:text-[#626262]"
+            className="h-10 w-full rounded-md border border-[#C6C0C9] bg-[#FFFFFF] pl-9 pr-3 text-sm text-[#1B1720] placeholder:text-[#56505A]"
           />
         </div>
         <div className="md:col-span-3">
@@ -147,7 +147,7 @@ export function ScholarshipsCatalog({
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[780px] text-left text-xs sm:text-sm">
-              <thead className="border-b border-[#E2E2DF] bg-[#F0F0EE]/75 text-[11px] font-semibold uppercase tracking-wider text-[#494949]">
+              <thead className="border-b border-[#DDD8DF] bg-[#F0EDF1]/75 text-[11px] font-semibold uppercase tracking-wider text-[#3E3843]">
                 <tr>
                   <th className="px-4 py-3">Award & Provider</th>
                   <th className="px-4 py-3">Destination</th>
@@ -156,7 +156,7 @@ export function ScholarshipsCatalog({
                   <th className="px-4 py-3 text-right">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E2DF]">
+              <tbody className="divide-y divide-[#DDD8DF]">
                 {filtered.map((sch) => {
                   const isOpen = expandedId === sch.id;
                   return (
@@ -164,16 +164,16 @@ export function ScholarshipsCatalog({
                       <tr
                         className={cn(
                           "transition-colors",
-                          isOpen ? "bg-[#F7F7F5]" : "hover:bg-[#F7F7F5]/60",
+                          isOpen ? "bg-[#F6F5F7]" : "hover:bg-[#F6F5F7]/60",
                         )}
                       >
                         <td className="px-4 py-3.5 max-w-md">
-                          <p className="font-semibold text-[#191919]">{sch.name}</p>
-                          <p className="text-xs text-[#515151] mt-0.5">{sch.provider}</p>
+                          <p className="font-semibold text-[#1B1720]">{sch.name}</p>
+                          <p className="text-xs text-[#684657] mt-0.5">{sch.provider}</p>
                         </td>
-                        <td className="px-4 py-3.5 text-xs text-[#494949]">
+                        <td className="px-4 py-3.5 text-xs text-[#3E3843]">
                           {countryNameMap.get(sch.countrySlug) ?? sch.countrySlug}
-                          <span className="block text-[11px] text-[#626262] uppercase">
+                          <span className="block text-[11px] text-[#56505A] uppercase">
                             {sch.degreeLevels.join(" · ")}
                           </span>
                         </td>
@@ -190,7 +190,7 @@ export function ScholarshipsCatalog({
                             {sch.fundingCoverage.replaceAll("_", " ")}
                           </Badge>
                         </td>
-                        <td className="px-4 py-3.5 text-xs font-mono text-[#191919] tabular-nums">
+                        <td className="px-4 py-3.5 text-xs font-mono text-[#1B1720] tabular-nums">
                           {sch.deadline ?? "Check cycle"}
                         </td>
                         <td className="px-4 py-3.5 text-right">
@@ -198,7 +198,7 @@ export function ScholarshipsCatalog({
                             type="button"
                             aria-expanded={isOpen}
                             onClick={() => setExpandedId(isOpen ? null : sch.id)}
-                            className="inline-flex items-center gap-1 rounded border border-[#E2E2DF] bg-[#FFFFFF] px-2.5 py-1 text-xs font-medium text-[#242424] hover:border-[#242424]"
+                            className="inline-flex items-center gap-1 rounded border border-[#DDD8DF] bg-[#FFFFFF] px-2.5 py-1 text-xs font-medium text-[#8A263F] hover:border-[#8A263F]"
                           >
                             {isOpen ? "Hide" : "Inspect"}
                             {isOpen ? (
@@ -211,24 +211,24 @@ export function ScholarshipsCatalog({
                       </tr>
 
                       {isOpen ? (
-                        <tr className="bg-[#F7F7F5]/75">
-                          <td colSpan={5} className="px-5 py-4 border-t border-[#E2E2DF]/70">
+                        <tr className="bg-[#F6F5F7]/75">
+                          <td colSpan={5} className="px-5 py-4 border-t border-[#DDD8DF]/70">
                             <div className="grid gap-4 md:grid-cols-3 text-xs leading-relaxed">
                               <div className="space-y-1">
-                                <p className="font-semibold text-[#191919]">Financial Coverage</p>
-                                <p className="text-[#494949]">{sch.amountSummary}</p>
+                                <p className="font-semibold text-[#1B1720]">Financial Coverage</p>
+                                <p className="text-[#3E3843]">{sch.amountSummary}</p>
                               </div>
                               <div className="space-y-1">
-                                <p className="font-semibold text-[#191919]">Eligibility Scope</p>
-                                <p className="text-[#494949]">{sch.eligibilitySummary}</p>
+                                <p className="font-semibold text-[#1B1720]">Eligibility Scope</p>
+                                <p className="text-[#3E3843]">{sch.eligibilitySummary}</p>
                               </div>
                               <div className="space-y-1">
-                                <p className="font-semibold text-[#191919]">Application Process</p>
-                                <p className="text-[#494949]">{sch.applicationInstructions}</p>
+                                <p className="font-semibold text-[#1B1720]">Application Process</p>
+                                <p className="text-[#3E3843]">{sch.applicationInstructions}</p>
                               </div>
                             </div>
-                            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E2DF] pt-3 text-xs">
-                              <div className="flex flex-wrap items-center gap-3 text-[#626262]">
+                            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#DDD8DF] pt-3 text-xs">
+                              <div className="flex flex-wrap items-center gap-3 text-[#56505A]">
                                 <VerificationBadge status={sch.verificationStatus} />
                                 <span>{sch.deadlineNotes}</span>
                                 <span className="font-mono">Verified {sch.lastVerifiedDate}</span>
@@ -237,7 +237,7 @@ export function ScholarshipsCatalog({
                                 href={sch.sourceUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 font-medium text-[#242424] hover:underline"
+                                className="inline-flex items-center gap-1 font-medium text-[#8A263F] hover:underline"
                               >
                                 Official award portal
                                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
