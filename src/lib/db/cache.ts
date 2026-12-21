@@ -16,7 +16,7 @@ const DEFAULT_TTL_MS = 60_000;
 const PUBLIC_CATALOGUE_TAG = "avenir-public-catalogue-v4";
 const PERSISTENT_TTL_SECONDS = 180;
 
-function usePersistentCatalogueCache(): boolean {
+function isPersistentCatalogueCacheEnabled(): boolean {
   return process.env.VERCEL === "1" && process.env.NODE_ENV === "production" && Boolean(process.env.DATABASE_URL) && process.env.VITEST !== "true" && process.env.PLAYWRIGHT_TEST !== "1";
 }
 
@@ -69,7 +69,7 @@ export async function getCachedCatalogueValue<T>(
   }
 
   // Only catalogue reads use this cache; no cookies, sessions, profile or student data are included.
-  const load = usePersistentCatalogueCache()
+  const load = isPersistentCatalogueCacheEnabled()
     ? unstable_cache(loader, [PUBLIC_CATALOGUE_TAG, fullKey], { revalidate: PERSISTENT_TTL_SECONDS, tags: [PUBLIC_CATALOGUE_TAG] })
     : loader;
   const promise = load()
@@ -93,7 +93,7 @@ export function invalidateCatalogueCache(): void {
 /** Called after successful catalogue edits from admin route handlers (never from seeding). */
 export function revalidatePublicCatalogue(): void {
   invalidateCatalogueCache();
-  if (usePersistentCatalogueCache()) {
+  if (isPersistentCatalogueCacheEnabled()) {
     revalidateTag(PUBLIC_CATALOGUE_TAG, { expire: 0 });
     revalidatePath("/");
   }
