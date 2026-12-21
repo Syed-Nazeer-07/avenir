@@ -77,8 +77,8 @@ describe("SQLite runtime integration suite", () => {
       searchProgramsPaginated({ country: "switzerland", degree: "master" }, 1, 10),
     ]);
 
-    expect(countries).toHaveLength(12);
-    expect(universities).toHaveLength(50);
+    expect(countries).toHaveLength(16);
+    expect(universities).toHaveLength(60);
     expect(scholarships.length).toBeGreaterThanOrEqual(64);
     expect(paginated.total).toBeGreaterThanOrEqual(4);
     expect(paginated.items.length).toBeGreaterThanOrEqual(4);

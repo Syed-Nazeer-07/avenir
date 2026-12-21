@@ -70,6 +70,7 @@ describe("Verified international education catalogue integrity", () => {
       expect(uni?.slug).toBe(p.universitySlug);
       expect(uni?.countrySlug).toBe(p.countrySlug);
       expect(["coursework", "research", "hybrid"]).toContain(p.studyFormat);
+      if (p.tuitionAnnualAmount !== null) expect(Number.isInteger(p.tuitionAnnualAmount)).toBe(true);
       expect(p.sourceUrl).toMatch(/^https?:\/\//);
       expect(p.lastVerifiedDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(p.sourceOrganization.trim().length).toBeGreaterThan(2);

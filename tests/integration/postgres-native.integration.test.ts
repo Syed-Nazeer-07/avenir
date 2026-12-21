@@ -166,8 +166,8 @@ describe.skipIf(!nativePgUrl)("Native PostgreSQL pg.Pool TCP integration suite",
       searchProgramsPaginated({ q: "computer", degree: "master" }, 1, 15),
     ]);
 
-    expect(countries).toHaveLength(12);
-    expect(universities).toHaveLength(50);
+    expect(countries).toHaveLength(16);
+    expect(universities).toHaveLength(60);
     expect(scholarships).toHaveLength(64);
     expect(paginated.total).toBeGreaterThan(30);
     expect(paginated.items).toHaveLength(15);
