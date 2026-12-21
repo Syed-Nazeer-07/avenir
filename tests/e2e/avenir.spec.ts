@@ -402,8 +402,19 @@ test.describe("Avenir Phase 3 end-to-end verification", () => {
     await page.reload({ waitUntil: "networkidle" });
     await expect(page.getByText(/Welcome back, Elena Rostova/i)).toBeVisible();
 
+    // The account/logout control stays visible even on a short desktop viewport.
+    await page.setViewportSize({ width: 1440, height: 600 });
+    const signOut = page.getByRole("button", { name: "Sign out", exact: true });
+    const workspaceNav = page.getByRole("navigation", { name: "Workspace navigation" });
+    const beforeScroll = await signOut.boundingBox();
+    expect(beforeScroll).not.toBeNull();
+    await workspaceNav.evaluate((nav) => { nav.scrollTop = nav.scrollHeight; });
+    expect(await signOut.boundingBox()).toEqual(beforeScroll);
+    await expect(signOut).toBeInViewport();
+    await page.setViewportSize({ width: 1440, height: 900 });
+
     // Logout & sign back in
-    await page.getByRole("button", { name: /Sign out/i }).click();
+    await signOut.click();
     await expect(page).toHaveURL(/\/auth/);
     await page.getByLabel("Email address").fill(uniqueEmail);
     await page.getByLabel("Password").fill("AvenirE2E2026!");

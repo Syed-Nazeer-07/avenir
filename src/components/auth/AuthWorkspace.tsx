@@ -360,20 +360,28 @@ export function AuthWorkspace({
         </footer>
       </div>
 
-      <aside className="hidden lg:flex lg:col-span-6 relative min-h-[calc(100vh-24px)] flex-col justify-center gap-7 overflow-hidden m-3 rounded-[24px] bg-[#2C1B23] px-7 py-8 xl:px-11">
-        <figure className="overflow-hidden rounded-2xl bg-[#E7DFDA] shadow-lg">
-          <div className="relative aspect-[1200/803]">
-            <Image src="/images/universities/sydney.jpg" alt="Historic sandstone architecture of the University of Sydney Main Quadrangle" fill priority fetchPriority="high" quality={82} sizes="(min-width: 1536px) 43vw, (min-width: 1024px) 44vw, 1px" className="object-cover object-center" />
-          </div>
-          <figcaption className="flex items-center justify-between gap-2 bg-white px-4 py-3">
-            <span className="text-xs font-bold text-ink">University of Sydney, Australia</span>
-            <a href="https://commons.wikimedia.org/wiki/File:The_University_of_Sydney%27s_Main_Quadrangle.jpg" target="_blank" rel="noreferrer" className="text-[11px] font-medium text-ink-secondary underline underline-offset-2">Jason Tong · CC BY-SA 3.0</a>
+      <aside className="relative m-3 hidden min-h-[calc(100dvh-24px)] overflow-hidden rounded-[24px] bg-[#2C1B23] lg:block lg:col-span-6">
+        <figure className="absolute inset-0 overflow-hidden">
+          <Image
+            src="/images/universities/sydney.jpg"
+            alt="Historic sandstone architecture of the University of Sydney Main Quadrangle"
+            fill
+            priority
+            fetchPriority="high"
+            quality={82}
+            sizes="(min-width: 1024px) 85vw, 1px"
+            className="object-cover object-[52%_52%]"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(20,13,18,0.98)_0%,rgba(20,13,18,0.83)_20%,rgba(20,13,18,0.30)_50%,transparent_75%)]" aria-hidden="true" />
+          <figcaption className="absolute inset-x-0 bottom-0 px-7 pb-7 text-white xl:px-10 xl:pb-9">
+            <h2 className="editorial-heading max-w-lg text-4xl font-bold leading-[1.06] xl:text-5xl">Your next chapter starts here.</h2>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/90">Discover university opportunities and organize your applications with confidence.</p>
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-white/25 pt-4 text-xs text-white/90">
+              <span className="font-semibold">University of Sydney, Australia</span>
+              <a href="https://commons.wikimedia.org/wiki/File:The_University_of_Sydney%27s_Main_Quadrangle.jpg" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-white">Jason Tong · CC BY-SA 3.0</a>
+            </div>
           </figcaption>
         </figure>
-        <div className="max-w-lg text-white">
-          <h2 className="editorial-heading text-4xl leading-[1.05] xl:text-5xl">Your next chapter starts here.</h2>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#EDE0E5]">Discover university opportunities and organize your applications with confidence.</p>
-        </div>
       </aside>
     </div>
   );
