@@ -24,8 +24,9 @@
    - `supabase/migrations/0005_study_format_and_indexes.sql` — `study_format` column + composite indexes (`idx_programs_country_degree`, `idx_programs_subject_degree`, `idx_programs_format`, `idx_applications_user_stage`)
    - `supabase/migrations/0006_phase3_features.sql` — university coordinates, `department`, `admissions_cycle`, `field_sources`, `notification_preferences`, `program_duration_months`, `schema_meta`, distributed `rate_limit_entries` (server-only RLS), and `INR` reference exchange rate
    - `supabase/migrations/0007_notifications_and_fx_sync.sql` — persistent `notification_deliveries` alert ledger (user-scoped RLS) and `fx_sync_runs` audit log (admin-only RLS), completing all `23` runtime tables
-   - `supabase/migrations/0009_catalogue_global_expansion.sql` — additive catalogue expansion (apply after 0008; no user data changes)
    - `supabase/migrations/0008_catalogue_accuracy_and_urls.sql` — idempotent forward catalogue URL remediation, Imperial MSc Computing staged/2027-tuition update, RWTH M.Sc. Software Systems Engineering phasing-out closure, and verified-record audit marker (`phase5_catalogue_audit`)
+   - `supabase/migrations/0009_catalogue_global_expansion.sql` — additive catalogue expansion (apply after 0008; no user data changes)
+   - `supabase/migrations/0010_catalogue_photo_coverage.sql` — fill missing photo references without altering academic or student records
 3. To test natively against any local/CI PostgreSQL 15+ instance via TCP (`pg.Pool`), run:
    - `AVENIR_NATIVE_PG_URL=postgresql://postgres:password@127.0.0.1:5432/avenir_ci npm run test:pg-native` (`.github/workflows/ci.yml` executes this automatically against `postgres:16-alpine` on every push).
 

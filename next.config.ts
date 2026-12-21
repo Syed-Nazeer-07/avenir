@@ -34,10 +34,13 @@ const nextConfig: NextConfig = {
     imageSizes: [256, 384],
     qualities: [75, 82, 85, 90],
   },
+  async rewrites() {
+    return [{ source: "/images/optimized-v1/:path*", destination: "/images/optimized-v2/:path*" }];
+  },
   async headers() {
     return [
       {
-        source: "/images/optimized-v1/:path*",
+        source: "/images/optimized-v2/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],
       },
       {

@@ -37,7 +37,7 @@
 ## Verified Dataset Statistics (`npm run catalogue:audit`)
 
 - **Study Destinations**: `16` source-linked national guides with grading scale and post-study work rules
-- **Universities**: `60` institutions with approximate campus location markers; existing licensed photography is retained and new missing photos are explicitly marked.
+- **Universities**: `60` institutions with approximate campus location markers and real, individually reviewed, locally hosted campus photography. All 16 destinations also have licensed photography.
 - **Academic Programs**: `250` source-linked programs (`153` verified, `97` partial, `0` unverified) spanning Computer Science, AI, Machine Learning, Software Engineering, Cybersecurity, Data Science, and ECE (`bachelor`, `master`, `phd`) with departmental provenance, admissions cycles, and field-level source links
 - **Scholarships**: `64` unique verified funding opportunities separating `fully_funded`, `partially_funded`, and `tuition_only` awards
 - **Previous 210-program release audit (`npm run catalogue:audit -- --check-links`)**: `0` duplicates, `0` invalid link syntaxes, `0` currency mismatches, `0` stale (`>180d`) records; `62` past cycle deadlines (`53` programs, `9` scholarships) sorted below active upcoming cycles (`deadline_asc`) and flagged in `/admin` for next-cycle rollover; **`448` unique URLs verified (`391` HTTP 2xx, `57` WAF HTTP 403, `0` HTTP 404/410, `0` DNS `ENOTFOUND`)**

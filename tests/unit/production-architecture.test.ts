@@ -160,6 +160,9 @@ describe("Production hardening, demo gating, rate limits, and migrations", () =>
     );
 
     const expansionSql = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "0009_catalogue_global_expansion.sql"), "utf8");
+    const photosSql = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "0010_catalogue_photo_coverage.sql"), "utf8");
+    expect(photosSql).toContain("/images/universities/harvard.jpg");
+    expect(photosSql).toContain("AND hero_image = ''");
     expect(expansionSql).toContain("uni-harvard");
     expect(expansionSql).toContain("country-fi");
     expect(expansionSql).toContain("ON CONFLICT (id) DO NOTHING");

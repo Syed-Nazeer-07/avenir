@@ -106,6 +106,7 @@ describe.skipIf(!nativePgUrl)("Native PostgreSQL pg.Pool TCP integration suite",
         "0004_seed_verified_data.sql",
         "0008_catalogue_accuracy_and_urls.sql",
         "0009_catalogue_global_expansion.sql",
+        "0010_catalogue_photo_coverage.sql",
       ]) {
         await bootstrapClient.query(readMigrationVerbatim(migration));
       }
@@ -168,6 +169,8 @@ describe.skipIf(!nativePgUrl)("Native PostgreSQL pg.Pool TCP integration suite",
 
     expect(countries).toHaveLength(16);
     expect(universities).toHaveLength(60);
+    expect(countries.every((country) => country.heroImage.startsWith("/images/destinations/"))).toBe(true);
+    expect(universities.every((university) => university.heroImage.startsWith("/images/universities/"))).toBe(true);
     expect(scholarships).toHaveLength(64);
     expect(paginated.total).toBeGreaterThan(30);
     expect(paginated.items).toHaveLength(15);

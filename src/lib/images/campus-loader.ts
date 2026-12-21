@@ -10,5 +10,5 @@ export default function campusLoader({ src, width }: ImageLoaderProps): string {
     return src;
   }
   const variant = WIDTHS.find((candidate) => candidate >= width) ?? WIDTHS[WIDTHS.length - 1];
-  return src.replace(/^\/images\//, "/images/optimized-v1/").replace(/\.jpg$/i, `-${variant}.webp`);
+  return src.replace(/^\/images\//, "/images/optimized-v2/").replace(/\.jpg$/i, `-${variant}.webp`);
 }

@@ -10,7 +10,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:STANFORD_UNIVERSITY_ENTRANCE.jpg",
     "width": 1280,
-    "height": 813
+    "height": 813,
+    "reviewedOn": "2026-12-21"
   },
   "destinations/united-states": {
     "label": "United States — Boston & Cambridge",
@@ -23,7 +24,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:View_of_Charles_River_Basin.agr.JPG",
     "width": 1280,
-    "height": 960
+    "height": 960,
+    "reviewedOn": "2026-12-21"
   },
   "destinations/netherlands": {
     "label": "Netherlands — Delft & Amsterdam",
@@ -36,7 +38,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Herengracht,_Amsterdam_in_the_Blue_Hour.jpg",
     "width": 1280,
-    "height": 835
+    "height": 835,
+    "reviewedOn": "2026-12-21"
   },
   "universities/mit": {
     "label": "Massachusetts Institute of Technology",
@@ -49,7 +52,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:MIT_Killian_Court.jpg",
     "width": 1280,
-    "height": 852
+    "height": 852,
+    "reviewedOn": "2026-12-21"
   },
   "universities/stanford": {
     "label": "Stanford University",
@@ -62,20 +66,23 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Stanford_University_Arches_with_Memorial_Church_in_the_background.jpg",
     "width": 1280,
-    "height": 741
+    "height": 741,
+    "reviewedOn": "2026-12-21"
   },
   "universities/imperial": {
     "label": "Imperial College London",
     "category": "universities",
     "slug": "imperial",
     "src": "/images/universities/imperial.jpg",
-    "title": "File:Alert by Antony Gormley, London 04.jpg",
-    "artist": "14GTR",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Alert_by_Antony_Gormley,_London_04.jpg",
+    "title": "File:Queen's Lawn from the south-east corner.jpg",
+    "artist": "Shadowssettle",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Queen%27s_Lawn_from_the_south-east_corner.jpg",
     "width": 1280,
-    "height": 853
+    "height": 960,
+    "caption": "Queen's Lawn, South Kensington campus",
+    "reviewedOn": "2026-12-21"
   },
   "universities/ubc": {
     "label": "University of British Columbia",
@@ -88,20 +95,23 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Irving_K._Barber_Library.jpg",
     "width": 1280,
-    "height": 840
+    "height": 840,
+    "reviewedOn": "2026-12-21"
   },
   "universities/tum": {
     "label": "Technical University of Munich",
     "category": "universities",
     "slug": "tum",
     "src": "/images/universities/tum.jpg",
-    "title": "File:2013-12-03 TUM Campus Garching bei Nacht 1759.jpg",
-    "artist": "You may re-use this image under the terms of the license using the following reference: Image: Wikipedia / Tobias Klenze / CC-BY-SA 4.0 . The license must be a link!",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "commonsUrl": "https://commons.wikimedia.org/wiki/File:2013-12-03_TUM_Campus_Garching_bei_Nacht_1759.jpg",
+    "title": "File:TUM-Audimax.JPG",
+    "artist": "Christoph Riedl ( BZer0  at en.wikipedia)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:TUM-Audimax.JPG",
     "width": 1280,
-    "height": 853
+    "height": 960,
+    "caption": "TUM Audimax exterior, Munich main campus",
+    "reviewedOn": "2026-12-21"
   },
   "universities/eth-zurich": {
     "label": "ETH Zurich",
@@ -114,59 +124,68 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_ETH-Hauptgeb%C3%A4ude_pano.jpg",
     "width": 1280,
-    "height": 531
+    "height": 531,
+    "reviewedOn": "2026-12-21"
   },
   "universities/epfl": {
     "label": "EPFL",
     "category": "universities",
     "slug": "epfl",
     "src": "/images/universities/epfl.jpg",
-    "title": "File:EPFL Rolex Learning Center @ EPFL @ Lausanne (36749824932).jpg",
-    "artist": "Guilhem Vellut from Annecy, France",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "commonsUrl": "https://commons.wikimedia.org/wiki/File:EPFL_Rolex_Learning_Center_@_EPFL_@_Lausanne_(36749824932).jpg",
+    "title": "File:EPFL Rolex Learning Center.jpg",
+    "artist": "Fridolin freudenfett",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:EPFL_Rolex_Learning_Center.jpg",
     "width": 1280,
-    "height": 853
+    "height": 616,
+    "caption": "Rolex Learning Center exterior, EPFL",
+    "reviewedOn": "2026-12-21"
   },
   "universities/melbourne": {
     "label": "University of Melbourne",
     "category": "universities",
     "slug": "melbourne",
     "src": "/images/universities/melbourne.jpg",
-    "title": "File:Wilson Hall, Melbourne University, Melbourne, Victoria. Wood Wellcome V0013953.jpg",
-    "artist": "Wikimedia Commons contributor",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Wilson_Hall,_Melbourne_University,_Melbourne,_Victoria._Wood_Wellcome_V0013953.jpg",
+    "title": "File:University of Melbourne Student Precinct.jpg",
+    "artist": "ColonelLight",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:University_of_Melbourne_Student_Precinct.jpg",
     "width": 1280,
-    "height": 958
+    "height": 960,
+    "caption": "University of Melbourne Student Precinct",
+    "reviewedOn": "2026-12-21"
   },
   "universities/uva": {
     "label": "University of Amsterdam",
     "category": "universities",
     "slug": "uva",
     "src": "/images/universities/uva.jpg",
-    "title": "File:Ingang van de Universiteit van Amsterdam bij de Oudemanhuispoort in Amsterdam Universiteit van Amsterdam Hoofd ingang (titel op object), RP-F-00-114.jpg",
-    "artist": "Rijksmuseum",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Ingang_van_de_Universiteit_van_Amsterdam_bij_de_Oudemanhuispoort_in_Amsterdam_Universiteit_van_Amsterdam_Hoofd_ingang_(titel_op_object),_RP-F-00-114.jpg",
-    "width": 1280,
-    "height": 828
+    "title": "File:2008 04 29 Oudemanhuispoort.jpg",
+    "artist": "Takeaway",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:2008_04_29_Oudemanhuispoort.jpg",
+    "width": 1024,
+    "height": 768,
+    "caption": "Oudemanhuispoort university courtyard",
+    "reviewedOn": "2026-12-21"
   },
   "universities/nus": {
     "label": "National University of Singapore",
     "category": "universities",
     "slug": "nus",
     "src": "/images/universities/nus.jpg",
-    "title": "File:NUS UTown towers.jpg",
-    "artist": "Shirokaito1412",
+    "title": "File:University Town, National University of Singapore, February 2020 (2).jpg",
+    "artist": "Joshua Rommel Hayag Vargas",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "commonsUrl": "https://commons.wikimedia.org/wiki/File:NUS_UTown_towers.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:University_Town,_National_University_of_Singapore,_February_2020_(2).jpg",
     "width": 1280,
-    "height": 960
+    "height": 960,
+    "caption": "NUS University Town campus",
+    "reviewedOn": "2026-12-21"
   },
   "editorial/auth-library": {
     "label": "Editorial Library & Cloister",
@@ -179,7 +198,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:George-peabody-library.jpg",
     "width": 1200,
-    "height": 900
+    "height": 900,
+    "reviewedOn": "2026-12-21"
   },
   "destinations/united-kingdom": {
     "label": "United Kingdom — Oxford & London",
@@ -192,7 +212,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Radcliffe_Observatory_Oxford_2023_02.jpg",
     "width": 1200,
-    "height": 852
+    "height": 852,
+    "reviewedOn": "2026-12-21"
   },
   "destinations/canada": {
     "label": "Canada — Toronto & Vancouver",
@@ -205,7 +226,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Toronto_skyline_as_viewed_from_Ireland_Park.jpg",
     "width": 1200,
-    "height": 800
+    "height": 800,
+    "reviewedOn": "2026-12-21"
   },
   "destinations/switzerland": {
     "label": "Switzerland — Zurich & Lausanne",
@@ -218,7 +240,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Grossmunster_Zurich_(Ank_Kumar,_Infosys)_01.jpg",
     "width": 1200,
-    "height": 800
+    "height": 800,
+    "reviewedOn": "2026-12-21"
   },
   "destinations/australia": {
     "label": "Australia — Melbourne & Sydney",
@@ -231,7 +254,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Melbourne_skyline_2008.jpg",
     "width": 1200,
-    "height": 800
+    "height": 800,
+    "reviewedOn": "2026-12-21"
   },
   "destinations/singapore": {
     "label": "Singapore — Academic City-State",
@@ -244,7 +268,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Singapore-3499.jpg",
     "width": 1200,
-    "height": 800
+    "height": 800,
+    "reviewedOn": "2026-12-21"
   },
   "universities/oxford": {
     "label": "University of Oxford",
@@ -257,20 +282,23 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Oxford_-_Radcliffe_Square_-_University_Church_of_St_Mary_the_Virgin,_Brasenose_College,_Radcliffe_Camera_1737-48_by_James_Gibbs,_Bodleian_Library_%26_All_Souls_College_01.jpg",
     "width": 1200,
-    "height": 763
+    "height": 763,
+    "reviewedOn": "2026-12-21"
   },
   "universities/utoronto": {
     "label": "University of Toronto",
     "category": "universities",
     "slug": "utoronto",
     "src": "/images/universities/utoronto.jpg",
-    "title": "File:Convocation Hall, University of Toronto Northeastern entrance.jpg",
-    "artist": "Afpavia",
+    "title": "File:UofTConvocationHall.jpg",
+    "artist": "Raysonho @ Open Grid Scheduler / Grid Engine",
     "license": "CC0",
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Convocation_Hall,_University_of_Toronto_Northeastern_entrance.jpg",
-    "width": 1200,
-    "height": 797
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:UofTConvocationHall.jpg",
+    "width": 1280,
+    "height": 960,
+    "caption": "Convocation Hall, University of Toronto",
+    "reviewedOn": "2026-12-21"
   },
   "universities/rwth-aachen": {
     "label": "RWTH Aachen University",
@@ -283,7 +311,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:SuperC_RWTH_Aachen_-_26.03.2017.jpg",
     "width": 1200,
-    "height": 800
+    "height": 800,
+    "reviewedOn": "2026-12-21"
   },
   "universities/sydney": {
     "label": "University of Sydney",
@@ -296,7 +325,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:The_University_of_Sydney%27s_Main_Quadrangle.jpg",
     "width": 1200,
-    "height": 803
+    "height": 803,
+    "reviewedOn": "2026-12-21"
   },
   "universities/tu-delft": {
     "label": "Delft University of Technology",
@@ -309,59 +339,68 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Library_Delft_4.jpg",
     "width": 1200,
-    "height": 800
+    "height": 800,
+    "reviewedOn": "2026-12-21"
   },
   "destinations/germany": {
     "label": "Germany — Munich & Aachen",
     "category": "destinations",
     "slug": "germany",
     "src": "/images/destinations/germany.jpg",
-    "title": "File:Odeonsplatz + Ludwigstraße (München).jpg",
-    "artist": "Bahnfrend",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Odeonsplatz_%2B_Ludwigstra%C3%9Fe_(M%C3%BCnchen).jpg",
-    "width": 1200,
-    "height": 790
+    "title": "File:Neues Rathaus und Marienplatz München.jpg",
+    "artist": "Chris 73",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Neues_Rathaus_und_Marienplatz_M%C3%BCnchen.jpg",
+    "width": 1280,
+    "height": 884,
+    "caption": "Marienplatz and New Town Hall, Munich",
+    "reviewedOn": "2026-12-21"
   },
   "universities/ntu": {
     "label": "Nanyang Technological University",
     "category": "universities",
     "slug": "ntu",
     "src": "/images/universities/ntu.jpg",
-    "title": "File:2016-08-18 Nanyang Technological University Library Outpost SG WMN0001.jpg",
-    "artist": "WNakamura",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "commonsUrl": "https://commons.wikimedia.org/wiki/File:2016-08-18_Nanyang_Technological_University_Library_Outpost_SG_WMN0001.jpg",
-    "width": 1200,
-    "height": 801
+    "title": "File:The Hive, NTU (I).jpg",
+    "artist": "This Photo was taken by    Supanut Arunoprayote   .\n \n Feel free to use any of my images, but please mention me as the author and may send me a  message.    (สามารถใช้ภาพได้อิสระ แต่กรุณาใส่เครดิตผู้ถ่ายและอาจส่ง ข้อความบอกกล่าวด้วย )      \n    \n \n         \n   Please do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source. This ensures that the changes are preserved. Please if you think that any changes should be required, please inform the author. Otherwise you can upload a new image with a new name. Please use one of the templates  derivative  or  extract .",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:The_Hive,_NTU_(I).jpg",
+    "width": 1280,
+    "height": 914,
+    "caption": "The Hive, Nanyang Technological University",
+    "reviewedOn": "2026-12-21"
   },
   "destinations/sweden": {
     "label": "Sweden — Stockholm & Gothenburg",
     "category": "destinations",
     "slug": "sweden",
     "src": "/images/destinations/sweden.jpg",
-    "title": "File:Spencer de Grey in 2025-5.jpg",
-    "artist": "Frankie Fouganthin",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Spencer_de_Grey_in_2025-5.jpg",
-    "width": 1200,
-    "height": 795
+    "title": "File:Stockholm, Gamla stan och Riddarholmen.jpg",
+    "artist": "User  Hasse A  on  sv.wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Stockholm,_Gamla_stan_och_Riddarholmen.jpg",
+    "width": 1280,
+    "height": 960,
+    "caption": "Stockholm waterfront, Gamla Stan and Riddarholmen",
+    "reviewedOn": "2026-12-21"
   },
   "destinations/france": {
     "label": "France — Paris & Palaiseau",
     "category": "destinations",
     "slug": "france",
     "src": "/images/destinations/france.jpg",
-    "title": "File:Gare de l'Est, Paris - Strasbourg, Seine, Rhin.jpg",
-    "artist": "Coyau",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Gare_de_l%27Est,_Paris_-_Strasbourg,_Seine,_Rhin.jpg",
-    "width": 1200,
-    "height": 733
+    "title": "File:Bir-Hakeim Bridge and Eiffel Tower, Paris.jpg",
+    "artist": "Ibex73",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Bir-Hakeim_Bridge_and_Eiffel_Tower,_Paris.jpg",
+    "width": 1280,
+    "height": 719,
+    "caption": "Eiffel Tower and Bir-Hakeim Bridge, Paris",
+    "reviewedOn": "2026-12-21"
   },
   "destinations/japan": {
     "label": "Japan — Tokyo & Kyoto",
@@ -374,7 +413,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:2024.12.26_Kamo_River_in_Kyoto.jpg",
     "width": 1200,
-    "height": 900
+    "height": 900,
+    "reviewedOn": "2026-12-21"
   },
   "universities/uc-berkeley": {
     "label": "University of California, Berkeley",
@@ -387,20 +427,23 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:UCBerkeleyCampus.jpg",
     "width": 1200,
-    "height": 780
+    "height": 780,
+    "reviewedOn": "2026-12-21"
   },
   "universities/cornell": {
     "label": "Cornell University",
     "category": "universities",
     "slug": "cornell",
     "src": "/images/universities/cornell.jpg",
-    "title": "File:Cornell University - Classes on the Arts Quad 01.jpg",
-    "artist": "Finger Lakes Post Card Co.",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Classes_on_the_Arts_Quad_01.jpg",
-    "width": 1200,
-    "height": 773
+    "title": "File:Cornell Arts Quadrangle from McGraw Tower.jpg",
+    "artist": "Andrew Parmet",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Cornell_Arts_Quadrangle_from_McGraw_Tower.jpg",
+    "width": 1280,
+    "height": 995,
+    "caption": "Cornell Arts Quad from McGraw Tower",
+    "reviewedOn": "2026-12-21"
   },
   "universities/princeton": {
     "label": "Princeton University",
@@ -413,7 +456,8 @@
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nassau_Hall_Princeton.JPG",
     "width": 1200,
-    "height": 800
+    "height": 800,
+    "reviewedOn": "2026-12-21"
   },
   "universities/georgia-tech": {
     "label": "Georgia Institute of Technology",
@@ -426,20 +470,23 @@
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Klaus_Advanced_Computing_Building_-_Georgia_Institute_of_Technology_-_DSC00333.JPG",
     "width": 1200,
-    "height": 800
+    "height": 800,
+    "reviewedOn": "2026-12-21"
   },
   "universities/umich": {
     "label": "University of Michigan",
     "category": "universities",
     "slug": "umich",
     "src": "/images/universities/umich.jpg",
-    "title": "File:Sculpture on University of Michigan Law Quadrangle.jpg",
-    "artist": "Jeff Jensen",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Sculpture_on_University_of_Michigan_Law_Quadrangle.jpg",
-    "width": 1200,
-    "height": 798
+    "title": "File:MichiganLawQuad.jpg",
+    "artist": "JF",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:MichiganLawQuad.jpg",
+    "width": 1280,
+    "height": 960,
+    "caption": "University of Michigan Law Quadrangle",
+    "reviewedOn": "2026-12-21"
   },
   "universities/cambridge": {
     "label": "University of Cambridge",
@@ -452,7 +499,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Fountain_in_Great_Court,_Trinity_College_-_geograph.org.uk_-_3187203.jpg",
     "width": 1200,
-    "height": 780
+    "height": 780,
+    "reviewedOn": "2026-12-21"
   },
   "universities/manchester": {
     "label": "University of Manchester",
@@ -465,20 +513,23 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:University_of_Manchester_John_Owens_Quad,_Bee_in_the_City_-_geograph.org.uk_-_5843405.jpg",
     "width": 1200,
-    "height": 800
+    "height": 800,
+    "reviewedOn": "2026-12-21"
   },
   "universities/kcl": {
     "label": "King's College London",
     "category": "universities",
     "slug": "kcl",
     "src": "/images/universities/kcl.jpg",
-    "title": "File:London - Marigold Alley - Jubilee Walkway - View WNW towards Waterloo Bridge 1945 & Somerset House 1776 (enlarged in 1831 & 1856) by Neoclassical architect Sir William Chambers.jpg",
-    "artist": "Txllxt TxllxT",
+    "title": "File:KCL Strand Campus Somerset House.jpg",
+    "artist": "KiloCharlieLima",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "commonsUrl": "https://commons.wikimedia.org/wiki/File:London_-_Marigold_Alley_-_Jubilee_Walkway_-_View_WNW_towards_Waterloo_Bridge_1945_%26_Somerset_House_1776_(enlarged_in_1831_%26_1856)_by_Neoclassical_architect_Sir_William_Chambers.jpg",
-    "width": 1200,
-    "height": 800
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:KCL_Strand_Campus_Somerset_House.jpg",
+    "width": 1280,
+    "height": 960,
+    "caption": "King's College London Strand campus and Somerset House, riverside",
+    "reviewedOn": "2026-12-21"
   },
   "universities/waterloo": {
     "label": "University of Waterloo",
@@ -491,7 +542,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:University_of_Waterloo_Engineering_Building_3,_September_2009.jpg",
     "width": 1200,
-    "height": 900
+    "height": 900,
+    "reviewedOn": "2026-12-21"
   },
   "universities/mcgill": {
     "label": "McGill University",
@@ -504,33 +556,38 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:McGill_University_@_Montreal_(30297244532).jpg",
     "width": 1200,
-    "height": 800
+    "height": 800,
+    "reviewedOn": "2026-12-21"
   },
   "universities/tu-berlin": {
     "label": "Technical University of Berlin",
     "category": "universities",
     "slug": "tu-berlin",
     "src": "/images/universities/tu-berlin.jpg",
-    "title": "File:1895 technische hochschule charlottenburg.jpg",
-    "artist": "Unknown author Unknown author",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "commonsUrl": "https://commons.wikimedia.org/wiki/File:1895_technische_hochschule_charlottenburg.jpg",
-    "width": 1200,
-    "height": 759
+    "title": "File:Technische-Universitaet-Hauptgebaeude-Berlin-Charlottenburg-06-2017.jpg",
+    "artist": "Gunnar Klack",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Technische-Universitaet-Hauptgebaeude-Berlin-Charlottenburg-06-2017.jpg",
+    "width": 1280,
+    "height": 731,
+    "caption": "TU Berlin main building, Charlottenburg",
+    "reviewedOn": "2026-12-21"
   },
   "universities/unsw": {
     "label": "UNSW Sydney",
     "category": "universities",
     "slug": "unsw",
     "src": "/images/universities/unsw.jpg",
-    "title": "File:Anzac Corps Memorial at UNSW Kensington campus.jpg",
-    "artist": "José R. Ferrer Paris",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Anzac_Corps_Memorial_at_UNSW_Kensington_campus.jpg",
-    "width": 1200,
-    "height": 900
+    "title": "File:UNSW Main Walk.jpg",
+    "artist": "Jinbo Bu 布锦波",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:UNSW_Main_Walk.jpg",
+    "width": 1280,
+    "height": 960,
+    "caption": "UNSW Kensington main walkway and campus buildings",
+    "reviewedOn": "2026-12-21"
   },
   "universities/kth": {
     "label": "KTH Royal Institute of Technology",
@@ -543,7 +600,8 @@
     "licenseUrl": "",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:KTH_Borgg%C3%A5rden_22072006.jpg",
     "width": 1200,
-    "height": 900
+    "height": 900,
+    "reviewedOn": "2026-12-21"
   },
   "universities/sorbonne": {
     "label": "Sorbonne University",
@@ -556,7 +614,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Place_de_la_Sorbonne,_Paris_27_March_2017.jpg",
     "width": 1200,
-    "height": 800
+    "height": 800,
+    "reviewedOn": "2026-12-21"
   },
   "universities/kyoto": {
     "label": "Kyoto University",
@@ -569,7 +628,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Kyoto_university.jpg",
     "width": 1200,
-    "height": 826
+    "height": 826,
+    "reviewedOn": "2026-12-21"
   },
   "universities/trinity-dublin": {
     "label": "Trinity College Dublin",
@@ -582,7 +642,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Dublin_Trinity_College_Exterior_Parliament_Square_8.jpg",
     "width": 1200,
-    "height": 788
+    "height": 788,
+    "reviewedOn": "2026-12-21"
   },
   "destinations/ireland": {
     "label": "Ireland — Dublin",
@@ -595,20 +656,23 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Dubln_-_River_Liffey_with_Ha%27Penny_Bridge_in_distance.jpg",
     "width": 1200,
-    "height": 787
+    "height": 787,
+    "reviewedOn": "2026-12-21"
   },
   "universities/uiuc": {
     "label": "University of Illinois Urbana-Champaign",
     "category": "universities",
     "slug": "uiuc",
     "src": "/images/universities/uiuc.jpg",
-    "title": "File:Spring American Comeback Tour 2025 369.jpg",
-    "artist": "Gage Skidmore",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Spring_American_Comeback_Tour_2025_369.jpg",
-    "width": 1200,
-    "height": 800
+    "title": "File:Foellinger Auditorium University of Illinois at Urbana-Champaign from mid-quad.jpg",
+    "artist": "Beyond My Ken",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Foellinger_Auditorium_University_of_Illinois_at_Urbana-Champaign_from_mid-quad.jpg",
+    "width": 1280,
+    "height": 795,
+    "caption": "Foellinger Auditorium, Urbana-Champaign campus",
+    "reviewedOn": "2026-12-21"
   },
   "universities/ut-austin": {
     "label": "University of Texas at Austin",
@@ -621,20 +685,23 @@
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Main_Building_(University_of_Texas_at_Austin)_-_DSC08595.jpg",
     "width": 1200,
-    "height": 800
+    "height": 800,
+    "reviewedOn": "2026-12-21"
   },
   "universities/columbia": {
     "label": "Columbia University",
     "category": "universities",
     "slug": "columbia",
     "src": "/images/universities/columbia.jpg",
-    "title": "File:Butler Library.jpg",
-    "artist": "Aparajita.mehrotra",
+    "title": "File:Columbia University - Low Library.jpg",
+    "artist": "Bitterteayen",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Butler_Library.jpg",
-    "width": 1200,
-    "height": 786
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Columbia_University_-_Low_Library.jpg",
+    "width": 1280,
+    "height": 960,
+    "caption": "Low Memorial Library, Columbia University",
+    "reviewedOn": "2026-12-21"
   },
   "universities/ucl": {
     "label": "University College London",
@@ -647,7 +714,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Wilkins_Building_1,_UCL,_London_-_Diliff.jpg",
     "width": 1200,
-    "height": 791
+    "height": 791,
+    "reviewedOn": "2026-12-21"
   },
   "universities/edinburgh": {
     "label": "University of Edinburgh",
@@ -660,33 +728,38 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Old_College,_Edinburgh_University.jpg",
     "width": 1200,
-    "height": 773
+    "height": 773,
+    "reviewedOn": "2026-12-21"
   },
   "universities/alberta": {
     "label": "University of Alberta",
     "category": "universities",
     "slug": "alberta",
     "src": "/images/universities/alberta.jpg",
-    "title": "File:Pembina Hallm University of Alberta (1914).jpg",
-    "artist": "Unknown author Unknown author",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Pembina_Hallm_University_of_Alberta_(1914).jpg",
-    "width": 1200,
-    "height": 780
+    "title": "File:Exterior-Arts Building University of Alberta.jpg",
+    "artist": "Viola-Ness",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Exterior-Arts_Building_University_of_Alberta.jpg",
+    "width": 1280,
+    "height": 863,
+    "caption": "University of Alberta Arts Building exterior",
+    "reviewedOn": "2026-12-21"
   },
   "universities/udem": {
     "label": "Université de Montréal",
     "category": "universities",
     "slug": "udem",
     "src": "/images/universities/udem.jpg",
-    "title": "File:Université de Montréal Udem.jpg",
-    "artist": "Inna.dicko",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Universit%C3%A9_de_Montr%C3%A9al_Udem.jpg",
-    "width": 1200,
-    "height": 768
+    "title": "File:Université de Montréal, Pavillon Roger-Gaudry.JPG",
+    "artist": "Laurent Bélanger",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Universit%C3%A9_de_Montr%C3%A9al,_Pavillon_Roger-Gaudry.JPG",
+    "width": 1280,
+    "height": 560,
+    "caption": "Roger-Gaudry pavilion and Université de Montréal campus",
+    "reviewedOn": "2026-12-21"
   },
   "universities/kit": {
     "label": "Karlsruhe Institute of Technology",
@@ -699,7 +772,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Aulabau_KIT_20220820_162030.jpg",
     "width": 1200,
-    "height": 789
+    "height": 789,
+    "reviewedOn": "2026-12-21"
   },
   "universities/saarland": {
     "label": "Saarland University",
@@ -712,7 +786,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Campus,_Geb%C3%A4ude_B3.1.jpg",
     "width": 1200,
-    "height": 800
+    "height": 800,
+    "reviewedOn": "2026-12-21"
   },
   "universities/uzh": {
     "label": "University of Zurich",
@@ -725,46 +800,53 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_Switzerland-University-of-Zurich-Main-Building-02.jpg",
     "width": 1200,
-    "height": 800
+    "height": 800,
+    "reviewedOn": "2026-12-21"
   },
   "universities/basel": {
     "label": "University of Basel",
     "category": "universities",
     "slug": "basel",
     "src": "/images/universities/basel.jpg",
-    "title": "File:1956.Basel.jpg",
-    "artist": "Wici",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "commonsUrl": "https://commons.wikimedia.org/wiki/File:1956.Basel.jpg",
-    "width": 1200,
-    "height": 789
+    "title": "File:Uni Basel Kollegiengenhaus.jpg",
+    "artist": "-- Wladyslaw    Disk.",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Uni_Basel_Kollegiengenhaus.jpg",
+    "width": 1024,
+    "height": 768,
+    "caption": "Kollegienhaus, University of Basel",
+    "reviewedOn": "2026-12-21"
   },
   "universities/tue": {
     "label": "Eindhoven University of Technology",
     "category": "universities",
     "slug": "tue",
     "src": "/images/universities/tue.jpg",
-    "title": "File:FloodedFlux.jpg",
-    "artist": "A. C. Santacruz",
+    "title": "File:TU Eindhoven, Atlasgebouw.jpg",
+    "artist": "Alex P. Kok",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "commonsUrl": "https://commons.wikimedia.org/wiki/File:FloodedFlux.jpg",
-    "width": 1200,
-    "height": 797
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:TU_Eindhoven,_Atlasgebouw.jpg",
+    "width": 1280,
+    "height": 853,
+    "caption": "Atlas main building, Eindhoven University of Technology",
+    "reviewedOn": "2026-12-21"
   },
   "universities/polytechnique": {
     "label": "École Polytechnique (IP Paris)",
     "category": "universities",
     "slug": "polytechnique",
     "src": "/images/universities/polytechnique.jpg",
-    "title": "File:Ecole polytechnique former building entrance.jpg",
-    "artist": "NonOmnisMoriar",
+    "title": "File:Bâtiment École polytechnique.jpg",
+    "artist": "Jérémy Barande",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Ecole_polytechnique_former_building_entrance.jpg",
-    "width": 1200,
-    "height": 792
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:B%C3%A2timent_%C3%89cole_polytechnique.jpg",
+    "width": 1280,
+    "height": 853,
+    "caption": "École Polytechnique campus building, Palaiseau",
+    "reviewedOn": "2026-12-21"
   },
   "universities/utokyo": {
     "label": "University of Tokyo",
@@ -777,7 +859,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Yasuda_Auditorium_-_Tokyo_University_2.jpg",
     "width": 1200,
-    "height": 779
+    "height": 779,
+    "reviewedOn": "2026-12-21"
   },
   "universities/cmu": {
     "label": "Carnegie Mellon University",
@@ -790,7 +873,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Carnegie_Mellon_Hamerschlag_Hall_and_Scott_Hall.jpg",
     "width": 1200,
-    "height": 675
+    "height": 675,
+    "reviewedOn": "2026-12-21"
   },
   "universities/lmu-munich": {
     "label": "LMU Munich",
@@ -803,7 +887,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Edificio_principal_de_la_Universidad_Ludwig-Maximilian,_M%C3%BAnich,_Alemania,_2012-04-30,_DD_01.JPG",
     "width": 1200,
-    "height": 611
+    "height": 611,
+    "reviewedOn": "2026-12-21"
   },
   "universities/chalmers": {
     "label": "Chalmers University of Technology",
@@ -816,7 +901,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:Chalmers_Lindholmen_i_G%C3%B6teborg_01.JPG",
     "width": 1200,
-    "height": 803
+    "height": 803,
+    "reviewedOn": "2026-12-21"
   },
   "universities/uw": {
     "label": "University of Washington",
@@ -829,6 +915,217 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "commonsUrl": "https://commons.wikimedia.org/wiki/File:MK03244_University_of_Washington_Drumheller_Fountain.jpg",
     "width": 1200,
-    "height": 675
+    "height": 675,
+    "reviewedOn": "2026-12-21"
+  },
+  "universities/aalto": {
+    "label": "Aalto University",
+    "category": "universities",
+    "slug": "aalto",
+    "src": "/images/universities/aalto.jpg",
+    "title": "File:Otaniemi,Espoo, Aalto University.jpg",
+    "artist": "Ranerana",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Otaniemi,Espoo,_Aalto_University.jpg",
+    "width": 1280,
+    "height": 960,
+    "caption": "Otaniemi campus, Espoo",
+    "reviewedOn": "2026-12-21"
+  },
+  "universities/helsinki": {
+    "label": "University of Helsinki",
+    "category": "universities",
+    "slug": "helsinki",
+    "src": "/images/universities/helsinki.jpg",
+    "title": "File:Helsingin yliopiston päärakennus.jpg",
+    "artist": "Neofelis Nebulosa",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Helsingin_yliopiston_p%C3%A4%C3%A4rakennus.jpg",
+    "width": 1280,
+    "height": 960,
+    "caption": "University of Helsinki main building, Senate Square",
+    "reviewedOn": "2026-12-21"
+  },
+  "universities/kuleuven": {
+    "label": "KU Leuven",
+    "category": "universities",
+    "slug": "kuleuven",
+    "src": "/images/universities/kuleuven.jpg",
+    "title": "File:Leuven University Library, Leuven, Belgium.jpg",
+    "artist": "Theedi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Leuven_University_Library,_Leuven,_Belgium.jpg",
+    "width": 1280,
+    "height": 1109,
+    "caption": "KU Leuven University Library",
+    "reviewedOn": "2026-12-21"
+  },
+  "universities/ghent": {
+    "label": "Ghent University",
+    "category": "universities",
+    "slug": "ghent",
+    "src": "/images/universities/ghent.jpg",
+    "title": "File:Aula Gent.jpg",
+    "artist": "ElienSmits",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Aula_Gent.jpg",
+    "width": 1280,
+    "height": 960,
+    "caption": "Ghent University Aula Academica",
+    "reviewedOn": "2026-12-21"
+  },
+  "universities/polimi": {
+    "label": "Politecnico di Milano",
+    "category": "universities",
+    "slug": "polimi",
+    "src": "/images/universities/polimi.jpg",
+    "title": "File:PoliMi main building.jpg",
+    "artist": "Pasafr",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:PoliMi_main_building.jpg",
+    "width": 1280,
+    "height": 960,
+    "caption": "Leonardo campus main building",
+    "reviewedOn": "2026-12-21"
+  },
+  "universities/bologna": {
+    "label": "University of Bologna",
+    "category": "universities",
+    "slug": "bologna",
+    "src": "/images/universities/bologna.jpg",
+    "title": "File:University of Bologna - library.jpg",
+    "artist": "Vlach Pavel",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:University_of_Bologna_-_library.jpg",
+    "width": 1280,
+    "height": 853,
+    "caption": "University of Bologna library exterior",
+    "reviewedOn": "2026-12-21"
+  },
+  "universities/tuwien": {
+    "label": "TU Wien",
+    "category": "universities",
+    "slug": "tuwien",
+    "src": "/images/universities/tuwien.jpg",
+    "title": "File:Technische Universitaet Wien-DSC1103w.jpg",
+    "artist": "Peter Haas",
+    "license": "CC BY-SA 3.0 at",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Technische_Universitaet_Wien-DSC1103w.jpg",
+    "width": 1280,
+    "height": 1175,
+    "caption": "TU Wien main building, Karlsplatz",
+    "reviewedOn": "2026-12-21"
+  },
+  "universities/vienna": {
+    "label": "University of Vienna",
+    "category": "universities",
+    "slug": "vienna",
+    "src": "/images/universities/vienna.jpg",
+    "title": "File:Universität Wien, Hauptgebäude.jpg",
+    "artist": "Doronenko",
+    "license": "CC BY-SA 3.0 at",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Universit%C3%A4t_Wien,_Hauptgeb%C3%A4ude.jpg",
+    "width": 1280,
+    "height": 794,
+    "caption": "University of Vienna main building",
+    "reviewedOn": "2026-12-21"
+  },
+  "universities/harvard": {
+    "label": "Harvard University",
+    "category": "universities",
+    "slug": "harvard",
+    "src": "/images/universities/harvard.jpg",
+    "title": "File:Widener Library.jpg",
+    "artist": "(User: Wgreaves )",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Widener_Library.jpg",
+    "width": 1280,
+    "height": 855,
+    "caption": "Widener Library, Harvard Yard",
+    "reviewedOn": "2026-12-21"
+  },
+  "universities/bristol": {
+    "label": "University of Bristol",
+    "category": "universities",
+    "slug": "bristol",
+    "src": "/images/universities/bristol.jpg",
+    "title": "File:Wills building from Cabot Tower.JPG",
+    "artist": "Rodw",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Wills_building_from_Cabot_Tower.JPG",
+    "width": 1280,
+    "height": 853,
+    "caption": "Wills Memorial Building seen from Cabot Tower",
+    "reviewedOn": "2026-12-21"
+  },
+  "destinations/finland": {
+    "label": "Finland — Helsinki",
+    "category": "destinations",
+    "slug": "finland",
+    "src": "/images/destinations/finland.jpg",
+    "title": "File:Helsinki Cathedral.jpg",
+    "artist": "Varcos",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Helsinki_Cathedral.jpg",
+    "width": 1280,
+    "height": 1183,
+    "caption": "Helsinki Cathedral, Senate Square",
+    "reviewedOn": "2026-12-21"
+  },
+  "destinations/belgium": {
+    "label": "Belgium — Brussels",
+    "category": "destinations",
+    "slug": "belgium",
+    "src": "/images/destinations/belgium.jpg",
+    "title": "File:Grand-Place, Brussels - panorama, June 2018.jpg",
+    "artist": "Celuici",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Grand-Place,_Brussels_-_panorama,_June_2018.jpg",
+    "width": 1280,
+    "height": 728,
+    "caption": "Grand-Place, Brussels",
+    "reviewedOn": "2026-12-21"
+  },
+  "destinations/austria": {
+    "label": "Austria — Vienna",
+    "category": "destinations",
+    "slug": "austria",
+    "src": "/images/destinations/austria.jpg",
+    "title": "File:The Belvedere Palace, Vienna, Austria.jpg",
+    "artist": "Rosser1954",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:The_Belvedere_Palace,_Vienna,_Austria.jpg",
+    "width": 1280,
+    "height": 593,
+    "caption": "Upper Belvedere Palace and gardens, Vienna",
+    "reviewedOn": "2026-12-21"
+  },
+  "destinations/italy": {
+    "label": "Italy — Florence",
+    "category": "destinations",
+    "slug": "italy",
+    "src": "/images/destinations/italy.jpg",
+    "title": "File:Florence skyline.jpg",
+    "artist": "echiner1",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Florence_skyline.jpg",
+    "width": 1024,
+    "height": 683,
+    "caption": "Florence skyline, Cathedral of Santa Maria del Fiore",
+    "reviewedOn": "2026-12-21"
   }
 }

@@ -13,7 +13,7 @@ type CacheEntry<T> = {
 };
 
 const DEFAULT_TTL_MS = 60_000;
-const PUBLIC_CATALOGUE_TAG = "avenir-public-catalogue-v5";
+const PUBLIC_CATALOGUE_TAG = "avenir-public-catalogue-v6";
 const PERSISTENT_TTL_SECONDS = 180;
 
 function isPersistentCatalogueCacheEnabled(): boolean {

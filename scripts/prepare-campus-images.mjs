@@ -11,7 +11,7 @@ let totalBytes = 0;
 
 for (const group of groups) {
   const sourceDir = path.join(root, group);
-  const outputDir = path.join(root, "optimized-v1", group);
+  const outputDir = path.join(root, "optimized-v2", group);
   await mkdir(outputDir, { recursive: true });
   const filenames = (await readdir(sourceDir)).filter((name) => /\.jpg$/i.test(name));
   for (const filename of filenames) {

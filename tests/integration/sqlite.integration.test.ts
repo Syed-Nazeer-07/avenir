@@ -79,6 +79,8 @@ describe("SQLite runtime integration suite", () => {
 
     expect(countries).toHaveLength(16);
     expect(universities).toHaveLength(60);
+    expect(countries.every((country) => country.heroImage.startsWith("/images/destinations/"))).toBe(true);
+    expect(universities.every((university) => university.heroImage.startsWith("/images/universities/"))).toBe(true);
     expect(scholarships.length).toBeGreaterThanOrEqual(64);
     expect(paginated.total).toBeGreaterThanOrEqual(4);
     expect(paginated.items.length).toBeGreaterThanOrEqual(4);

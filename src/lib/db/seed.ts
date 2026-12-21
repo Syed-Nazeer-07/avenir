@@ -10,7 +10,7 @@ import { DEFAULT_EXCHANGE_RATES } from "@/lib/currency/converter";
 import { getDbClient, toNumber, type DbClient } from "@/lib/db/adapter";
 import { invalidateCatalogueCache } from "@/lib/db/cache";
 
-const CATALOGUE_VERSION = "2026.12.v4";
+const CATALOGUE_VERSION = "2026.12.v5";
 
 const globalSeed = globalThis as unknown as {
   __avenirSeededKeys?: Set<string>;
@@ -56,7 +56,22 @@ async function seedCatalogue(db: DbClient): Promise<void> {
   const existingCountriesCount = toNumber(state?.cnt, 0);
   const currentVersion = state?.version;
 
-  if (existingCountriesCount === 0 || currentVersion !== CATALOGUE_VERSION) {
+  // v4 already contains the expanded catalogue. Fill only missing media references
+  // rather than rewriting hundreds of admissions records or touching student data.
+  if (currentVersion === "2026.12.v4" && existingCountriesCount === VERIFIED_COUNTRIES.length) {
+    await db.transaction(async (tx) => {
+      await tx.execute(
+        "UPDATE countries SET hero_image = '/images/destinations/' || slug || '.jpg' WHERE hero_image = '' AND slug IN ('finland', 'belgium', 'austria', 'italy')",
+        [],
+      );
+      await tx.execute(
+        "UPDATE universities SET hero_image = '/images/universities/' || slug || '.jpg' WHERE hero_image = '' AND slug IN ('aalto', 'helsinki', 'kuleuven', 'ghent', 'polimi', 'bologna', 'tuwien', 'vienna', 'harvard', 'bristol')",
+        [],
+      );
+      await tx.execute("UPDATE schema_meta SET value = $1 WHERE key = 'catalogue_version'", [CATALOGUE_VERSION]);
+    });
+    invalidateCatalogueCache();
+  } else if (existingCountriesCount === 0 || currentVersion !== CATALOGUE_VERSION) {
     await db.transaction(async (tx) => {
       for (const c of VERIFIED_COUNTRIES) {
         await tx.execute(

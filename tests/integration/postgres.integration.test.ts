@@ -87,6 +87,7 @@ beforeAll(async () => {
   await pg.exec(readMigration("0004_seed_verified_data.sql"));
   await pg.exec(readMigration("0008_catalogue_accuracy_and_urls.sql"));
   await pg.exec(readMigration("0009_catalogue_global_expansion.sql"));
+  await pg.exec(readMigration("0010_catalogue_photo_coverage.sql"));
 
   await pg.exec(`
     GRANT USAGE ON SCHEMA public TO avenir_student;
@@ -133,6 +134,8 @@ describe("PostgreSQL runtime & RLS integration suite (PGlite)", () => {
 
     expect(countries).toHaveLength(16);
     expect(universities).toHaveLength(60);
+    expect(countries.every((country) => country.heroImage.startsWith("/images/destinations/"))).toBe(true);
+    expect(universities.every((university) => university.heroImage.startsWith("/images/universities/"))).toBe(true);
     expect(scholarships.length).toBeGreaterThanOrEqual(64);
     expect(paginated.total).toBeGreaterThan(30);
     expect(paginated.items).toHaveLength(15);

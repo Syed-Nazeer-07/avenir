@@ -85,20 +85,31 @@ describe("Verified international education catalogue integrity", () => {
     }
   });
 
-  it("verifies licensed hero images and explicitly partial records without photographs", () => {
+  it("requires a real licensed local photo for every destination and university", () => {
     const publicDir = path.join(process.cwd(), "public");
     const manifestEntries = new Set(
       Object.values(mediaManifest).map((entry) => entry.src),
     );
 
+    expect(Object.keys(mediaManifest)).toHaveLength(78);
+    expect(manifestEntries.size).toBe(78);
+    for (const entry of Object.values(mediaManifest)) {
+      expect(entry.commonsUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\//);
+      expect(entry.artist.trim()).not.toBe("");
+      expect(entry.license.trim()).not.toBe("");
+      expect(entry.width).toBeGreaterThanOrEqual(800);
+      expect(entry.height).toBeGreaterThanOrEqual(450);
+      const bytes = fs.readFileSync(path.join(publicDir, entry.src.replace(/^\//, "")));
+      expect(bytes.subarray(0, 3).toString("hex")).toBe("ffd8ff");
+    }
+    expect(mediaManifest["universities/basel"].title).toBe("File:Uni Basel Kollegiengenhaus.jpg");
+    expect(mediaManifest["universities/unsw"].title).toBe("File:UNSW Main Walk.jpg");
     for (const c of VERIFIED_COUNTRIES) {
-      if (!c.heroImage) { expect(c.verificationStatus).toBe("partial"); continue; }
       expect(manifestEntries.has(c.heroImage)).toBe(true);
       expect(fs.existsSync(path.join(publicDir, c.heroImage.replace(/^\//, "")))).toBe(true);
     }
 
     for (const u of VERIFIED_UNIVERSITIES) {
-      if (!u.heroImage) { expect(u.verificationStatus).toBe("partial"); continue; }
       expect(manifestEntries.has(u.heroImage)).toBe(true);
       expect(fs.existsSync(path.join(publicDir, u.heroImage.replace(/^\//, "")))).toBe(true);
     }

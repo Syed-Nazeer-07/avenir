@@ -53,4 +53,4 @@ yarn-error.log*
 next-env.d.ts
 
 # Build-generated responsive campus photography
-/public/images/optimized-v1/
+/public/images/optimized-v*/
