@@ -174,3 +174,18 @@ export function filterDiscoverPrograms(
     return deadlineBucket(ad) - deadlineBucket(bd) || (ad ?? "").localeCompare(bd ?? "") || tie(a, b);
   });
 }
+
+/** Only show a campus image on its first matching program in the current page.
+ * Courses remain independently sorted and filterable; a campus photo is not a course photo.
+ */
+export function firstCampusPhotoProgramIds(items: readonly DiscoverProgram[]): Set<string> {
+  const seen = new Set<string>();
+  const ids = new Set<string>();
+  for (const { university, program } of items) {
+    const source = university.heroImage?.trim();
+    if (!source || seen.has(source)) continue;
+    seen.add(source);
+    ids.add(program.id);
+  }
+  return ids;
+}

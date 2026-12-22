@@ -140,9 +140,9 @@ export function LandingShowcase({ featuredPrograms, countries, typeaheadItems, u
           <div className="grid gap-3 sm:grid-cols-2">
             {tools.map(({title, description, href, Icon}) => (
               <Link key={href} href={href} prefetch={false} className="landing-card group flex items-start gap-3 rounded-xl border border-hairline bg-white p-4">
-                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-forest-soft text-forest"><Icon size={19} aria-hidden="true" /></div>
+                <Icon className="mt-0.5 h-5 w-5 shrink-0 text-ink-secondary" strokeWidth={1.65} aria-hidden="true" />
                 <div className="min-w-0 flex-1">
-                  <h3 className="flex items-center justify-between gap-2 text-sm font-bold">{title}<ArrowUpRight size={15} className="shrink-0 text-forest" aria-hidden="true" /></h3>
+                  <h3 className="flex items-center justify-between gap-2 text-sm font-bold">{title}<ArrowUpRight size={15} className="shrink-0 text-ink-muted transition-colors group-hover:text-ink" aria-hidden="true" /></h3>
                   <p className="mt-1 text-[13px] leading-relaxed text-ink-secondary">{description}</p>
                 </div>
               </Link>

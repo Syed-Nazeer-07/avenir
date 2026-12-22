@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { clusterLocations, MAP_TARGET_SIZE } from "./map-targets";
 import type { ExploreMapPoint } from "@/components/explore/InteractiveUniversityMap";
 
 const REGIONS = [
@@ -50,7 +51,27 @@ export function GeographicFallbackView({
 }) {
   const svgRef = useRef<SVGSVGElement>(null);
   const [view, setView] = useState({ x: 0, y: 0, w: 960, h: 460 });
+  const [svgWidth, setSvgWidth] = useState(960);
+  const [choiceIds, setChoiceIds] = useState<string[]>([]);
+  const activeChoices = points.filter((pt) => choiceIds.includes(pt.university.id));
+  const scale = Math.max(0.01, svgWidth / view.w);
+  const visibleLocations = points.flatMap((pt) => {
+    const x = projectX(pt.university.longitude);
+    const y = projectY(pt.university.latitude);
+    if (x < view.x || y < view.y || x > view.x + view.w || y > view.y + view.h) return [];
+    return [{ x: x * scale, y: y * scale, item: pt }];
+  });
+  const clusters = clusterLocations(visibleLocations);
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const update = () => setSvgWidth(svg.getBoundingClientRect().width || 960);
+    const observer = new ResizeObserver(update);
+    observer.observe(svg);
+    return () => observer.disconnect();
+  }, []);
   const zoomAt = useCallback((scale: number, px: number, py: number) => {
+    setChoiceIds([]);
     setView(prev => {
       const w = Math.max(160, Math.min(960, prev.w * scale));
       const h = w * 460 / 960;
@@ -82,14 +103,14 @@ export function GeographicFallbackView({
         <div className="flex gap-1">
           <button type="button" aria-label="Zoom in" onClick={() => zoomAt(0.8, 0.5, 0.5)} className="h-8 w-8 rounded-md border border-hairline bg-white text-lg font-bold text-ink hover:bg-forest-soft">+</button>
           <button type="button" aria-label="Zoom out" onClick={() => zoomAt(1.25, 0.5, 0.5)} className="h-8 w-8 rounded-md border border-hairline bg-white text-lg font-bold text-ink hover:bg-forest-soft">−</button>
-          <button type="button" onClick={() => setView({ x: 0, y: 0, w: 960, h: 460 })} className="h-8 rounded-md border border-hairline bg-white px-2 font-semibold text-ink hover:bg-forest-soft">Reset map</button>
+          <button type="button" onClick={() => { setChoiceIds([]); setView({ x: 0, y: 0, w: 960, h: 460 }); }} className="h-8 rounded-md border border-hairline bg-white px-2 font-semibold text-ink hover:bg-forest-soft">Reset map</button>
         </div>
       </div>
 
       <svg
         ref={svgRef}
         viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
-        role="img"
+        role="group"
         aria-label="Global coordinate map of verified universities"
         className="w-full aspect-[960/460] overscroll-contain rounded-md border border-[#DDD8DF] bg-[#FFFFFF]"
       >
@@ -163,45 +184,74 @@ export function GeographicFallbackView({
           );
         })}
 
-        {/* University pins */}
-        {points.map((pt) => {
-          const cx = projectX(pt.university.longitude);
-          const cy = projectY(pt.university.latitude);
-          const isSelected = pt.university.id === selectedUniversityId;
+        {/* 44px targets with accessible selectors for overlapping locations. */}
+        {clusters.map(({ x, y, items }) => {
+          const cx = x / scale;
+          const cy = y / scale;
+          const count = items.length;
+          const isSelected = items.some((pt) => pt.university.id === selectedUniversityId);
+          const label = count === 1
+            ? `Select ${items[0].university.name} in ${items[0].university.city}`
+            : `Choose from ${count} nearby universities`;
+          const choose = () => {
+            if (count === 1) {
+              setChoiceIds([]);
+              onSelectUniversity(items[0].university.id);
+            } else {
+              setChoiceIds(items.map((pt) => pt.university.id));
+            }
+          };
           return (
             <g
-              key={pt.university.id}
+              key={items.map((pt) => pt.university.id).join("-")}
               className="cursor-pointer"
-              onClick={() => onSelectUniversity(pt.university.id)}
+              data-map-target={count > 1 ? "cluster" : "university"}
+              onClick={choose}
               tabIndex={0}
               role="button"
-              aria-label={`Select ${pt.university.name} in ${pt.university.city}`}
+              aria-label={label}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
-                  onSelectUniversity(pt.university.id);
+                  choose();
                 }
               }}
             >
-              {isSelected ? (
-                <circle cx={cx} cy={cy} r={11} fill="#A94C68" fillOpacity="0.35" />
-              ) : null}
+              <title>{label}</title>
+              <circle cx={cx} cy={cy} r={MAP_TARGET_SIZE / (2 * scale)} fill="transparent" pointerEvents="all" />
               <circle
                 cx={cx}
                 cy={cy}
-                r={isSelected ? 6.5 : 4.8}
-                fill={isSelected ? "#8A263F" : "#221C25"}
+                r={(count > 1 ? 16 : 10) / scale}
+                fill={isSelected ? "#8A263F" : "#28242B"}
                 stroke="#FFFFFF"
-                strokeWidth="1.5"
-              >
-                <title>
-                  {`${pt.university.name} (${pt.university.city}) — ${pt.matchingProgramsCount} matching programs`}
-                </title>
-              </circle>
+                strokeWidth={2}
+                vectorEffect="non-scaling-stroke"
+                pointerEvents="none"
+              />
+              {count > 1 ? (
+                <text x={cx} y={cy} dy=".35em" textAnchor="middle" fontSize={12 / scale} fontWeight="700" fill="white" pointerEvents="none">{count}</text>
+              ) : null}
             </g>
           );
         })}
       </svg>
+      {activeChoices.length > 0 ? (
+        <div className="avenir-map-options rounded-md border border-hairline bg-white p-3" role="group" aria-label="Choose a nearby university">
+          <div className="flex items-center justify-between gap-2">
+            <strong>Choose a university ({activeChoices.length})</strong>
+            <button type="button" onClick={() => setChoiceIds([])} className="min-h-9 px-3 text-xs font-semibold text-ink-muted hover:underline">Close</button>
+          </div>
+          <div className="avenir-map-option-list">
+            {activeChoices.map((pt) => (
+              <button key={pt.university.id} type="button" className="avenir-map-option" onClick={() => { setChoiceIds([]); onSelectUniversity(pt.university.id); }}>
+                <span>{pt.university.name}</span>
+                <small>{pt.university.city} · {pt.matchingProgramsCount} programs</small>
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

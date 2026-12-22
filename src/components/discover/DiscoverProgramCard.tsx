@@ -14,6 +14,7 @@ import { renderProgramTuition, type DiscoverProgram } from "./discover-types";
 export function DiscoverProgramCard({
   item,
   priorityImage,
+  showCampusPhoto,
   displayCurrency,
   rates,
   isShortlisted,
@@ -24,6 +25,7 @@ export function DiscoverProgramCard({
 }: {
   item: DiscoverProgram;
   priorityImage: boolean;
+  showCampusPhoto: boolean;
   displayCurrency: "ORIGINAL" | CurrencyCode;
   rates: Record<CurrencyCode, ExchangeRateSnapshot>;
   isShortlisted: boolean;
@@ -37,41 +39,49 @@ export function DiscoverProgramCard({
   const tuition = renderProgramTuition(item, displayCurrency, rates);
 
   return (
-    <Card interactive className="overflow-hidden flex flex-col">
-      <div className="relative h-40 w-full bg-[#F0EDF1]">
-        <CampusImage
-          src={university.heroImage}
-          alt={university.name}
-          fill
-          priority={priorityImage}
-          sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 400px"
-          className="object-cover"
-        />
-        <div className="absolute top-3 left-3 flex items-center gap-1.5">
-          <VerificationBadge status={program.verificationStatus} />
-        </div>
-        <div className="absolute bottom-2.5 right-2.5 rounded bg-[#1B1720]/75 px-2 py-0.5 text-[10px] font-medium capitalize text-[#F6F5F7]">
-          {program.studyFormat} · {program.durationMonths}m
-        </div>
-      </div>
-
-      <div className="flex flex-1 flex-col justify-between p-4 space-y-3">
-        <div className="space-y-2">
-          <div>
-            <Link
-              href={`/universities/${university.slug}`} prefetch={false}
-              className="text-xs font-semibold text-forest hover:underline"
-            >
-              {university.name} · {country.name}
-            </Link>
-            <Link
-              href={`/programs/${program.slug}`} prefetch={false}
-              className="mt-1 block text-base font-bold leading-snug text-[#1B1720] hover:text-[#8A263F]"
-            >
-              {program.name}
-            </Link>
+    <Card interactive className="flex flex-col overflow-hidden" data-testid="discover-program-card">
+      <div className="flex flex-1 flex-col justify-between gap-4 p-4 sm:p-5">
+        <div className="space-y-3">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0 flex-1">
+              <Link
+                href={`/universities/${university.slug}`} prefetch={false}
+                className="block text-xs font-semibold leading-relaxed text-ink-secondary hover:underline"
+              >
+                {university.name} · {country.name}
+              </Link>
+              <Link
+                href={`/programs/${program.slug}`} prefetch={false}
+                className="mt-1.5 block text-[17px] font-bold leading-snug tracking-tight text-ink hover:underline"
+              >
+                {program.name}
+              </Link>
+            </div>
+            {showCampusPhoto ? (
+              <Link
+                href={`/universities/${university.slug}`}
+                prefetch={false}
+                className="relative h-16 w-20 shrink-0 overflow-hidden rounded-md border border-hairline"
+                aria-label={`View ${university.name} campus profile`}
+                data-campus-photo={university.heroImage}
+              >
+                <CampusImage
+                  src={university.heroImage}
+                  alt={`${university.name} campus`}
+                  fill
+                  priority={priorityImage}
+                  sizes="80px"
+                  className="object-cover"
+                />
+              </Link>
+            ) : null}
           </div>
-
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <VerificationBadge status={program.verificationStatus} />
+            <span className="text-[11px] font-medium capitalize text-ink-muted">
+              {program.studyFormat} · {program.durationMonths} months
+            </span>
+          </div>
           <p className="text-[13px] text-[#3E3843] line-clamp-1">
             {program.subject} · {program.specialization}
           </p>

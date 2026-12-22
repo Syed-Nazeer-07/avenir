@@ -59,3 +59,9 @@ jobs:
 
       - name: Production Next.js build
         run: npm run build
+
+      - name: Install Chromium for interaction regression tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Verify map selection and non-repeating catalogue photos
+        run: npx playwright test tests/e2e/catalogue-interactions.spec.ts

@@ -25,6 +25,7 @@ import {
   buildDiscoverSearchParams,
   DEFAULT_DISCOVER_FILTERS,
   filterDiscoverPrograms,
+  firstCampusPhotoProgramIds,
   type DiscoverProgram,
   type DiscoverFilterState,
 } from "@/components/discover/discover-types";
@@ -80,6 +81,7 @@ export function DiscoverWorkbench({
   const totalPages = Math.max(1, Math.ceil(totalMatches / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
   const items = matching.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+  const campusPhotoIds = firstCampusPhotoProgramIds(items);
 
   const [displayCurrency, setDisplayCurrency] = useState<"ORIGINAL" | CurrencyCode>("ORIGINAL");
   const [viewMode, setViewMode] = useState<"cards" | "table">("cards");
@@ -492,6 +494,7 @@ export function DiscoverWorkbench({
                   <DiscoverProgramCard
                     key={item.program.id}
                     item={item}
+                    showCampusPhoto={campusPhotoIds.has(item.program.id)}
                     priorityImage={idx < 2}
                     displayCurrency={displayCurrency}
                     rates={rates}

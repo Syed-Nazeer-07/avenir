@@ -226,7 +226,7 @@ export function ExploreWorkbench({
         <div className="space-y-1.5">
           <h2 className="font-serif text-3xl sm:text-4xl text-[#1B1720]">Explore universities</h2>
           <p className="text-sm text-[#47414C] max-w-2xl">
-            Find universities around the world. Scroll over the map to zoom, or use the grid and table views.
+            Select a university or a numbered group of nearby campuses. Scroll over the map to zoom.
           </p>
         </div>
 
@@ -405,7 +405,8 @@ export function ExploreWorkbench({
                     key={bundle.university.id}
                     type="button"
                     onClick={() => setSelectedUniId(bundle.university.id)}
-                    className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                    aria-pressed={active}
+                    className={`min-h-9 rounded-md px-3 py-2 text-xs font-medium transition-colors ${
                       active
                         ? "bg-[#8A263F] text-[#F6F5F7]"
                         : "border border-[#DDD8DF] bg-[#FFFFFF] text-[#3E3843] hover:border-[#8A263F]"

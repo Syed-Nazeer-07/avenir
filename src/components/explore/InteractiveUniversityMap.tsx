@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import L from "leaflet";
+import { clusterLocations, MAP_TARGET_SIZE } from "./map-targets";
 import "leaflet/dist/leaflet.css";
 import type { UniversityRecord } from "@/types/domain";
 
@@ -117,39 +118,116 @@ export default function InteractiveUniversityMap({
     const group = layerGroupRef.current;
     if (!map || !group) return;
 
-    group.clearLayers();
+    function drawMarkers() {
+      // Screen-space grouping keeps hit targets separate at every zoom level.
+      if (!map || !group) return;
+      group.clearLayers();
+      const clusters = clusterLocations(points.map((item) => {
+        const projected = map.latLngToContainerPoint([item.university.latitude, item.university.longitude]);
+        return { x: projected.x, y: projected.y, item };
+      }));
 
-    for (const pt of points) {
-      const { university, countryName, matchingProgramsCount, lowestTuitionLabel } = pt;
-      const isSelected = university.id === selectedUniversityId;
+      for (const cluster of clusters) {
+        const items = cluster.items;
+        const count = items.length;
+        const first = items[0];
+        const isSelected = items.some((pt) => pt.university.id === selectedUniversityId);
+        const position = count === 1
+          ? L.latLng(first.university.latitude, first.university.longitude)
+          : map.containerPointToLatLng([cluster.x, cluster.y]);
+        const label = count === 1 ? `Select ${first.university.name}` : `Choose from ${count} nearby universities`;
+        const icon = L.divIcon({
+          className: "avenir-map-pin",
+          html: `<span class="avenir-map-dot${isSelected ? " is-selected" : ""}${count > 1 ? " is-cluster" : ""}">${count > 1 ? count : ""}</span>`,
+          iconSize: [MAP_TARGET_SIZE, MAP_TARGET_SIZE],
+          iconAnchor: [MAP_TARGET_SIZE / 2, MAP_TARGET_SIZE / 2],
+        });
 
-      const icon = L.divIcon({
-        className: "avenir-map-pin",
-        html: `<div style="width:${isSelected ? 18 : 13}px;height:${isSelected ? 18 : 13}px;border-radius:9999px;background:${isSelected ? "#8A263F" : "#221C25"};border:2.5px solid #FFFFFF;box-shadow:0 2px 6px rgba(24,24,24,0.35);"></div>`,
-        iconSize: [isSelected ? 18 : 13, isSelected ? 18 : 13],
-        iconAnchor: [isSelected ? 9 : 6, isSelected ? 9 : 6],
-      });
+        const marker = L.marker(position, {
+          icon,
+          title: label,
+          alt: label,
+          keyboard: true,
+          zIndexOffset: isSelected ? 100 : 0,
+        });
 
-      const marker = L.marker([university.latitude, university.longitude], {
-        icon,
-        title: university.name,
-        alt: `${university.name}, ${university.city}`,
-      });
+        const tooltip = document.createElement("div");
+        if (count === 1) {
+          const name = document.createElement("strong");
+          name.textContent = first.university.shortName + " · " + first.countryName;
+          const details = document.createElement("div");
+          details.textContent = `${first.matchingProgramsCount} matching · ${first.lowestTuitionLabel}`;
+          tooltip.append(name, details);
+        } else {
+          tooltip.textContent = `${count} nearby universities — select to view`;
+        }
+        marker.bindTooltip(tooltip, { direction: "top", offset: [0, -18] });
 
-      marker.bindTooltip(
-        `<div style="font-family:sans-serif;font-size:12px;line-height:1.35">
-          <strong>${university.shortName}</strong> · ${countryName}<br/>
-          <span>${matchingProgramsCount} matching · ${lowestTuitionLabel}</span>
-        </div>`,
-        { direction: "top", offset: [0, -8] },
-      );
+        marker.on("click", () => {
+          if (count === 1) {
+            map.closePopup();
+            onSelectUniversityRef.current(first.university.id);
+            return;
+          }
 
-      marker.on("click", () => {
-        onSelectUniversityRef.current(university.id);
-      });
-
-      marker.addTo(group);
+          const list = document.createElement("div");
+          list.className = "avenir-map-options";
+          const heading = document.createElement("strong");
+          heading.textContent = `Choose a university (${count})`;
+          list.append(heading);
+          const scrollList = document.createElement("div");
+          scrollList.className = "avenir-map-option-list";
+          for (const pt of [...items].sort((a, b) => a.university.name.localeCompare(b.university.name))) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "avenir-map-option";
+            const name = document.createElement("span");
+            name.textContent = pt.university.name;
+            const detail = document.createElement("small");
+            detail.textContent = `${pt.university.city} · ${pt.matchingProgramsCount} programs`;
+            button.append(name, detail);
+            button.addEventListener("click", () => {
+              map.closePopup();
+              onSelectUniversityRef.current(pt.university.id);
+            });
+            scrollList.append(button);
+          }
+          list.append(scrollList);
+          if (map.getZoom() < map.getMaxZoom()) {
+            const zoom = document.createElement("button");
+            zoom.type = "button";
+            zoom.className = "avenir-map-zoom-option";
+            zoom.textContent = "Zoom in";
+            zoom.addEventListener("click", () => {
+              map.closePopup();
+              map.setView(position, Math.min(map.getZoom() + 2, map.getMaxZoom()));
+            });
+            list.append(zoom);
+          }
+          L.DomEvent.disableClickPropagation(list);
+          L.DomEvent.disableScrollPropagation(list);
+          L.popup({ maxWidth: 300, minWidth: 210, closeButton: true })
+            .setLatLng(position)
+            .setContent(list)
+            .openOn(map);
+          scrollList.querySelector("button")?.focus({ preventScroll: true });
+        });
+        marker.addTo(group);
+        const element = marker.getElement();
+        element?.setAttribute("aria-label", label);
+        element?.setAttribute("data-map-target", count > 1 ? "cluster" : "university");
+        element?.addEventListener("keydown", (event) => {
+          if (event.key === " ") {
+            event.preventDefault();
+            marker.fire("click");
+          }
+        });
+      }
     }
+
+    map.closePopup();
+    drawMarkers();
+    map.on("zoomend", drawMarkers);
 
     if (selectedUniversityId) {
       const selected = points.find((p) => p.university.id === selectedUniversityId);
@@ -159,6 +237,7 @@ export default function InteractiveUniversityMap({
         });
       }
     }
+    return () => { map.off("zoomend", drawMarkers); };
   }, [points, selectedUniversityId]);
 
   return (
