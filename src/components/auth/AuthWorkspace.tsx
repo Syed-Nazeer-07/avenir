@@ -125,7 +125,7 @@ export function AuthWorkspace({
           </Link>
           <Link
             href="/discover"
-            className="text-xs font-medium text-[#47414C] hover:text-[#8A263F] transition-colors"
+            className="text-xs font-medium text-ink-secondary hover:text-accent transition-colors"
           >
             Browse universities
           </Link>
@@ -133,14 +133,14 @@ export function AuthWorkspace({
 
         <main className="mx-auto w-full max-w-[430px] py-8 lg:py-10">
           <div className="mb-6">
-            <h1 className="font-serif text-[2.2rem] sm:text-4xl leading-[1.1] tracking-[-0.02em] text-[#1B1720]">
+            <h1 className="font-serif text-[2.2rem] sm:text-4xl leading-[1.1] tracking-[-0.02em] text-ink">
               {mode === "signin"
                 ? "Welcome back."
                 : mode === "register"
                   ? "Create your Avenir account."
                   : "Reset your password."}
             </h1>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#47414C]">
+            <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
               {mode === "signin"
                 ? "Sign in to continue planning your international education."
                 : mode === "register"
@@ -153,7 +153,7 @@ export function AuthWorkspace({
             <div
               role="tablist"
               aria-label="Authentication mode"
-              className="mb-6 grid grid-cols-2 rounded-md border border-[#DDD8DF] bg-[#F0EDF1]/70 p-1"
+              className="mb-6 grid grid-cols-2 rounded-md border border-hairline bg-subtle/70 p-1"
             >
               <button
                 type="button"
@@ -166,8 +166,8 @@ export function AuthWorkspace({
                 }}
                 className={`rounded-md py-2.5 text-sm font-semibold transition-colors ${
                   mode === "signin"
-                    ? "bg-[#FFFFFF] text-[#1B1720] shadow-xs"
-                    : "text-[#47414C] hover:text-[#1B1720]"
+                    ? "bg-white text-ink shadow-xs"
+                    : "text-ink-secondary hover:text-ink"
                 }`}
               >
                 Sign in
@@ -183,8 +183,8 @@ export function AuthWorkspace({
                 }}
                 className={`rounded-md py-2.5 text-sm font-semibold transition-colors ${
                   mode === "register"
-                    ? "bg-[#FFFFFF] text-[#1B1720] shadow-xs"
-                    : "text-[#47414C] hover:text-[#1B1720]"
+                    ? "bg-white text-ink shadow-xs"
+                    : "text-ink-secondary hover:text-ink"
                 }`}
               >
                 Create account
@@ -212,10 +212,10 @@ export function AuthWorkspace({
               </div>
               {devResetUrl ? (
                 <div className="pt-1 border-t border-[#C3DFD0]">
-                  <p className="font-medium text-[#8A263F]">Local development reset link:</p>
+                  <p className="font-medium text-accent">Local development reset link:</p>
                   <Link
                     href={devResetUrl}
-                    className="mt-1 inline-flex items-center gap-1 underline font-mono text-[11px] break-all text-[#8A263F]"
+                    className="mt-1 inline-flex items-center gap-1 underline font-mono text-[11px] break-all text-accent"
                   >
                     {devResetUrl}
                   </Link>
@@ -226,7 +226,7 @@ export function AuthWorkspace({
 
           {googleOAuthEnabled && mode !== "reset" ? (
             <div className="mb-5">
-              <a href={`/api/auth/google?next=${encodeURIComponent(nextPath || "/dashboard")}`} className="inline-flex h-12 w-full items-center justify-center gap-3 rounded-lg border border-hairline-strong bg-white text-sm font-bold text-ink transition-colors hover:bg-canvas hover:border-forest">
+              <a href={`/api/auth/google?next=${encodeURIComponent(nextPath || "/dashboard")}`} className="inline-flex h-12 w-full items-center justify-center gap-3 rounded-lg border border-hairline-strong bg-white text-sm font-bold text-ink transition-colors hover:bg-canvas hover:border-accent">
                 <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
                   <path fill="#4285F4" d="M43.61 24.46c0-1.36-.12-2.67-.35-3.92H24v7.42h11c-.47 2.54-1.9 4.69-4.06 6.15v5h6.56c3.84-3.54 6.11-8.76 6.11-14.65z"/>
                   <path fill="#34A853" d="M24 44c5.4 0 9.93-1.79 13.24-4.86l-6.56-5c-1.82 1.22-4.14 1.94-6.68 1.94-5.22 0-9.64-3.52-11.22-8.25H6v5.17C9.29 39.52 16.1 44 24 44z"/>
@@ -284,7 +284,7 @@ export function AuthWorkspace({
                         setMode("reset");
                         setError(null);
                       }}
-                      className="text-xs text-[#47414C] hover:text-[#8A263F] underline-offset-2 hover:underline"
+                      className="text-xs text-ink-secondary hover:text-accent underline-offset-2 hover:underline"
                     >
                       Forgot password?
                     </button>
@@ -320,7 +320,7 @@ export function AuthWorkspace({
                   setError(null);
                   setInfoMessage(null);
                 }}
-                className="w-full py-2 text-center text-xs font-medium text-[#47414C] hover:text-[#1B1720]"
+                className="w-full py-2 text-center text-xs font-medium text-ink-secondary hover:text-ink"
               >
                 Return to sign in
               </button>
@@ -330,11 +330,11 @@ export function AuthWorkspace({
 
 
           {showDemoLogin && demoCredentials ? (
-            <div className="mt-8 rounded-lg border border-[#DDD8DF] bg-[#FFFFFF] p-4">
+            <div className="mt-8 rounded-lg border border-hairline bg-white p-4">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-xs font-semibold text-[#1B1720]">Evaluation account</p>
-                  <p className="mt-0.5 text-xs text-[#47414C]">
+                  <p className="text-xs font-semibold text-ink">Evaluation account</p>
+                  <p className="mt-0.5 text-xs text-ink-secondary">
                     Explore pre-seeded shortlist, applications, and budget scenarios.
                   </p>
                 </div>
@@ -347,20 +347,20 @@ export function AuthWorkspace({
           ) : null}
         </main>
 
-        <footer className="flex flex-wrap items-center justify-between gap-4 text-xs text-[#56505A]">
+        <footer className="flex flex-wrap items-center justify-between gap-4 text-xs text-ink-muted">
           <span>Avenir — A world beyond borders.</span>
           <div className="flex items-center gap-4">
-            <Link href="/discover" className="hover:text-[#1B1720]">
+            <Link href="/discover" className="hover:text-ink">
               Universities
             </Link>
-            <Link href="/scholarships" className="hover:text-[#1B1720]">
+            <Link href="/scholarships" className="hover:text-ink">
               Scholarships
             </Link>
           </div>
         </footer>
       </div>
 
-      <aside className="relative m-3 hidden min-h-[calc(100dvh-24px)] overflow-hidden rounded-[24px] bg-[#2C1B23] lg:block lg:col-span-6">
+      <aside className="relative m-3 hidden min-h-[calc(100dvh-24px)] overflow-hidden rounded-[24px] bg-brand lg:block lg:col-span-6">
         <figure className="absolute inset-0 overflow-hidden">
           <Image
             src="/images/universities/sydney.jpg"
@@ -372,7 +372,7 @@ export function AuthWorkspace({
             sizes="(min-width: 1024px) 85vw, 1px"
             className="object-cover object-[52%_52%]"
           />
-          <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(20,13,18,0.98)_0%,rgba(20,13,18,0.83)_20%,rgba(20,13,18,0.30)_50%,transparent_75%)]" aria-hidden="true" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(19,23,28,0.98)_0%,rgba(19,23,28,0.83)_20%,rgba(19,23,28,0.30)_50%,transparent_75%)]" aria-hidden="true" />
           <figcaption className="absolute inset-x-0 bottom-0 px-7 pb-7 text-white xl:px-10 xl:pb-9">
             <h2 className="editorial-heading max-w-lg text-4xl font-bold leading-[1.06] xl:text-5xl">Your next chapter starts here.</h2>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/90">Discover university opportunities and organize your applications with confidence.</p>

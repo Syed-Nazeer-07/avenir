@@ -54,15 +54,15 @@ export function CatalogPreviewSection({
   }, [previewCatalog, programFilterDegree, programFilterSubject]);
 
   return (
-    <section className="border-b border-[#E2E2DF] bg-[#F7F7F5]">
+    <section className="border-b border-hairline bg-workspace">
       <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#515151]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-secondary">
                 Academic Catalogue ({programCount} Programs)
               </p>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl text-[#191919]">
+              <h2 className="mt-2 font-serif text-3xl sm:text-4xl text-ink">
                 Find a program that fits
               </h2>
             </div>
@@ -70,7 +70,7 @@ export function CatalogPreviewSection({
             <div
               role="group"
               aria-label="Filter directory preview by degree level"
-              className="inline-flex flex-wrap items-center gap-1 rounded-md border border-[#E2E2DF] bg-[#FFFFFF] p-1"
+              className="inline-flex flex-wrap items-center gap-1 rounded-md border border-hairline bg-white p-1"
             >
               {[
                 { id: "master", label: "Master's" },
@@ -88,8 +88,8 @@ export function CatalogPreviewSection({
                   className={cn(
                     "rounded px-3 py-1.5 text-xs font-medium transition-colors",
                     programFilterDegree === opt.id
-                      ? "bg-[#242424] text-[#F7F7F5]"
-                      : "text-[#494949] hover:text-[#191919]",
+                      ? "bg-brand text-workspace"
+                      : "text-ink-secondary hover:text-ink",
                   )}
                 >
                   {opt.label}
@@ -107,8 +107,8 @@ export function CatalogPreviewSection({
                 className={cn(
                   "rounded-md border px-3 py-1.5 text-xs font-medium transition-colors",
                   programFilterSubject === subject
-                    ? "border-[#242424] bg-[#242424] text-[#F7F7F5]"
-                    : "border-[#E2E2DF] bg-[#FFFFFF] text-[#494949] hover:border-[#CDCDCA]",
+                    ? "border-brand bg-brand text-workspace"
+                    : "border-hairline bg-white text-ink-secondary hover:border-hairline-strong",
                 )}
               >
                 {subject === "all" ? "All disciplines" : subject}
@@ -120,7 +120,7 @@ export function CatalogPreviewSection({
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[780px] text-left text-sm">
-              <thead className="border-b border-[#E2E2DF] bg-[#F0F0EE]/70 text-[11px] font-semibold uppercase tracking-wider text-[#494949]">
+              <thead className="border-b border-hairline bg-subtle/70 text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">
                 <tr>
                   <th className="px-4 py-3">University &amp; Program</th>
                   <th className="px-4 py-3">Format</th>
@@ -129,7 +129,7 @@ export function CatalogPreviewSection({
                   <th className="px-4 py-3">Verification</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E2DF]">
+              <tbody className="divide-y divide-hairline">
                 {previewPrograms.map((program) => {
                   const deadline = computeDeadlineState(
                     program.applicationDeadline,
@@ -139,16 +139,16 @@ export function CatalogPreviewSection({
                   return (
                     <tr
                       key={program.id}
-                      className="hover:bg-[#F7F7F5]/70 transition-colors"
+                      className="hover:bg-workspace/70 transition-colors"
                     >
                       <td className="px-4 py-3.5">
                         <Link
                           href={`/programs/${program.slug}`}
-                          className="font-medium text-[#191919] hover:text-[#242424]"
+                          className="font-medium text-ink hover:text-brand"
                         >
                           {program.name}
                         </Link>
-                        <p className="mt-0.5 text-xs text-[#626262]">
+                        <p className="mt-0.5 text-xs text-ink-muted">
                           <Link
                             href={`/universities/${program.universitySlug}`}
                             className="hover:underline"
@@ -158,15 +158,15 @@ export function CatalogPreviewSection({
                           · {program.city}, {program.countryName}
                         </p>
                       </td>
-                      <td className="px-4 py-3.5 text-xs text-[#494949] capitalize">
+                      <td className="px-4 py-3.5 text-xs text-ink-secondary capitalize">
                         {program.studyFormat} · {program.durationMonths} mo
                       </td>
-                      <td className="px-4 py-3.5 font-medium text-[#191919] tabular-nums">
+                      <td className="px-4 py-3.5 font-medium text-ink tabular-nums">
                         {program.tuitionAnnualAmount === null
                           ? "Variable"
                           : formatMoney(program.tuitionAnnualAmount, program.currency)}
                       </td>
-                      <td className="px-4 py-3.5 text-xs text-[#494949] tabular-nums">
+                      <td className="px-4 py-3.5 text-xs text-ink-secondary tabular-nums">
                         {deadline.urgency === "passed"
                           ? "Cycle closed · verify next cycle"
                           : deadline.label}
@@ -180,13 +180,13 @@ export function CatalogPreviewSection({
               </tbody>
             </table>
           </div>
-          <div className="flex items-center justify-between border-t border-[#E2E2DF] bg-[#F7F7F5] px-4 py-3 text-xs">
-            <span className="text-[#626262]">
+          <div className="flex items-center justify-between border-t border-hairline bg-workspace px-4 py-3 text-xs">
+            <span className="text-ink-muted">
               Showing {previewPrograms.length} curated rows from the {programCount}-program verified database.
             </span>
             <Link
               href="/discover"
-              className="inline-flex items-center gap-1 font-semibold text-[#242424] hover:underline"
+              className="inline-flex items-center gap-1 font-semibold text-brand hover:underline"
             >
               Open full filter workbench
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

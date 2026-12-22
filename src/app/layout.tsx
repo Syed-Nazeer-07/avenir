@@ -40,7 +40,7 @@ export default function RootLayout({
       lang="en"
       className={`${jakarta.variable} ${newsreader.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-canvas text-[#1B1720] flex flex-col selection:bg-[#8A263F] selection:text-[#F6F5F7]">
+      <body className="min-h-full bg-canvas text-ink flex flex-col selection:bg-brand selection:text-workspace">
         {children}
       </body>
     </html>

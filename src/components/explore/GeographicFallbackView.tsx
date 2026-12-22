@@ -94,16 +94,16 @@ export function GeographicFallbackView({
     <div
       data-zoom={(960 / view.w).toFixed(2)}
       data-testid="svg-explore-fallback"
-      className="rounded-lg border border-[#DDD8DF] bg-[#F6F5F7] p-4 space-y-3"
+      className="rounded-lg border border-hairline bg-workspace p-4 space-y-3"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#47414C]">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-secondary">
         <span>
           {points.length} university locations · Scroll to zoom
         </span>
         <div className="flex gap-1">
-          <button type="button" aria-label="Zoom in" onClick={() => zoomAt(0.8, 0.5, 0.5)} className="h-8 w-8 rounded-md border border-hairline bg-white text-lg font-bold text-ink hover:bg-forest-soft">+</button>
-          <button type="button" aria-label="Zoom out" onClick={() => zoomAt(1.25, 0.5, 0.5)} className="h-8 w-8 rounded-md border border-hairline bg-white text-lg font-bold text-ink hover:bg-forest-soft">−</button>
-          <button type="button" onClick={() => { setChoiceIds([]); setView({ x: 0, y: 0, w: 960, h: 460 }); }} className="h-8 rounded-md border border-hairline bg-white px-2 font-semibold text-ink hover:bg-forest-soft">Reset map</button>
+          <button type="button" aria-label="Zoom in" onClick={() => zoomAt(0.8, 0.5, 0.5)} className="h-8 w-8 rounded-md border border-hairline bg-white text-lg font-bold text-ink hover:bg-subtle">+</button>
+          <button type="button" aria-label="Zoom out" onClick={() => zoomAt(1.25, 0.5, 0.5)} className="h-8 w-8 rounded-md border border-hairline bg-white text-lg font-bold text-ink hover:bg-subtle">−</button>
+          <button type="button" onClick={() => { setChoiceIds([]); setView({ x: 0, y: 0, w: 960, h: 460 }); }} className="h-8 rounded-md border border-hairline bg-white px-2 font-semibold text-ink hover:bg-subtle">Reset map</button>
         </div>
       </div>
 
@@ -112,7 +112,7 @@ export function GeographicFallbackView({
         viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
         role="group"
         aria-label="Global coordinate map of verified universities"
-        className="w-full aspect-[960/460] overscroll-contain rounded-md border border-[#DDD8DF] bg-[#FFFFFF]"
+        className="w-full aspect-[960/460] overscroll-contain rounded-md border border-hairline bg-white"
       >
         {/* Equator & meridian graticule */}
         {[-120, -60, 0, 60, 120].map((lon) => (
@@ -122,7 +122,7 @@ export function GeographicFallbackView({
             x2={projectX(lon)}
             y1={0}
             y2={460}
-            stroke="#F0EDF1"
+            stroke="#EEF1F3"
             strokeWidth="1"
           />
         ))}
@@ -133,7 +133,7 @@ export function GeographicFallbackView({
             x2={960}
             y1={projectY(lat)}
             y2={projectY(lat)}
-            stroke={lat === 0 ? "#DDD8DF" : "#F0EDF1"}
+            stroke={lat === 0 ? "#DCE0E4" : "#EEF1F3"}
             strokeWidth="1"
           />
         ))}
@@ -144,8 +144,8 @@ export function GeographicFallbackView({
             <path
               key={idx}
               d={d}
-              fill="#EAE4E8"
-              stroke="#D9D0D9"
+              fill="#E1E5E8"
+              stroke="#C9D0D6"
               strokeWidth="1"
               strokeLinejoin="round"
             />
@@ -166,14 +166,14 @@ export function GeographicFallbackView({
                 width={w}
                 height={h}
                 rx={8}
-                fill="#F6F5F7"
+                fill="#F6F7F8"
                 fillOpacity="0.65"
-                stroke="#DDD8DF"
+                stroke="#DCE0E4"
               />
               <text
                 x={x + 10}
                 y={y + 18}
-                fill="#684657"
+                fill="#424B54"
                 fontSize="11"
                 fontWeight="600"
                 letterSpacing="0.06em"
@@ -223,7 +223,7 @@ export function GeographicFallbackView({
                 cx={cx}
                 cy={cy}
                 r={(count > 1 ? 16 : 10) / scale}
-                fill={isSelected ? "#8A263F" : "#28242B"}
+                fill={isSelected ? "#9C4226" : "#252A31"}
                 stroke="#FFFFFF"
                 strokeWidth={2}
                 vectorEffect="non-scaling-stroke"

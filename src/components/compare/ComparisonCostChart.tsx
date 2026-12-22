@@ -21,7 +21,7 @@ export default function ComparisonCostChart({
 
   if (data.length === 0) {
     return (
-      <div className="h-56 flex items-center justify-center text-xs text-[#56505A]">
+      <div className="h-56 flex items-center justify-center text-xs text-ink-muted">
         No cost data available for chart comparison.
       </div>
     );
@@ -49,22 +49,22 @@ export default function ComparisonCostChart({
     >
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-4">
-          <span className="inline-flex items-center gap-1.5 text-[#1B1720] font-medium">
-            <span className="h-2.5 w-2.5 rounded-xs bg-[#8A263F]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 text-ink font-medium">
+            <span className="h-2.5 w-2.5 rounded-xs bg-brand" aria-hidden="true" />
             Tuition ({currency})
           </span>
-          <span className="inline-flex items-center gap-1.5 text-[#1B1720] font-medium">
-            <span className="h-2.5 w-2.5 rounded-xs bg-[#A94C68]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 text-ink font-medium">
+            <span className="h-2.5 w-2.5 rounded-xs bg-accent-series" aria-hidden="true" />
             Est. Living ({currency})
           </span>
         </div>
         {hoveredIdx !== null && data[hoveredIdx] ? (
-          <span className="font-mono text-[11px] text-[#47414C]">
+          <span className="font-mono text-[11px] text-ink-secondary">
             {data[hoveredIdx].label}: Tuition {formatMoney(data[hoveredIdx].Tuition, currency)} ·
             Living {formatMoney(data[hoveredIdx]["Est. Living"], currency)}
           </span>
         ) : (
-          <span className="text-[11px] text-[#56505A]">Hover a bar group for exact values</span>
+          <span className="text-[11px] text-ink-muted">Hover a bar group for exact values</span>
         )}
       </div>
 
@@ -84,14 +84,14 @@ export default function ComparisonCostChart({
                 x2={width - pad.right}
                 y1={y}
                 y2={y}
-                stroke="#DDD8DF"
+                stroke="#DCE0E4"
                 strokeDasharray={ratio === 0 ? undefined : "3 3"}
               />
               <text
                 x={pad.left - 8}
                 y={y + 4}
                 textAnchor="end"
-                fill="#56505A"
+                fill="#616A73"
                 fontSize="10.5"
                 fontFamily="monospace"
               >
@@ -124,7 +124,7 @@ export default function ComparisonCostChart({
                 width={barW}
                 height={Math.max(2, tuitionH)}
                 rx={3}
-                fill={isHovered ? "#6C1E32" : "#8A263F"}
+                fill={isHovered ? "#15191E" : "#252A31"}
               >
                 <title>
                   {`${point.label} — Tuition: ${formatMoney(point.Tuition, currency)}`}
@@ -136,7 +136,7 @@ export default function ComparisonCostChart({
                 width={barW}
                 height={Math.max(2, livingH)}
                 rx={3}
-                fill={isHovered ? "#605765" : "#A94C68"}
+                fill={isHovered ? "#763822" : "#A75435"}
               >
                 <title>
                   {`${point.label} — Est. Living: ${formatMoney(point["Est. Living"], currency)}`}
@@ -146,7 +146,7 @@ export default function ComparisonCostChart({
                 x={cx}
                 y={pad.top + plotH + 18}
                 textAnchor="middle"
-                fill="#1B1720"
+                fill="#191D22"
                 fontSize="11"
                 fontWeight={isHovered ? "600" : "500"}
               >
@@ -156,7 +156,7 @@ export default function ComparisonCostChart({
                 x={cx}
                 y={pad.top + plotH + 34}
                 textAnchor="middle"
-                fill="#56505A"
+                fill="#616A73"
                 fontSize="10"
                 fontFamily="monospace"
               >

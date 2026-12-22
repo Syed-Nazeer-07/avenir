@@ -245,7 +245,7 @@ export default function InteractiveUniversityMap({
       ref={containerRef}
       data-testid="leaflet-explore-map"
       aria-label="Interactive university world map"
-      className="h-[460px] w-full rounded-xl border border-[#DDD8DF] bg-[#F0EDF1] z-0 overscroll-contain"
+      className="h-[460px] w-full rounded-xl border border-hairline bg-subtle z-0 overscroll-contain"
     />
   );
 }

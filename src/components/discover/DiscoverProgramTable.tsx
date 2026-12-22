@@ -31,7 +31,7 @@ export function DiscoverProgramTable({
     <Card className="overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[820px] text-left text-xs sm:text-sm">
-          <thead className="border-b border-[#DDD8DF] bg-[#F0EDF1]/70 text-xs font-medium text-[#3E3843]">
+          <thead className="border-b border-hairline bg-subtle/70 text-xs font-medium text-ink-secondary">
             <tr>
               <th className="px-4 py-3">Program &amp; University</th>
               <th className="px-4 py-3">Format</th>
@@ -41,7 +41,7 @@ export function DiscoverProgramTable({
               <th className="px-4 py-3 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#DDD8DF]">
+          <tbody className="divide-y divide-hairline">
             {items.map((item) => {
               const { program, university, country } = item;
               const deadline = computeDeadlineState(
@@ -53,34 +53,34 @@ export function DiscoverProgramTable({
               const isCompared = compareIds.includes(program.id);
 
               return (
-                <tr key={program.id} className="hover:bg-[#F6F5F7]/75">
+                <tr key={program.id} className="hover:bg-workspace/75">
                   <td className="px-4 py-3">
                     <Link
                       href={`/programs/${program.slug}`} prefetch={false}
-                      className="font-semibold text-[#1B1720] hover:text-[#8A263F]"
+                      className="font-semibold text-ink hover:text-accent"
                     >
                       {program.name}
                     </Link>
-                    <p className="text-xs text-[#56505A]">
+                    <p className="text-xs text-ink-muted">
                       <Link href={`/universities/${university.slug}`} prefetch={false} className="hover:underline">
                         {university.shortName}
                       </Link>{" "}
                       · {university.city}, {country.name}
                     </p>
                   </td>
-                  <td className="px-4 py-3 text-xs capitalize text-[#3E3843]">
+                  <td className="px-4 py-3 text-xs capitalize text-ink-secondary">
                     {program.degreeLevel} · {program.studyFormat} ({program.durationMonths}m)
                   </td>
-                  <td className="px-4 py-3 font-mono font-medium text-[#1B1720] tabular-nums">
+                  <td className="px-4 py-3 font-mono font-medium text-ink tabular-nums">
                     {tuition.primary}
                   </td>
-                  <td className="px-4 py-3 text-xs text-[#3E3843]">
+                  <td className="px-4 py-3 text-xs text-ink-secondary">
                     {program.ieltsMin ? `IELTS ${program.ieltsMin}` : "Check"}{" "}
-                    <span className="text-[#56505A] capitalize">
+                    <span className="text-ink-muted capitalize">
                       · {program.grePolicy.replaceAll("_", " ")}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-xs tabular-nums text-[#3E3843]">
+                  <td className="px-4 py-3 text-xs tabular-nums text-ink-secondary">
                     {deadline.urgency === "passed" ? "Cycle closed · verify next" : deadline.label}
                   </td>
                   <td className="px-4 py-3">
@@ -98,7 +98,7 @@ export function DiscoverProgramTable({
                         type="button"
                         size="sm"
                         variant="outline"
-                        className={isCompared ? "bg-[#F5E6EB] border-[#8A263F] text-[#8A263F]" : ""}
+                        className={isCompared ? "bg-subtle border-accent text-accent" : ""}
                         onClick={() => onToggleCompare(program.id)}
                       >
                         {isCompared ? "Added" : "Compare"}

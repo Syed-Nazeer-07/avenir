@@ -82,20 +82,20 @@ export function DiscoverProgramCard({
               {program.studyFormat} · {program.durationMonths} months
             </span>
           </div>
-          <p className="text-[13px] text-[#3E3843] line-clamp-1">
+          <p className="text-[13px] text-ink-secondary line-clamp-1">
             {program.subject} · {program.specialization}
           </p>
 
-          <div className="grid grid-cols-2 gap-3 border-y border-[#DDD8DF] py-3 text-xs">
+          <div className="grid grid-cols-2 gap-3 border-y border-hairline py-3 text-xs">
             <div>
-              <span className="block text-xs text-[#47414C]">Annual tuition</span>
-              <span className="font-semibold text-[#1B1720] tabular-nums">{tuition.primary}</span>
-              <span className="block text-[11px] text-[#47414C] truncate">
+              <span className="block text-xs text-ink-secondary">Annual tuition</span>
+              <span className="font-semibold text-ink tabular-nums">{tuition.primary}</span>
+              <span className="block text-[11px] text-ink-secondary truncate">
                 {tuition.secondary}
               </span>
             </div>
             <div>
-              <span className="block text-xs text-[#47414C]">Next deadline</span>
+              <span className="block text-xs text-ink-secondary">Next deadline</span>
               <span
                 className={`font-semibold tabular-nums ${
                   deadline.urgency === "urgent"
@@ -103,19 +103,19 @@ export function DiscoverProgramCard({
                     : deadline.urgency === "upcoming"
                       ? "text-[#7E5514]"
                       : deadline.urgency === "passed"
-                        ? "text-[#56505A]"
-                        : "text-[#1B1720]"
+                        ? "text-ink-muted"
+                        : "text-ink"
                 }`}
               >
                 {deadline.urgency === "passed" ? "Cycle closed · verify next" : deadline.label}
               </span>
-              <span className="block text-[11px] text-[#47414C] truncate">
+              <span className="block text-[11px] text-ink-secondary truncate">
                 {program.intakeTerms[0] ?? "See portal"}
               </span>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#3E3843]">
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-ink-secondary">
             <Badge tone="neutral" className="capitalize">
               {program.degreeLevel}
             </Badge>
@@ -160,7 +160,7 @@ export function DiscoverProgramCard({
               type="button"
               size="sm"
               variant={isCompared ? "outline" : "ghost"}
-              className={isCompared ? "border-[#8A263F] text-[#8A263F] bg-[#F5E6EB]" : ""}
+              className={isCompared ? "border-accent text-accent bg-subtle" : ""}
               onClick={() => onToggleCompare(program.id)}
             >
               <GitCompare className="h-3.5 w-3.5" aria-hidden="true" />
@@ -170,7 +170,7 @@ export function DiscoverProgramCard({
 
           <Link
             href={`/programs/${program.slug}`} prefetch={false}
-            className="inline-flex items-center gap-1 text-xs font-medium text-[#8A263F] hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
           >
             Program details
             <ArrowRight className="h-3 w-3" aria-hidden="true" />

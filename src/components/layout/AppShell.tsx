@@ -151,25 +151,25 @@ export function AppShell({
 
   const sidebarContent = (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-5">
+      <div className="flex h-16 shrink-0 items-center justify-between border-b border-hairline px-5">
         <Link href="/" aria-label="Avenir home">
-          <AvenirLogo tone="light" size="md" />
+          <AvenirLogo size="md" />
         </Link>
         <button
           type="button"
           aria-label="Close sidebar"
           onClick={() => setMobileNavOpen(false)}
-          className="lg:hidden rounded p-1 text-white hover:bg-white/10"
+          className="lg:hidden rounded-lg p-2 text-ink-secondary hover:bg-subtle"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
 
-      <div className="shrink-0 border-b border-white/10 px-3 py-3">
-        <div className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/10 p-3">
+      <div className="shrink-0 border-b border-hairline px-4 py-3">
+        <div className="flex items-center gap-3 px-1 py-1">
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-white">{user.fullName}</p>
-            <p className="truncate text-xs text-[#D3C9D5]">{user.email}</p>
+            <p className="truncate text-sm font-bold text-ink">{user.fullName}</p>
+            <p className="truncate text-xs text-ink-muted">{user.email}</p>
           </div>
           <Button
             type="button"
@@ -179,7 +179,7 @@ export function AppShell({
             title="Sign out"
             loading={loggingOut}
             onClick={handleSignOut}
-            className="h-10 w-10 shrink-0 !border-white/10 !px-0 !text-white hover:!bg-white/15 hover:!text-white"
+            className="h-10 w-10 shrink-0 !px-0 !text-ink-secondary hover:!bg-subtle hover:!text-ink"
           >
             {!loggingOut && <LogOut className="h-[18px] w-[18px]" aria-hidden="true" />}
           </Button>
@@ -189,7 +189,7 @@ export function AppShell({
       <nav aria-label="Workspace navigation" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 space-y-5">
         {groups.map((group) => (
           <div key={group.label}>
-            <p className="px-3 pb-2 text-xs font-semibold text-[#C3BAC6]">
+            <p className="px-3 pb-2 text-[11px] font-semibold tracking-wide text-ink-muted">
               {group.label}
             </p>
             <div className="space-y-0.5">
@@ -208,14 +208,14 @@ export function AppShell({
                     onClick={() => setMobileNavOpen(false)}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-semibold transition-colors",
+                      "relative flex min-h-10 items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-semibold transition-colors",
                       active
-                        ? "bg-[#8A263F] text-white font-bold"
-                        : "text-[#E8E2E9] hover:bg-white/10 hover:text-white",
+                        ? "bg-brand text-white font-bold"
+                        : "text-ink-secondary hover:bg-subtle hover:text-ink",
                     )}
                   >
                     <Icon
-                      className={cn("h-4 w-4 shrink-0", active ? "text-white" : "text-[#C3BAC6]")}
+                      className={cn("h-[17px] w-[17px] shrink-0", active ? "text-white" : "text-ink-secondary")}
                       aria-hidden="true"
                     />
                     <span className="truncate">{item.label}</span>
@@ -230,9 +230,9 @@ export function AppShell({
   );
 
   return (
-    <div className="min-h-screen bg-[#F6F5F7] flex">
+    <div className="min-h-screen bg-workspace flex">
       {/* Desktop Rail */}
-      <aside className="hidden lg:block w-60 shrink-0 border-r border-[#221C25] bg-[#221C25] sticky top-0 h-dvh overflow-hidden">
+      <aside data-testid="workspace-sidebar" className="hidden lg:block w-[248px] shrink-0 border-r border-hairline bg-white sticky top-0 h-dvh overflow-hidden">
         {sidebarContent}
       </aside>
 
@@ -240,11 +240,11 @@ export function AppShell({
       {mobileNavOpen ? (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-[#1B1720]/40"
+            className="fixed inset-0 bg-ink/40"
             onClick={() => setMobileNavOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative z-10 w-64 max-w-[82vw] bg-[#221C25] h-full border-r border-[#221C25] overflow-hidden">
+          <aside data-testid="workspace-mobile-sidebar" className="relative z-10 w-64 max-w-[85vw] bg-white h-full border-r border-hairline overflow-hidden">
             {sidebarContent}
           </aside>
         </div>
@@ -252,23 +252,23 @@ export function AppShell({
 
       {/* Main Content Canvas */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 border-b border-[#DDD8DF] bg-[#FFFFFF] ">
+        <header className="sticky top-0 z-30 border-b border-hairline bg-white ">
           <div className="mx-auto flex min-h-16 max-w-[1600px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2.5 sm:flex-nowrap sm:px-6 lg:px-8">
             <div className="flex items-center gap-3 min-w-0">
               <button
                 type="button"
                 aria-label="Open workspace navigation"
                 onClick={() => setMobileNavOpen(true)}
-                className="lg:hidden rounded-md p-2 text-[#1B1720] hover:bg-[#F0EDF1]"
+                className="lg:hidden rounded-md p-2 text-ink hover:bg-subtle"
               >
                 <Menu className="h-5 w-5" />
               </button>
               <div className="min-w-0">
-                <h1 className="text-base sm:text-xl font-bold tracking-tight text-[#1B1720] truncate">
+                <h1 className="text-base sm:text-xl font-bold tracking-tight text-ink truncate">
                   {title}
                 </h1>
                 {subtitle ? (
-                  <p className="hidden sm:block text-xs text-[#56505A] truncate">{subtitle}</p>
+                  <p className="hidden sm:block text-xs text-ink-muted truncate">{subtitle}</p>
                 ) : null}
               </div>
             </div>
@@ -276,7 +276,7 @@ export function AppShell({
             <div className="flex max-w-full flex-wrap items-center gap-2 sm:shrink-0 sm:flex-nowrap">
               <form onSubmit={handleQuickSearch} className="hidden xl:flex items-center relative">
                 <Search
-                  className="h-3.5 w-3.5 text-[#56505A] absolute left-3 pointer-events-none"
+                  className="h-3.5 w-3.5 text-ink-muted absolute left-3 pointer-events-none"
                   aria-hidden="true"
                 />
                 <input
@@ -286,7 +286,7 @@ export function AppShell({
                   placeholder="Search directory (press /)"
                   value={quickQuery}
                   onChange={(e) => setQuickQuery(e.target.value)}
-                  className="h-10 w-56 xl:w-64 rounded-md border border-[#DDD8DF] bg-[#FFFFFF] pl-8 pr-3 text-xs text-[#1B1720] placeholder:text-[#56505A] focus:border-[#8A263F]"
+                  className="h-10 w-56 xl:w-64 rounded-md border border-hairline bg-white pl-8 pr-3 text-xs text-ink placeholder:text-ink-muted focus:border-accent"
                 />
               </form>
               {actions}

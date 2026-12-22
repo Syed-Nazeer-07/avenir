@@ -207,23 +207,23 @@ export function ApplicationsWorkspace({
   return (
     <div className="space-y-6">
       {/* Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DDD8DF] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-hairline pb-5">
         <div>
-          <h2 className="font-serif text-3xl text-[#1B1720]">Application Tracker</h2>
-          <p className="text-sm text-[#47414C]">
+          <h2 className="font-serif text-3xl text-ink">Application Tracker</h2>
+          <p className="text-sm text-ink-secondary">
             Track stages, deadlines, application fees, documents, and checklists across all submissions.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="inline-flex rounded-md border border-[#DDD8DF] bg-[#FFFFFF] p-1">
+          <div className="inline-flex rounded-md border border-hairline bg-white p-1">
             <button
               type="button"
               onClick={() => setViewMode("list")}
               className={`inline-flex items-center gap-1.5 rounded px-3 py-1 text-xs font-medium transition-colors ${
                 viewMode === "list"
-                  ? "bg-[#8A263F] text-[#F6F5F7]"
-                  : "text-[#47414C] hover:text-[#1B1720]"
+                  ? "bg-brand text-workspace"
+                  : "text-ink-secondary hover:text-ink"
               }`}
             >
               <List className="h-3.5 w-3.5" aria-hidden="true" />
@@ -234,8 +234,8 @@ export function ApplicationsWorkspace({
               onClick={() => setViewMode("kanban")}
               className={`inline-flex items-center gap-1.5 rounded px-3 py-1 text-xs font-medium transition-colors ${
                 viewMode === "kanban"
-                  ? "bg-[#8A263F] text-[#F6F5F7]"
-                  : "text-[#47414C] hover:text-[#1B1720]"
+                  ? "bg-brand text-workspace"
+                  : "text-ink-secondary hover:text-ink"
               }`}
             >
               <Kanban className="h-3.5 w-3.5" aria-hidden="true" />
@@ -314,14 +314,14 @@ export function ApplicationsWorkspace({
       {/* Stage Summary Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <Card className="p-3.5">
-          <p className="text-[11px] font-medium text-[#56505A]">Total tracked</p>
-          <p className="mt-1 font-mono text-xl font-semibold text-[#1B1720] tabular-nums">
+          <p className="text-[11px] font-medium text-ink-muted">Total tracked</p>
+          <p className="mt-1 font-mono text-xl font-semibold text-ink tabular-nums">
             {applications.length}
           </p>
         </Card>
         <Card className="p-3.5">
-          <p className="text-[11px] font-medium text-[#56505A]">Considering / Preparing</p>
-          <p className="mt-1 font-mono text-xl font-semibold text-[#684657] tabular-nums">
+          <p className="text-[11px] font-medium text-ink-muted">Considering / Preparing</p>
+          <p className="mt-1 font-mono text-xl font-semibold text-ink-secondary tabular-nums">
             {
               applications.filter(
                 (a) => a.stage === "considering" || a.stage === "preparing" || a.stage === "ready_to_apply",
@@ -330,8 +330,8 @@ export function ApplicationsWorkspace({
           </p>
         </Card>
         <Card className="p-3.5">
-          <p className="text-[11px] font-medium text-[#56505A]">Submitted / Under review</p>
-          <p className="mt-1 font-mono text-xl font-semibold text-[#8A263F] tabular-nums">
+          <p className="text-[11px] font-medium text-ink-muted">Submitted / Under review</p>
+          <p className="mt-1 font-mono text-xl font-semibold text-accent tabular-nums">
             {
               applications.filter(
                 (a) => a.stage === "submitted" || a.stage === "under_review" || a.stage === "interview",
@@ -340,7 +340,7 @@ export function ApplicationsWorkspace({
           </p>
         </Card>
         <Card className="p-3.5">
-          <p className="text-[11px] font-medium text-[#56505A]">Offers / Enrolled</p>
+          <p className="text-[11px] font-medium text-ink-muted">Offers / Enrolled</p>
           <p className="mt-1 font-mono text-xl font-semibold text-[#1D5C43] tabular-nums">
             {
               applications.filter(
@@ -380,36 +380,36 @@ export function ApplicationsWorkspace({
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                   <div className="space-y-1.5 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-semibold text-[#684657]">
+                      <span className="text-xs font-semibold text-ink-secondary">
                         {university.name} · {country.name}
                       </span>
                       <Badge tone="neutral">{app.targetIntake}</Badge>
                       {app.applicationFeePaid ? <Badge tone="verified">Fee paid</Badge> : null}
                     </div>
-                    <h3 className="text-base sm:text-lg font-semibold text-[#1B1720]">
+                    <h3 className="text-base sm:text-lg font-semibold text-ink">
                       <button
                         type="button"
                         onClick={() => setSelectedAppId(app.id)}
-                        className="text-left hover:text-[#8A263F]"
+                        className="text-left hover:text-accent"
                       >
                         {program.name}
                       </button>
                     </h3>
-                    <div className="flex flex-wrap items-center gap-4 text-xs text-[#47414C]">
+                    <div className="flex flex-wrap items-center gap-4 text-xs text-ink-secondary">
                       <span>
                         Deadline:{" "}
-                        <strong className="font-mono text-[#1B1720]">
+                        <strong className="font-mono text-ink">
                           {deadline.formattedDate} ({deadline.label})
                         </strong>
                       </span>
                       <span>
                         Tasks:{" "}
-                        <strong className="font-mono text-[#1B1720]">
+                        <strong className="font-mono text-ink">
                           {completedTasks}/{app.tasks.length}
                         </strong>
                       </span>
                       <span>
-                        Documents: <strong className="font-mono text-[#1B1720]">{linkedDocs}</strong>
+                        Documents: <strong className="font-mono text-ink">{linkedDocs}</strong>
                       </span>
                     </div>
                   </div>
@@ -445,7 +445,7 @@ export function ApplicationsWorkspace({
                       size="sm"
                       aria-label={`Delete application for ${program.name}`}
                       onClick={() => deleteApp(app.id)}
-                      className="text-[#56505A] hover:text-[#9E342D]"
+                      className="text-ink-muted hover:text-[#9E342D]"
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>
@@ -465,11 +465,11 @@ export function ApplicationsWorkspace({
                 <div
                   key={col.value}
                   data-stage={col.value}
-                  className="w-72 shrink-0 rounded-lg border border-[#DDD8DF] bg-[#FFFFFF] flex flex-col"
+                  className="w-72 shrink-0 rounded-lg border border-hairline bg-white flex flex-col"
                 >
-                  <div className="flex items-center justify-between border-b border-[#DDD8DF] bg-[#F6F5F7] px-3.5 py-2.5 rounded-t-lg">
-                    <span className="text-xs font-semibold text-[#1B1720]">{col.label}</span>
-                    <span className="font-mono text-[11px] text-[#56505A]">{colApps.length}</span>
+                  <div className="flex items-center justify-between border-b border-hairline bg-workspace px-3.5 py-2.5 rounded-t-lg">
+                    <span className="text-xs font-semibold text-ink">{col.label}</span>
+                    <span className="font-mono text-[11px] text-ink-muted">{colApps.length}</span>
                   </div>
 
                   <div className="p-2.5 space-y-2.5 min-h-[160px]">
@@ -486,22 +486,22 @@ export function ApplicationsWorkspace({
                       return (
                         <div
                           key={app.id}
-                          className="rounded-md border border-[#DDD8DF] bg-[#F6F5F7] p-3 space-y-2"
+                          className="rounded-md border border-hairline bg-workspace p-3 space-y-2"
                         >
                           <div>
-                            <p className="text-[11px] font-semibold text-[#684657]">
+                            <p className="text-[11px] font-semibold text-ink-secondary">
                               {university.shortName}
                             </p>
                             <button
                               type="button"
                               onClick={() => setSelectedAppId(app.id)}
-                              className="text-left text-xs font-semibold text-[#1B1720] hover:text-[#8A263F]"
+                              className="text-left text-xs font-semibold text-ink hover:text-accent"
                             >
                               {program.name}
                             </button>
                           </div>
 
-                          <div className="flex items-center justify-between text-[11px] text-[#56505A]">
+                          <div className="flex items-center justify-between text-[11px] text-ink-muted">
                             <span className="font-mono">{deadline.formattedDate}</span>
                             <span className="font-mono">
                               {doneTasks}/{app.tasks.length} tasks
@@ -514,7 +514,7 @@ export function ApplicationsWorkspace({
                             onChange={(e) =>
                               patchApp(app.id, { stage: e.target.value as ApplicationStage })
                             }
-                            className="h-7 w-full rounded border border-[#DDD8DF] bg-[#FFFFFF] px-2 text-[11px] text-[#1B1720]"
+                            className="h-7 w-full rounded border border-hairline bg-white px-2 text-[11px] text-ink"
                           >
                             {APPLICATION_STAGES.map((st) => (
                               <option key={st.value} value={st.value}>
@@ -570,14 +570,14 @@ export function ApplicationsWorkspace({
                   }
                 />
                 <div className="flex flex-col justify-end">
-                  <label className="flex h-10 items-center gap-2 rounded-md border border-[#DDD8DF] px-3 text-xs font-medium text-[#1B1720]">
+                  <label className="flex h-10 items-center gap-2 rounded-md border border-hairline px-3 text-xs font-medium text-ink">
                     <input
                       type="checkbox"
                       checked={selectedApp.applicationFeePaid}
                       onChange={(e) =>
                         patchApp(selectedApp.id, { applicationFeePaid: e.target.checked })
                       }
-                      className="h-4 w-4 accent-[#8A263F]"
+                      className="h-4 w-4 accent-accent"
                     />
                     Fee paid (
                     {selectedApp.applicationFeeAmount !== null && selectedApp.applicationFeeCurrency
@@ -604,12 +604,12 @@ export function ApplicationsWorkspace({
               />
 
               {/* Checklist Tasks */}
-              <div className="space-y-3 border-t border-[#DDD8DF] pt-4">
+              <div className="space-y-3 border-t border-hairline pt-4">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-sm font-bold text-[#1B1720]">Checklist Tasks</h4>
+                  <h4 className="text-sm font-bold text-ink">Checklist Tasks</h4>
                   <Link
                     href="/documents"
-                    className="text-xs font-medium text-[#8A263F] hover:underline"
+                    className="text-xs font-medium text-accent hover:underline"
                   >
                     Attach documents in Vault →
                   </Link>
@@ -619,7 +619,7 @@ export function ApplicationsWorkspace({
                   {selectedApp.tasks.map((t) => (
                     <div
                       key={t.id}
-                      className="flex items-center justify-between gap-3 rounded-md border border-[#DDD8DF] bg-[#F6F5F7] px-3 py-2"
+                      className="flex items-center justify-between gap-3 rounded-md border border-hairline bg-workspace px-3 py-2"
                     >
                       <button
                         type="button"
@@ -627,13 +627,13 @@ export function ApplicationsWorkspace({
                         className="flex items-center gap-2.5 text-left text-xs flex-1 min-w-0"
                       >
                         {t.completed ? (
-                          <CheckSquare className="h-4 w-4 text-[#8A263F] shrink-0" />
+                          <CheckSquare className="h-4 w-4 text-ink-secondary shrink-0" />
                         ) : (
-                          <Square className="h-4 w-4 text-[#56505A] shrink-0" />
+                          <Square className="h-4 w-4 text-ink-muted shrink-0" />
                         )}
                         <span
                           className={
-                            t.completed ? "line-through text-[#56505A]" : "text-[#1B1720]"
+                            t.completed ? "line-through text-ink-muted" : "text-ink"
                           }
                         >
                           {t.title}
@@ -642,13 +642,13 @@ export function ApplicationsWorkspace({
 
                       <div className="flex items-center gap-2 shrink-0">
                         {t.dueDate ? (
-                          <span className="font-mono text-[10px] text-[#56505A]">{t.dueDate}</span>
+                          <span className="font-mono text-[10px] text-ink-muted">{t.dueDate}</span>
                         ) : null}
                         <button
                           type="button"
                           aria-label={`Delete task ${t.title}`}
                           onClick={() => deleteTask(selectedApp.id, t.id)}
-                          className="p-1 text-[#56505A] hover:text-[#9E342D]"
+                          className="p-1 text-ink-muted hover:text-[#9E342D]"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -664,14 +664,14 @@ export function ApplicationsWorkspace({
                     placeholder="Add checklist item e.g. Send official GRE score..."
                     value={taskTitle}
                     onChange={(e) => setTaskTitle(e.target.value)}
-                    className="flex-1 h-9 rounded-md border border-[#DDD8DF] bg-[#FFFFFF] px-3 text-xs text-[#1B1720]"
+                    className="flex-1 h-9 rounded-md border border-hairline bg-white px-3 text-xs text-ink"
                   />
                   <input
                     type="date"
                     aria-label="Task due date"
                     value={taskDue}
                     onChange={(e) => setTaskDue(e.target.value)}
-                    className="h-9 rounded-md border border-[#DDD8DF] bg-[#FFFFFF] px-2.5 text-xs text-[#1B1720]"
+                    className="h-9 rounded-md border border-hairline bg-white px-2.5 text-xs text-ink"
                   />
                   <Button type="submit" size="sm" loading={busyTask}>
                     Add task
@@ -679,13 +679,13 @@ export function ApplicationsWorkspace({
                 </form>
               </div>
 
-              <div className="flex items-center justify-between border-t border-[#DDD8DF] pt-4 text-xs">
+              <div className="flex items-center justify-between border-t border-hairline pt-4 text-xs">
                 {selectedApp.portalUrl ? (
                   <a
                     href={selectedApp.portalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-medium text-[#8A263F] hover:underline"
+                    className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
                   >
                     Open official admissions portal
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

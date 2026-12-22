@@ -172,7 +172,7 @@ export default async function DashboardPage() {
   if (shortlists.length === 0) {
     nextActions.push({
       title: "Build your initial university shortlist",
-      detail: "Filter verified programs across 12 countries by tuition budget and entry rules.",
+      detail: "Filter verified programs by destination, tuition budget and entry rules.",
       href: "/discover",
       cta: "Explore programs",
     });
@@ -248,60 +248,60 @@ export default async function DashboardPage() {
         />
 
         {/* Top Metrics Strip */}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <Card className="p-5 space-y-2">
-            <div className="flex items-center justify-between text-sm font-semibold text-[#47414C]">
+            <div className="flex items-center justify-between text-sm font-semibold text-ink-secondary">
               <span>Saved shortlist</span>
-              <Bookmark className="h-3.5 w-3.5 text-[#8A263F]" aria-hidden="true" />
+              <Bookmark className="h-3.5 w-3.5 text-ink-secondary" aria-hidden="true" />
             </div>
-            <p className="text-[1.75rem] font-bold tracking-tight text-[#1B1720] tabular-nums">
+            <p className="text-[2rem] font-extrabold tracking-tight text-ink tabular-nums">
               {shortlists.length}
             </p>
-            <p className="text-xs text-[#47414C]">
-              <Link href="/shortlist" className="text-[#8A263F] hover:underline">
+            <p className="text-xs text-ink-secondary">
+              <Link href="/shortlist" className="text-accent hover:underline">
                 Manage notes & categories →
               </Link>
             </p>
           </Card>
 
           <Card className="p-5 space-y-2">
-            <div className="flex items-center justify-between text-sm font-semibold text-[#47414C]">
+            <div className="flex items-center justify-between text-sm font-semibold text-ink-secondary">
               <span>Active applications</span>
-              <FileCheck2 className="h-3.5 w-3.5 text-[#8A263F]" aria-hidden="true" />
+              <FileCheck2 className="h-3.5 w-3.5 text-ink-secondary" aria-hidden="true" />
             </div>
-            <p className="text-[1.75rem] font-bold tracking-tight text-[#1B1720] tabular-nums">
+            <p className="text-[1.75rem] font-bold tracking-tight text-ink tabular-nums">
               {applications.length}
             </p>
-            <p className="text-xs text-[#47414C]">
+            <p className="text-xs text-ink-secondary">
               {submittedCount} submitted · {openTasksCount} open tasks
             </p>
           </Card>
 
           <Card className="p-5 space-y-2">
-            <div className="flex items-center justify-between text-sm font-semibold text-[#47414C]">
+            <div className="flex items-center justify-between text-sm font-semibold text-ink-secondary">
               <span>Profile completion</span>
-              <UserCheck className="h-3.5 w-3.5 text-[#8A263F]" aria-hidden="true" />
+              <UserCheck className="h-3.5 w-3.5 text-ink-secondary" aria-hidden="true" />
             </div>
-            <p className="text-[1.75rem] font-bold tracking-tight text-[#1B1720] tabular-nums">
+            <p className="text-[1.75rem] font-bold tracking-tight text-ink tabular-nums">
               {completion.percent}%
             </p>
-            <div className="h-1.5 w-full rounded-full bg-[#F0EDF1] overflow-hidden">
+            <div className="h-1.5 w-full rounded-full bg-subtle overflow-hidden">
               <div
-                className="h-full bg-[#8A263F]"
+                className="h-full bg-brand"
                 style={{ width: `${completion.percent}%` }}
               />
             </div>
           </Card>
 
           <Card className="p-5 space-y-2">
-            <div className="flex items-center justify-between text-sm font-semibold text-[#47414C]">
+            <div className="flex items-center justify-between text-sm font-semibold text-ink-secondary">
               <span>Target intake</span>
-              <CalendarClock className="h-3.5 w-3.5 text-[#684657]" aria-hidden="true" />
+              <CalendarClock className="h-3.5 w-3.5 text-ink-secondary" aria-hidden="true" />
             </div>
-            <p className="text-lg font-semibold text-[#1B1720] truncate pt-0.5">
+            <p className="text-lg font-semibold text-ink truncate pt-0.5">
               {profile?.targetIntake ?? "Not specified"}
             </p>
-            <p className="text-xs text-[#47414C] truncate">
+            <p className="text-xs text-ink-secondary truncate">
               {profile?.preferredDegree
                 ? `${profile.preferredDegree.toUpperCase()} · ${profile.fieldOfStudy ?? "Undecided field"}`
                 : "Set degree target in Profile"}
@@ -313,24 +313,24 @@ export default async function DashboardPage() {
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7 space-y-6">
             <Card className="p-5 space-y-4">
-              <div className="flex items-center justify-between border-b border-[#DDD8DF] pb-3">
+              <div className="flex items-center justify-between border-b border-hairline pb-3">
                 <div>
-                  <h2 className="text-base font-bold text-[#1B1720]">Upcoming deadlines</h2>
-                  <p className="text-xs text-[#56505A]">
+                  <h2 className="text-base font-bold text-ink">Upcoming deadlines</h2>
+                  <p className="text-xs text-ink-muted">
                     Derived from your active applications and shortlisted programs
                   </p>
                 </div>
-                <Link href="/applications" className="text-xs font-medium text-[#8A263F] hover:underline">
+                <Link href="/applications" className="text-xs font-medium text-accent hover:underline">
                   View tracker
                 </Link>
               </div>
 
               {upcomingDeadlines.length === 0 ? (
-                <p className="text-xs text-[#47414C] py-4">
+                <p className="text-xs text-ink-secondary py-4">
                   No deadlines tracked yet. Shortlist a program or start an application to monitor official cutoffs.
                 </p>
               ) : (
-                <div className="divide-y divide-[#DDD8DF]">
+                <div className="divide-y divide-hairline">
                   {upcomingDeadlines.map((item) => (
                     <div
                       key={item.programId}
@@ -338,7 +338,7 @@ export default async function DashboardPage() {
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-semibold text-[#1B1720]">
+                          <span className="text-xs font-semibold text-ink">
                             {item.universityName}
                           </span>
                           <Badge tone={item.source === "Application" ? "forest" : "neutral"}>
@@ -347,14 +347,14 @@ export default async function DashboardPage() {
                         </div>
                         <Link
                           href={`/programs/${item.programSlug}`}
-                          className="text-xs text-[#47414C] hover:text-[#8A263F] truncate block mt-0.5"
+                          className="text-xs text-ink-secondary hover:text-accent truncate block mt-0.5"
                         >
                           {item.programName}
                         </Link>
                       </div>
 
                       <div className="text-right shrink-0">
-                        <p className="font-mono text-xs font-medium text-[#1B1720]">
+                        <p className="font-mono text-xs font-medium text-ink">
                           {item.calc.formattedDate}
                         </p>
                         <p
@@ -363,7 +363,7 @@ export default async function DashboardPage() {
                               ? "text-[#9E342D]"
                               : item.calc.urgency === "upcoming"
                                 ? "text-[#7E5514]"
-                                : "text-[#56505A]"
+                                : "text-ink-muted"
                           }`}
                         >
                           {item.calc.label}
@@ -376,9 +376,9 @@ export default async function DashboardPage() {
             </Card>
 
             <Card className="p-5 space-y-4">
-              <div className="border-b border-[#DDD8DF] pb-3">
-                <h2 className="text-base font-bold text-[#1B1720]">Recommended next actions</h2>
-                <p className="text-xs text-[#56505A]">
+              <div className="border-b border-hairline pb-3">
+                <h2 className="text-base font-bold text-ink">Recommended next actions</h2>
+                <p className="text-xs text-ink-muted">
                   Prioritized steps based on your profile and application progress
                 </p>
               </div>
@@ -395,11 +395,11 @@ export default async function DashboardPage() {
                   {nextActions.map((act) => (
                     <div
                       key={act.title}
-                      className="rounded-md border border-[#DDD8DF] bg-[#F6F5F7] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      className="rounded-md border border-hairline bg-workspace p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
                       <div className="space-y-0.5">
-                        <p className="text-xs font-semibold text-[#1B1720]">{act.title}</p>
-                        <p className="text-xs text-[#47414C]">{act.detail}</p>
+                        <p className="text-xs font-semibold text-ink">{act.title}</p>
+                        <p className="text-xs text-ink-secondary">{act.detail}</p>
                       </div>
                       <Link href={act.href} className="shrink-0">
                         <Button variant="secondary" size="sm">
@@ -416,14 +416,14 @@ export default async function DashboardPage() {
 
           <div className="lg:col-span-5 space-y-6">
             <Card className="p-5 space-y-4">
-              <div className="flex items-center justify-between border-b border-[#DDD8DF] pb-3">
-                <h2 className="text-base font-bold text-[#1B1720]">Recently viewed programs</h2>
-                <Link href="/discover" className="text-xs text-[#8A263F] hover:underline">
+              <div className="flex items-center justify-between border-b border-hairline pb-3">
+                <h2 className="text-base font-bold text-ink">Recently viewed programs</h2>
+                <Link href="/discover" className="text-xs text-accent hover:underline">
                   Browse all
                 </Link>
               </div>
               {recentlyViewed.length === 0 ? (
-                <p className="text-xs text-[#47414C]">
+                <p className="text-xs text-ink-secondary">
                   Programs you open in the directory will appear here for quick return.
                 </p>
               ) : (
@@ -432,17 +432,17 @@ export default async function DashboardPage() {
                     <Link
                       key={program.id}
                       href={`/programs/${program.slug}`}
-                      className="block rounded-md border border-[#DDD8DF] p-3 hover:border-[#8A263F] transition-colors"
+                      className="block rounded-md border border-hairline p-3 hover:border-accent transition-colors"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-semibold text-[#1B1720]">
+                        <span className="text-xs font-semibold text-ink">
                           {university.shortName}
                         </span>
-                        <span className="font-mono text-xs text-[#47414C]">
+                        <span className="font-mono text-xs text-ink-secondary">
                           {formatMoney(program.tuitionAnnualAmount, program.currency)}
                         </span>
                       </div>
-                      <p className="text-xs text-[#47414C] mt-0.5 truncate">{program.name}</p>
+                      <p className="text-xs text-ink-secondary mt-0.5 truncate">{program.name}</p>
                     </Link>
                   ))}
                 </div>
@@ -450,12 +450,12 @@ export default async function DashboardPage() {
             </Card>
 
             <Card className="p-5 space-y-4">
-              <div className="flex items-center justify-between border-b border-[#DDD8DF] pb-3">
+              <div className="flex items-center justify-between border-b border-hairline pb-3">
                 <div className="flex items-center gap-2">
-                  <Award className="h-4 w-4 text-[#684657]" aria-hidden="true" />
-                  <h2 className="text-base font-bold text-[#1B1720]">Relevant scholarships</h2>
+                  <Award className="h-4 w-4 text-ink-secondary" aria-hidden="true" />
+                  <h2 className="text-base font-bold text-ink">Relevant scholarships</h2>
                 </div>
-                <Link href="/scholarships" className="text-xs text-[#8A263F] hover:underline">
+                <Link href="/scholarships" className="text-xs text-accent hover:underline">
                   View all
                 </Link>
               </div>
@@ -464,20 +464,20 @@ export default async function DashboardPage() {
                 {relevantScholarships.map((sch) => (
                   <div
                     key={sch.id}
-                    className="rounded-md border border-[#DDD8DF] bg-[#F6F5F7] p-3 space-y-1"
+                    className="rounded-md border border-hairline bg-workspace p-3 space-y-1"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-[#1B1720]">{sch.name}</span>
+                      <span className="text-xs font-semibold text-ink">{sch.name}</span>
                       <Badge tone={sch.fundingCoverage === "fully_funded" ? "verified" : "gold"}>
                         {sch.fundingCoverage.replace("_", " ")}
                       </Badge>
                     </div>
-                    <p className="text-xs text-[#47414C] line-clamp-2">{sch.amountSummary}</p>
+                    <p className="text-xs text-ink-secondary line-clamp-2">{sch.amountSummary}</p>
                     <a
                       href={sch.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[11px] font-medium text-[#8A263F] hover:underline"
+                      className="inline-flex items-center gap-1 text-[11px] font-medium text-accent hover:underline"
                     >
                       Official link
                       <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -490,10 +490,10 @@ export default async function DashboardPage() {
             <Card className="p-5 flex items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <FolderLock className="h-4 w-4 text-[#8A263F]" aria-hidden="true" />
-                  <p className="text-sm font-bold text-[#1B1720]">Private documents</p>
+                  <FolderLock className="h-4 w-4 text-ink-secondary" aria-hidden="true" />
+                  <p className="text-sm font-bold text-ink">Private documents</p>
                 </div>
-                <p className="text-xs text-[#47414C]">
+                <p className="text-xs text-ink-secondary">
                   {documents.length} file{documents.length === 1 ? "" : "s"} stored securely
                 </p>
               </div>

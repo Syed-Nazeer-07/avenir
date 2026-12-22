@@ -11,14 +11,15 @@ export type BadgeTone =
   | "unverified"
   | "alert";
 
+/** `forest` and `gold` are legacy category names, intentionally neutral in the current theme. */
 const TONE_CLASSES: Record<BadgeTone, string> = {
-  neutral: "bg-[#F0EDF1] text-[#47414C] border-[#DDD8DF]",
-  forest: "bg-[#F5E6EB] text-[#8A263F] border-[#E1BFCB]",
-  gold: "bg-[#F5EDF1] text-[#684657] border-[#E1BFCB]",
-  verified: "bg-[#E8F2ED] text-[#1D5C43] border-[#C3DFD0]",
-  partial: "bg-[#F7EFE0] text-[#7E5514] border-[#E8D5B2]",
-  unverified: "bg-[#F0EDF1] text-[#56505A] border-[#E8DDE3]",
-  alert: "bg-[#F8E9E8] text-[#9E342D] border-[#EBCAC8]",
+  neutral: "bg-subtle text-ink-secondary border-hairline",
+  forest: "bg-subtle text-ink-secondary border-hairline",
+  gold: "bg-subtle text-ink-secondary border-hairline",
+  verified: "bg-white text-[#1D5C43] border-[#C3DFD0]",
+  partial: "bg-white text-[#7E5514] border-[#E8D5B2]",
+  unverified: "bg-subtle text-ink-muted border-hairline",
+  alert: "bg-white text-[#9E342D] border-[#EBCAC8]",
 };
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {

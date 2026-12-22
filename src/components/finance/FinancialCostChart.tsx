@@ -18,7 +18,7 @@ export default function FinancialCostChart({
 }) {
   if (data.length === 0) {
     return (
-      <div className="h-52 flex items-center justify-center text-xs text-[#56505A]">
+      <div className="h-52 flex items-center justify-center text-xs text-ink-muted">
         Enter cost items above to visualize your breakdown.
       </div>
     );
@@ -38,14 +38,14 @@ export default function FinancialCostChart({
         return (
           <div key={item.name} className="space-y-1">
             <div className="flex items-center justify-between gap-2 text-xs">
-              <span className="text-[#3E3843] font-medium truncate">{item.name}</span>
-              <span className="font-mono text-[#1B1720] shrink-0">
+              <span className="text-ink-secondary font-medium truncate">{item.name}</span>
+              <span className="font-mono text-ink shrink-0">
                 {formatMoney(item.Amount, currency)}
               </span>
             </div>
-            <div className="h-2.5 w-full rounded-sm bg-[#F0EDF1] overflow-hidden">
+            <div className="h-2.5 w-full rounded-sm bg-subtle overflow-hidden">
               <div
-                className="h-full rounded-sm bg-[#8A263F] transition-all duration-300"
+                className="h-full rounded-sm bg-brand transition-all duration-300"
                 style={{ width: `${pct}%` }}
               />
             </div>

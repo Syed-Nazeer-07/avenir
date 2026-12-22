@@ -114,18 +114,18 @@ export function JourneyAndScholarshipsSection({
       {/* =====================================================================
           SECTION 5: Interactive Application Roadmap Scrubber
          ===================================================================== */}
-      <section className="border-b border-[#E2E2DF] bg-[#FFFFFF]">
+      <section className="border-b border-hairline bg-white">
         <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
           <Reveal>
             <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div>
-                <h2 className="mt-2 font-serif text-3xl text-[#191919] sm:text-4xl">
+                <h2 className="mt-2 font-serif text-3xl text-ink sm:text-4xl">
                   Plan your application timeline
                 </h2>
               </div>
               <Link
                 href={isAuthenticated ? "/roadmap" : "/auth?mode=register"}
-                className="text-sm font-medium text-[#242424] hover:underline"
+                className="text-sm font-medium text-brand hover:underline"
               >
                 Generate your custom timeline &amp; calendar
               </Link>
@@ -145,15 +145,15 @@ export function JourneyAndScholarshipsSection({
                     className={cn(
                       "flex w-full items-center justify-between gap-3 rounded-lg border px-4 py-3.5 text-left transition-all",
                       isSelected
-                        ? "border-[#242424] bg-[#242424] text-[#F7F7F5]"
-                        : "border-[#E2E2DF] bg-[#F7F7F5] text-[#191919] hover:border-[#CDCDCA]",
+                        ? "border-brand bg-brand text-workspace"
+                        : "border-hairline bg-workspace text-ink hover:border-hairline-strong",
                     )}
                   >
                     <div>
                       <span
                         className={cn(
                           "font-mono text-[11px] uppercase tracking-wider",
-                          isSelected ? "text-[#E4E4E0]" : "text-[#515151]",
+                          isSelected ? "text-hairline" : "text-ink-secondary",
                         )}
                       >
                         Phase {phase.step} · {phase.window}
@@ -163,7 +163,7 @@ export function JourneyAndScholarshipsSection({
                     <ArrowRight
                       className={cn(
                         "h-4 w-4 shrink-0",
-                        isSelected ? "text-[#D0D0CC]" : "text-[#626262]",
+                        isSelected ? "text-hairline-strong" : "text-ink-muted",
                       )}
                       aria-hidden="true"
                     />
@@ -172,18 +172,18 @@ export function JourneyAndScholarshipsSection({
               })}
             </div>
 
-            <Card className="flex flex-col justify-between bg-[#F7F7F5] p-6 sm:p-8 lg:col-span-7">
+            <Card className="flex flex-col justify-between bg-workspace p-6 sm:p-8 lg:col-span-7">
               <div>
-                <div className="flex items-center justify-between gap-3 border-b border-[#E2E2DF] pb-4">
-                  <span className="font-mono text-xs uppercase tracking-wider text-[#515151]">
+                <div className="flex items-center justify-between gap-3 border-b border-hairline pb-4">
+                  <span className="font-mono text-xs uppercase tracking-wider text-ink-secondary">
                     {activePhase.window}
                   </span>
                   <Badge tone="forest">Phase {activePhase.step}</Badge>
                 </div>
-                <h3 className="mt-5 font-serif text-2xl text-[#191919] sm:text-3xl">
+                <h3 className="mt-5 font-serif text-2xl text-ink sm:text-3xl">
                   {activePhase.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#494949] sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
                   {activePhase.summary}
                 </p>
 
@@ -191,10 +191,10 @@ export function JourneyAndScholarshipsSection({
                   {activePhase.deliverables.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2.5 rounded-md border border-[#E2E2DF] bg-[#FFFFFF] p-3 text-sm text-[#191919]"
+                      className="flex items-start gap-2.5 rounded-md border border-hairline bg-white p-3 text-sm text-ink"
                     >
                       <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#242424]"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-brand"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -210,15 +210,15 @@ export function JourneyAndScholarshipsSection({
       {/* =====================================================================
           SECTION 6: Curated Scholarships & Funding Ledger
          ===================================================================== */}
-      <section className="border-b border-[#E2E2DF] bg-[#F7F7F5]">
+      <section className="border-b border-hairline bg-workspace">
         <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
           <Reveal>
             <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#515151]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-secondary">
                   Funding &amp; Scholarships ({totalScholarships} Verified Awards)
                 </p>
-                <h2 className="mt-2 font-serif text-3xl text-[#191919] sm:text-4xl">
+                <h2 className="mt-2 font-serif text-3xl text-ink sm:text-4xl">
                   Find scholarships and funding
                 </h2>
               </div>
@@ -240,8 +240,8 @@ export function JourneyAndScholarshipsSection({
                     className={cn(
                       "rounded-md border px-3 py-1.5 text-xs font-medium transition-colors",
                       scholarshipTab === tab.id
-                        ? "border-[#242424] bg-[#242424] text-[#F7F7F5]"
-                        : "border-[#E2E2DF] bg-[#FFFFFF] text-[#494949] hover:border-[#CDCDCA]",
+                        ? "border-brand bg-brand text-workspace"
+                        : "border-hairline bg-white text-ink-secondary hover:border-hairline-strong",
                     )}
                   >
                     {tab.label}
@@ -252,11 +252,11 @@ export function JourneyAndScholarshipsSection({
           </Reveal>
 
           <Card className="overflow-hidden">
-            <div className="divide-y divide-[#E2E2DF]">
+            <div className="divide-y divide-hairline">
               {visibleScholarships.map((s) => (
                 <div
                   key={s.id}
-                  className="flex flex-col justify-between gap-4 px-5 py-4 transition-colors hover:bg-[#F7F7F5]/70 md:flex-row md:items-center"
+                  className="flex flex-col justify-between gap-4 px-5 py-4 transition-colors hover:bg-workspace/70 md:flex-row md:items-center"
                 >
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -271,20 +271,20 @@ export function JourneyAndScholarshipsSection({
                       >
                         {s.fundingCoverage.replaceAll("_", " ")}
                       </Badge>
-                      <span className="text-xs text-[#626262]">{s.provider}</span>
+                      <span className="text-xs text-ink-muted">{s.provider}</span>
                     </div>
-                    <p className="text-sm font-semibold text-[#191919]">{s.name}</p>
-                    <p className="line-clamp-1 text-xs text-[#494949]">{s.amountSummary}</p>
+                    <p className="text-sm font-semibold text-ink">{s.name}</p>
+                    <p className="line-clamp-1 text-xs text-ink-secondary">{s.amountSummary}</p>
                   </div>
                   <div className="flex shrink-0 items-center gap-4 text-xs">
-                    <span className="font-mono text-[#626262] tabular-nums">
+                    <span className="font-mono text-ink-muted tabular-nums">
                       {s.deadline ?? "Check cycle"}
                     </span>
                     <a
                       href={s.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-[#242424] hover:underline"
+                      className="inline-flex items-center gap-1 font-medium text-brand hover:underline"
                     >
                       Source
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -293,13 +293,13 @@ export function JourneyAndScholarshipsSection({
                 </div>
               ))}
             </div>
-            <div className="flex items-center justify-between border-t border-[#E2E2DF] bg-[#FFFFFF] px-5 py-3 text-xs">
-              <span className="text-[#626262]">
+            <div className="flex items-center justify-between border-t border-hairline bg-white px-5 py-3 text-xs">
+              <span className="text-ink-muted">
                 Inspect all {totalScholarships} funding programs with country &amp; degree filters.
               </span>
               <Link
                 href="/scholarships"
-                className="inline-flex items-center gap-1 font-semibold text-[#242424] hover:underline"
+                className="inline-flex items-center gap-1 font-semibold text-brand hover:underline"
               >
                 Explore scholarships directory
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

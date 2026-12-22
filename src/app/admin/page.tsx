@@ -23,11 +23,11 @@ export default async function AdminPage() {
     return (
       <AppShell user={user} title="Access Restricted" subtitle="Administrator permissions required">
         <Card className="mx-auto max-w-lg p-8 text-center space-y-4">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#F8E9E8] text-[#9E342D]">
+          <div className="mx-auto flex h-10 w-10 items-center justify-center text-ink-secondary">
             <ShieldAlert className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h2 className="font-serif text-2xl text-[#1B1720]">Administrator role required</h2>
-          <p className="text-sm text-[#47414C]">
+          <h2 className="font-serif text-2xl text-ink">Administrator role required</h2>
+          <p className="text-sm text-ink-secondary">
             Your account ({user.email}) holds student workspace access. Catalogue stewardship edits
             are restricted to designated data stewards.
           </p>

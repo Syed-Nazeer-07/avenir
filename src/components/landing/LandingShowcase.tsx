@@ -33,7 +33,7 @@ export function LandingShowcase({ featuredPrograms, countries, typeaheadItems, u
         <div className="grid items-center gap-9 lg:grid-cols-[1.08fr_1fr] lg:gap-12 xl:gap-16">
           <div className="min-w-0">
             <h1 className="editorial-heading text-[clamp(3.35rem,6.1vw,5.6rem)] leading-[0.99] tracking-[-0.045em] text-ink">
-              A world beyond <span className="text-forest">borders.</span>
+              A world beyond <span className="text-accent">borders.</span>
             </h1>
             <p className="mt-5 max-w-[32rem] text-base leading-relaxed text-ink-secondary sm:text-lg">
               Find your university. Compare real costs and entry requirements, then plan your applications in one place.
@@ -42,13 +42,13 @@ export function LandingShowcase({ featuredPrograms, countries, typeaheadItems, u
               <HeroSearchBar typeaheadItems={typeaheadItems} />
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Link href="/discover" prefetch={false} className="inline-flex h-11 items-center gap-2 rounded-lg bg-forest px-4 font-bold text-white hover:bg-forest-hover text-sm transition-colors">
+              <Link href="/discover" prefetch={false} className="inline-flex h-11 items-center gap-2 rounded-lg bg-brand px-4 font-bold text-white hover:bg-brand-hover text-sm transition-colors">
                 Explore the directory <ArrowRight size={17} aria-hidden="true" />
               </Link>
-              <HomeAccountLink className="text-sm font-semibold text-ink-secondary hover:text-forest" signedOutLabel="Create a free account" />
+              <HomeAccountLink className="text-sm font-semibold text-ink-secondary hover:text-accent" signedOutLabel="Create a free account" />
             </div>
           </div>
-          <figure className="relative min-w-0 overflow-hidden rounded-[24px] bg-[#E5DED8]">
+          <figure className="relative min-w-0 overflow-hidden rounded-[24px] bg-hairline">
             <div className="relative aspect-[5/3] sm:aspect-[7/5] lg:aspect-[7/5]">
               <CampusImage src="/images/universities/oxford.jpg" alt="Historic limestone architecture of Radcliffe Square at the University of Oxford" fill priority fetchPriority="high" quality={82} sizes="(max-width: 1023px) 96vw, (max-width: 1400px) 44vw, 620px" className="object-cover object-center" />
               <div className="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-black/85 via-black/25 to-transparent" aria-hidden="true" />
@@ -58,7 +58,7 @@ export function LandingShowcase({ featuredPrograms, countries, typeaheadItems, u
                   <p className="mt-1 text-lg font-bold sm:text-xl">University of Oxford</p>
                   <a href="https://commons.wikimedia.org/wiki/File:Oxford_-_Radcliffe_Square_-_University_Church_of_St_Mary_the_Virgin,_Brasenose_College,_Radcliffe_Camera_1737-48_by_James_Gibbs,_Bodleian_Library_%26_All_Souls_College_01.jpg" target="_blank" rel="noreferrer" className="mt-1 inline-block text-[11px] text-white/90 underline underline-offset-2">Txllxt TxllxT · CC BY-SA 4.0</a>
                 </div>
-                <Link href="/universities/oxford" aria-label="View University of Oxford" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-ink hover:bg-forest-soft"><ArrowUpRight size={20} /></Link>
+                <Link href="/universities/oxford" aria-label="View University of Oxford" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-ink hover:bg-subtle"><ArrowUpRight size={20} /></Link>
               </figcaption>
             </div>
           </figure>
@@ -81,7 +81,7 @@ export function LandingShowcase({ featuredPrograms, countries, typeaheadItems, u
                 <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Make your shortlist.</h2>
                 <p className="mt-2 text-sm text-ink-secondary">Explore actual programs and compare published annual tuition.</p>
               </div>
-              {featuredPrograms.length > 1 ? <a href={`/compare?${new URLSearchParams({ programs: featuredPrograms.map(program => program.id).join(",") })}`} className="inline-flex items-center gap-2 rounded-lg border border-hairline-strong bg-white px-4 py-2.5 text-sm font-semibold text-ink hover:border-forest hover:text-forest transition-colors"><GitCompare size={17} aria-hidden="true" /> Compare these programs <ArrowRight size={16} /></a> : null}
+              {featuredPrograms.length > 1 ? <a href={`/compare?${new URLSearchParams({ programs: featuredPrograms.map(program => program.id).join(",") })}`} className="inline-flex items-center gap-2 rounded-lg border border-hairline-strong bg-white px-4 py-2.5 text-sm font-semibold text-ink hover:border-accent hover:text-accent transition-colors"><GitCompare size={17} aria-hidden="true" /> Compare these programs <ArrowRight size={16} /></a> : null}
             </div>
             <div className="mt-5 grid gap-4 md:grid-cols-3">
               {featuredPrograms.map(program => (
@@ -91,11 +91,11 @@ export function LandingShowcase({ featuredPrograms, countries, typeaheadItems, u
                     <div className="absolute left-3 top-3"><VerificationBadge status={program.verificationStatus} /></div>
                   </div>
                   <div className="flex flex-1 flex-col p-4 sm:p-5">
-                    <p className="text-xs font-semibold text-forest">{program.universityName} · {program.countryName}</p>
+                    <p className="text-xs font-semibold text-accent">{program.universityName} · {program.countryName}</p>
                     <h3 className="mt-2 min-h-[2.7rem] text-base font-bold leading-snug text-ink">{program.name}</h3>
                     <div className="mt-4 flex items-end justify-between gap-4 border-t border-hairline pt-3">
                       <div><p className="text-[11px] font-semibold text-ink-muted">Annual tuition</p><p className="mt-0.5 font-bold text-ink tabular-nums">{formatMoney(program.tuitionAnnualAmount, program.currency)}</p></div>
-                      <div className="flex items-center gap-3"><span className="text-xs font-medium text-ink-secondary">{program.durationMonths} months</span><ArrowUpRight size={17} className="text-forest" aria-hidden="true" /></div>
+                      <div className="flex items-center gap-3"><span className="text-xs font-medium text-ink-secondary">{program.durationMonths} months</span><ArrowUpRight size={17} className="text-ink-secondary" aria-hidden="true" /></div>
                     </div>
                   </div>
                 </Link>
@@ -112,7 +112,7 @@ export function LandingShowcase({ featuredPrograms, countries, typeaheadItems, u
               <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Explore {countries.length} study destinations</h2>
               <p className="mt-2 text-sm text-ink-secondary">Find the country that works for your goals and budget.</p>
             </div>
-            <Link href="/destinations" className="inline-flex items-center gap-2 text-sm font-bold text-forest hover:text-forest-hover">All destinations <ArrowRight size={17} /></Link>
+            <Link href="/destinations" className="inline-flex items-center gap-2 text-sm font-bold text-accent hover:text-accent-hover">All destinations <ArrowRight size={17} /></Link>
           </div>
           <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {destinations.map(country => (
@@ -122,7 +122,7 @@ export function LandingShowcase({ featuredPrograms, countries, typeaheadItems, u
                 </div>
                 <div className="flex items-center justify-between gap-2 p-3 sm:p-4">
                   <div className="min-w-0"><h3 className="text-sm font-bold sm:text-base">{country.name}</h3><p className="mt-1 text-xs text-ink-secondary">{country.universityCount} universities</p></div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-ink-secondary" aria-hidden="true" />
                 </div>
               </Link>
             ))}
@@ -132,10 +132,10 @@ export function LandingShowcase({ featuredPrograms, countries, typeaheadItems, u
 
       <section className="mx-auto max-w-[1400px] px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
         <div className="grid gap-7 lg:grid-cols-[0.8fr_1.6fr] lg:items-center lg:gap-10">
-          <div className="rounded-2xl bg-[#2C1B23] p-7 text-white sm:p-8">
+          <div className="rounded-2xl bg-brand p-7 text-white sm:p-8">
             <h2 className="editorial-heading text-4xl leading-[1.08] sm:text-[2.85rem]">From first search to final application.</h2>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#EDE0E5]">Plan deadlines, track your applications and keep the details organized in one workspace.</p>
-            <HomeAccountLink className="mt-6 inline-flex h-11 items-center gap-2 rounded-lg bg-white px-5 text-sm font-bold text-[#2C1B23] transition-colors hover:bg-[#F6E8EC]" signedOutLabel="Get started" signedInLabel="Open workspace"><ArrowRight size={17} /></HomeAccountLink>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#E9EDF0]">Plan deadlines, track your applications and keep the details organized in one workspace.</p>
+            <HomeAccountLink className="mt-6 inline-flex h-11 items-center gap-2 rounded-lg bg-white px-5 text-sm font-bold text-brand transition-colors hover:bg-subtle" signedOutLabel="Get started" signedInLabel="Open workspace"><ArrowRight size={17} /></HomeAccountLink>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {tools.map(({title, description, href, Icon}) => (
@@ -151,7 +151,7 @@ export function LandingShowcase({ featuredPrograms, countries, typeaheadItems, u
         </div>
         <div className="mt-8 flex flex-col gap-2 border-t border-hairline pt-5 text-sm text-ink-secondary sm:flex-row sm:items-center sm:justify-between">
           <p>Official sources, clearly marked missing information, and no fabricated admission probabilities.</p>
-          <Link href="/discover" prefetch={false} className="font-semibold text-forest hover:text-forest-hover shrink-0">Browse verified programs <ArrowRight className="inline h-4 w-4" /></Link>
+          <Link href="/discover" prefetch={false} className="font-semibold text-accent hover:text-accent-hover shrink-0">Browse verified programs <ArrowRight className="inline h-4 w-4" /></Link>
         </div>
       </section>
     </div>

@@ -224,13 +224,13 @@ export function RoadmapWorkspace({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#DDD8DF] pb-5">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-hairline pb-5">
         <div>
-          <p className="text-xs font-semibold tracking-normal text-[#684657]">
+          <p className="text-xs font-semibold tracking-normal text-ink-secondary">
             Interactive Execution Timeline
           </p>
-          <h2 className="mt-1 font-serif text-3xl text-[#1B1720]">Avenir Journey</h2>
-          <p className="text-sm text-[#47414C]">
+          <h2 className="mt-1 font-serif text-3xl text-ink">Avenir Journey</h2>
+          <p className="text-sm text-ink-secondary">
             {completedCount} of {milestones.length} milestones completed · Anchored to your real
             shortlist, scholarship deadlines, and application stages.
           </p>
@@ -240,7 +240,7 @@ export function RoadmapWorkspace({
           <div
             role="group"
             aria-label="Roadmap view mode"
-            className="inline-flex rounded-md border border-[#C6C0C9] bg-[#FFFFFF] p-0.5"
+            className="inline-flex rounded-md border border-hairline-strong bg-white p-0.5"
           >
             {[
               { id: "timeline", label: "Timeline", icon: ListChecks },
@@ -256,8 +256,8 @@ export function RoadmapWorkspace({
                   onClick={() => setViewMode(tab.id as typeof viewMode)}
                   className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium transition-colors ${
                     viewMode === tab.id
-                      ? "bg-[#8A263F] text-[#F6F5F7]"
-                      : "text-[#47414C] hover:text-[#1B1720]"
+                      ? "bg-brand text-workspace"
+                      : "text-ink-secondary hover:text-ink"
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -336,20 +336,20 @@ export function RoadmapWorkspace({
       {viewMode === "alerts" ? (
         <Card className="p-6 max-w-2xl space-y-5">
           <div>
-            <h3 className="text-base font-semibold text-[#1B1720]">
+            <h3 className="text-base font-semibold text-ink">
               Deadline Notification Settings
             </h3>
-            <p className="text-xs text-[#47414C] mt-1">
+            <p className="text-xs text-ink-secondary mt-1">
               Configure in-app dashboard reminders and optional SMTP email digests ahead of
               verified admissions and scholarship cutoffs.
             </p>
           </div>
 
           <div className="space-y-3 text-sm">
-            <label className="flex items-center justify-between rounded-md border border-[#DDD8DF] bg-[#F6F5F7] p-3.5 cursor-pointer">
+            <label className="flex items-center justify-between rounded-md border border-hairline bg-workspace p-3.5 cursor-pointer">
               <div>
-                <p className="text-xs font-semibold text-[#1B1720]">In-app dashboard alerts</p>
-                <p className="text-xs text-[#47414C]">
+                <p className="text-xs font-semibold text-ink">In-app dashboard alerts</p>
+                <p className="text-xs text-ink-secondary">
                   Highlight upcoming deadlines directly on your Workspace Overview.
                 </p>
               </div>
@@ -359,14 +359,14 @@ export function RoadmapWorkspace({
                 onChange={(e) =>
                   setNotifPrefs((prev) => ({ ...prev, inAppDeadlines: e.target.checked }))
                 }
-                className="h-4 w-4 accent-[#8A263F]"
+                className="h-4 w-4 accent-accent"
               />
             </label>
 
-            <label className="flex items-center justify-between rounded-md border border-[#DDD8DF] bg-[#F6F5F7] p-3.5 cursor-pointer">
+            <label className="flex items-center justify-between rounded-md border border-hairline bg-workspace p-3.5 cursor-pointer">
               <div>
-                <p className="text-xs font-semibold text-[#1B1720]">Email deadline digests (SMTP)</p>
-                <p className="text-xs text-[#47414C]">
+                <p className="text-xs font-semibold text-ink">Email deadline digests (SMTP)</p>
+                <p className="text-xs text-ink-secondary">
                   Dispatch deadline summary emails when SMTP delivery is configured.
                 </p>
               </div>
@@ -376,7 +376,7 @@ export function RoadmapWorkspace({
                 onChange={(e) =>
                   setNotifPrefs((prev) => ({ ...prev, emailDeadlines: e.target.checked }))
                 }
-                className="h-4 w-4 accent-[#8A263F]"
+                className="h-4 w-4 accent-accent"
               />
             </label>
 
@@ -420,17 +420,17 @@ export function RoadmapWorkspace({
             </Button>
           </div>
 
-          <div className="border-t border-[#DDD8DF] pt-4 space-y-2.5">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#56505A]">
+          <div className="border-t border-hairline pt-4 space-y-2.5">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
               Delivered Alert History ({notifications.length})
             </h4>
             {notifications.length === 0 ? (
-              <p className="text-xs text-[#56505A]">
+              <p className="text-xs text-ink-muted">
                 No notifications dispatched yet. Run a deadline check to generate persisted alerts
                 for milestones within your {notifPrefs.leadDays}-day window.
               </p>
             ) : (
-              <div className="divide-y divide-[#DDD8DF] rounded-md border border-[#DDD8DF] bg-[#F6F5F7] text-xs">
+              <div className="divide-y divide-hairline rounded-md border border-hairline bg-workspace text-xs">
                 {notifications.map((n) => (
                   <div
                     key={n.id}
@@ -441,13 +441,13 @@ export function RoadmapWorkspace({
                         <Badge tone={n.readAt ? "neutral" : "verified"}>
                           {n.readAt ? "Read" : "Unread"}
                         </Badge>
-                        <span className="font-semibold text-[#1B1720]">{n.title}</span>
+                        <span className="font-semibold text-ink">{n.title}</span>
                       </div>
-                      <p className="text-[#47414C] truncate">{n.body}</p>
+                      <p className="text-ink-secondary truncate">{n.body}</p>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
                       {n.dueDate ? (
-                        <span className="font-mono text-[11px] text-[#56505A]">{n.dueDate}</span>
+                        <span className="font-mono text-[11px] text-ink-muted">{n.dueDate}</span>
                       ) : null}
                       {!n.readAt ? (
                         <Button
@@ -483,7 +483,7 @@ export function RoadmapWorkspace({
               ))}
             </NativeSelect>
 
-            <p className="text-xs text-[#56505A]">
+            <p className="text-xs text-ink-muted">
               Visa milestones link to verified official immigration guides — confirm rules on
               official portals.
             </p>
@@ -503,17 +503,17 @@ export function RoadmapWorkspace({
               }
             />
           ) : (
-            <div className="relative pl-6 border-l-2 border-[#DDD8DF] ml-3 space-y-4">
+            <div className="relative pl-6 border-l-2 border-hairline ml-3 space-y-4">
               {filtered.map((m) => (
                 <div key={m.id} className="relative">
                   <span
                     aria-hidden="true"
                     className={`absolute -left-[31px] top-6 h-3.5 w-3.5 rounded-full border-2 ${
                       m.status === "completed"
-                        ? "border-[#8A263F] bg-[#8A263F]"
+                        ? "border-accent bg-brand"
                         : m.status === "in_progress"
-                          ? "border-[#684657] bg-[#F5EDF1]"
-                          : "border-[#C6C0C9] bg-[#FFFFFF]"
+                          ? "border-ink-secondary bg-[#F2F4F5]"
+                          : "border-hairline-strong bg-white"
                     }`}
                   />
                   <Card className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -522,23 +522,23 @@ export function RoadmapWorkspace({
                         <Badge tone="forest">{CATEGORY_LABELS[m.category]}</Badge>
                         {m.isAutoGenerated ? <Badge tone="neutral">Auto-generated</Badge> : null}
                         {m.dueDate ? (
-                          <span className="font-mono text-xs text-[#56505A]">Due {m.dueDate}</span>
+                          <span className="font-mono text-xs text-ink-muted">Due {m.dueDate}</span>
                         ) : null}
                       </div>
                       <h3
                         className={`text-sm sm:text-base font-semibold ${
-                          m.status === "completed" ? "line-through text-[#56505A]" : "text-[#1B1720]"
+                          m.status === "completed" ? "line-through text-ink-muted" : "text-ink"
                         }`}
                       >
                         {m.title}
                       </h3>
                       {m.description ? (
-                        <p className="text-xs text-[#3E3843] leading-relaxed">{m.description}</p>
+                        <p className="text-xs text-ink-secondary leading-relaxed">{m.description}</p>
                       ) : null}
                     </div>
 
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className="text-[#56505A]">
+                      <span className="text-ink-muted">
                         {m.status === "completed" ? (
                           <CheckCircle2 className="h-4 w-4 text-[#1D5C43]" aria-hidden="true" />
                         ) : (
@@ -563,7 +563,7 @@ export function RoadmapWorkspace({
                         size="sm"
                         aria-label={`Delete milestone ${m.title}`}
                         onClick={() => removeMilestone(m.id)}
-                        className="text-[#56505A] hover:text-[#9E342D]"
+                        className="text-ink-muted hover:text-[#9E342D]"
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>

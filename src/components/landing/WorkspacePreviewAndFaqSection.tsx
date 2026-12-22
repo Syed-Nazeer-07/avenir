@@ -34,31 +34,31 @@ export function WorkspacePreviewAndFaqSection({
       {/* =====================================================================
           SECTION 7: Workspace Preview (Real Application Capabilities)
          ===================================================================== */}
-      <section className="border-b border-[#E2E2DF] bg-[#FFFFFF]">
+      <section className="border-b border-hairline bg-white">
         <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
           <Reveal>
             <div className="mb-10 max-w-2xl">
-              <h2 className="mt-2 font-serif text-3xl text-[#191919] sm:text-4xl">
+              <h2 className="mt-2 font-serif text-3xl text-ink sm:text-4xl">
                 Manage every application in one place
               </h2>
             </div>
 
-            <div className="rounded-xl border border-[#CDCDCA] bg-[#F7F7F5] p-3 shadow-[0_12px_36px_rgba(24,24,24,0.06)] sm:p-5">
-              <div className="mb-4 flex items-center justify-between border-b border-[#E2E2DF] px-1 pb-3">
-                <div className="flex items-center gap-2 text-xs text-[#626262]">
+            <div className="rounded-xl border border-hairline-strong bg-workspace p-3 shadow-[0_12px_36px_rgba(24,24,24,0.06)] sm:p-5">
+              <div className="mb-4 flex items-center justify-between border-b border-hairline px-1 pb-3">
+                <div className="flex items-center gap-2 text-xs text-ink-muted">
                   <span className="font-semibold">Your workspace</span>
                 </div>
                 <div className="flex items-center gap-4 text-xs">
-                  <Link href="/explore" className="font-medium text-[#494949] hover:text-[#242424] hover:underline">
+                  <Link href="/explore" className="font-medium text-ink-secondary hover:text-brand hover:underline">
                     Explore Map
                   </Link>
                   <Link
                     href={isAuthenticated ? "/match" : "/auth?mode=register"}
-                    className="font-medium text-[#494949] hover:text-[#242424] hover:underline"
+                    className="font-medium text-ink-secondary hover:text-brand hover:underline"
                   >
                     Avenir Match
                   </Link>
-                  <Link href="/dashboard" className="font-semibold text-[#242424] hover:underline">
+                  <Link href="/dashboard" className="font-semibold text-brand hover:underline">
                     Enter workspace →
                   </Link>
                 </div>
@@ -67,58 +67,58 @@ export function WorkspacePreviewAndFaqSection({
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 <Card className="space-y-3 p-5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#626262]">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                       Application tracking
                     </span>
-                    <FileCheck2 className="h-4 w-4 text-[#242424]" aria-hidden="true" />
+                    <FileCheck2 className="h-4 w-4 text-brand" aria-hidden="true" />
                   </div>
-                  <p className="text-sm font-semibold text-[#191919]">
+                  <p className="text-sm font-semibold text-ink">
                     Track applications
                   </p>
-                  <p className="text-xs leading-relaxed text-[#494949]">
+                  <p className="text-xs leading-relaxed text-ink-secondary">
                     Manage deadlines, tasks and calendar exports as your applications progress.
                   </p>
                 </Card>
 
                 <Card className="space-y-3 p-5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#626262]">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                       Eligibility
                     </span>
-                    <Target className="h-4 w-4 text-[#242424]" aria-hidden="true" />
+                    <Target className="h-4 w-4 text-brand" aria-hidden="true" />
                   </div>
-                  <p className="text-sm font-semibold text-[#191919]">Find your fit</p>
-                  <p className="text-xs leading-relaxed text-[#494949]">
+                  <p className="text-sm font-semibold text-ink">Find your fit</p>
+                  <p className="text-xs leading-relaxed text-ink-secondary">
                     Compare your academic profile and budget with published entry requirements.
                   </p>
                 </Card>
 
                 <Card className="space-y-3 p-5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#626262]">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                       University search
                     </span>
-                    <MapIcon className="h-4 w-4 text-[#242424]" aria-hidden="true" />
+                    <MapIcon className="h-4 w-4 text-brand" aria-hidden="true" />
                   </div>
-                  <p className="text-sm font-semibold text-[#191919]">
+                  <p className="text-sm font-semibold text-ink">
                     Explore universities
                   </p>
-                  <p className="text-xs leading-relaxed text-[#494949]">
+                  <p className="text-xs leading-relaxed text-ink-secondary">
                     Find universities by destination, course, cost and other requirements.
                   </p>
                 </Card>
 
                 <Card className="space-y-3 p-5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#626262]">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                       Document management
                     </span>
-                    <FolderLock className="h-4 w-4 text-[#242424]" aria-hidden="true" />
+                    <FolderLock className="h-4 w-4 text-brand" aria-hidden="true" />
                   </div>
-                  <p className="text-sm font-semibold text-[#191919]">
+                  <p className="text-sm font-semibold text-ink">
                     Application documents
                   </p>
-                  <p className="text-xs leading-relaxed text-[#494949]">
+                  <p className="text-xs leading-relaxed text-ink-secondary">
                     Organize application files when private storage is configured.
                   </p>
                 </Card>
@@ -131,10 +131,10 @@ export function WorkspacePreviewAndFaqSection({
       {/* =====================================================================
           SECTION 8: Numbered Student Journey (#journey)
          ===================================================================== */}
-      <section id="journey" className="border-b border-[#E2E2DF] bg-[#F7F7F5]">
+      <section id="journey" className="border-b border-hairline bg-workspace">
         <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
           <Reveal>
-            <h2 className="mb-10 mt-2 font-serif text-3xl text-[#191919] sm:text-4xl">
+            <h2 className="mb-10 mt-2 font-serif text-3xl text-ink sm:text-4xl">
               From initial research to arrival day
             </h2>
 
@@ -175,17 +175,17 @@ export function WorkspacePreviewAndFaqSection({
                 return (
                   <div
                     key={step.num}
-                    className="flex flex-col justify-between rounded-lg border border-[#E2E2DF] bg-[#FFFFFF] p-5"
+                    className="flex flex-col justify-between rounded-lg border border-hairline bg-white p-5"
                   >
                     <div>
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs font-semibold text-[#515151]">
+                        <span className="font-mono text-xs font-semibold text-ink-secondary">
                           {step.num}
                         </span>
-                        <Icon className="h-4 w-4 text-[#242424]" aria-hidden="true" />
+                        <Icon className="h-4 w-4 text-brand" aria-hidden="true" />
                       </div>
-                      <h3 className="mt-4 text-sm font-semibold text-[#191919]">{step.title}</h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#494949]">{step.copy}</p>
+                      <h3 className="mt-4 text-sm font-semibold text-ink">{step.title}</h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">{step.copy}</p>
                     </div>
                   </div>
                 );
@@ -198,20 +198,20 @@ export function WorkspacePreviewAndFaqSection({
       {/* =====================================================================
           SECTION 9: Frequently Asked Questions
          ===================================================================== */}
-      <section id="faq" className="border-b border-[#E2E2DF] bg-[#FFFFFF]">
+      <section id="faq" className="border-b border-hairline bg-white">
         <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="space-y-3 lg:col-span-4">
-              <h2 className="font-serif text-3xl text-[#191919]">
+              <h2 className="font-serif text-3xl text-ink">
                 Frequently asked questions
               </h2>
-              <p className="text-sm leading-relaxed text-[#494949]">
+              <p className="text-sm leading-relaxed text-ink-secondary">
                 Learn how Avenir handles official admissions data, eligibility and privacy.
               </p>
               <div className="pt-2">
                 <Link
                   href="/discover"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#242424] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:underline"
                 >
                   <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
                   Inspect verified catalogue
@@ -228,14 +228,14 @@ export function WorkspacePreviewAndFaqSection({
       {/* =====================================================================
           SECTION 10: Architectural Closing Call to Action
          ===================================================================== */}
-      <section className="bg-[#242424] text-[#F7F7F5]">
+      <section className="bg-brand text-workspace">
         <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
             <div className="max-w-2xl space-y-3">
               <h2 className="font-serif text-3xl leading-tight sm:text-5xl">
                 Your next chapter starts here.
               </h2>
-              <p className="text-sm leading-relaxed text-[#DCDCD8] sm:text-base">
+              <p className="text-sm leading-relaxed text-hairline sm:text-base">
                 Search verified universities across {countryCount} destinations, save your
                 shortlist, check requirements and track your applications.
               </p>
@@ -245,7 +245,7 @@ export function WorkspacePreviewAndFaqSection({
               <Link href="/discover">
                 <Button
                   size="lg"
-                  className="border-[#F7F7F5] bg-[#F7F7F5] text-[#191919] hover:border-[#F0F0EE] hover:bg-[#F0F0EE]"
+                  className="border-workspace bg-workspace text-ink hover:border-subtle hover:bg-subtle"
                 >
                   Explore universities
                 </Button>
@@ -254,7 +254,7 @@ export function WorkspacePreviewAndFaqSection({
                 <Button
                   variant="outline"
                   size="lg"
-                  className="border-[#D0D0CC] text-[#F7F7F5] hover:border-[#F7F7F5] hover:bg-[#393939]"
+                  className="border-hairline-strong text-workspace hover:border-workspace hover:bg-ink-secondary"
                 >
                   {isAuthenticated ? "Open workspace" : "Create account"}
                 </Button>

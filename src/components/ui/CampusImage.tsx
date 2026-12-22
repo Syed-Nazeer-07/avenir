@@ -11,7 +11,7 @@ const landmarkFocalPoints: Record<string, string> = {
 /** Render the same licensed campus photo throughout the catalogue. */
 export function CampusImage(props: ImageProps) {
   if (typeof props.src === "string" && !props.src.trim()) {
-    return <div className="absolute inset-0 grid place-items-center bg-[#EDEAF0] text-[#56505A]" role="img" aria-label="Photograph not yet available"><span className="text-xs font-medium">Photo not yet available</span></div>;
+    return <div className="absolute inset-0 grid place-items-center bg-subtle text-ink-muted" role="img" aria-label="Photograph not yet available"><span className="text-xs font-medium">Photo not yet available</span></div>;
   }
   const focalPoint = typeof props.src === "string" ? landmarkFocalPoints[props.src] : undefined;
   return <Image {...props} style={focalPoint ? { objectPosition: focalPoint, ...props.style } : props.style} />;

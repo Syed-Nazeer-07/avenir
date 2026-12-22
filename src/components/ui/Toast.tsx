@@ -30,8 +30,8 @@ export function Toast({
       className={cn(
         "fixed bottom-5 right-5 z-50 flex max-w-md items-center gap-3 rounded-lg border px-4 py-3 text-sm shadow-[0_8px_24px_rgba(24,24,24,0.12)]",
         tone === "error"
-          ? "border-[#EBCAC8] bg-[#FFFFFF] text-[#9E342D]"
-          : "border-[#C3DFD0] bg-[#FFFFFF] text-[#1B1720]",
+          ? "border-[#EBCAC8] bg-white text-[#9E342D]"
+          : "border-[#C3DFD0] bg-white text-ink",
       )}
     >
       {tone === "error" ? (
@@ -44,7 +44,7 @@ export function Toast({
         type="button"
         onClick={onDismiss}
         aria-label="Dismiss notification"
-        className="rounded p-1 text-[#56505A] hover:bg-[#F0EDF1] hover:text-[#1B1720]"
+        className="rounded p-1 text-ink-muted hover:bg-subtle hover:text-ink"
       >
         <X className="h-3.5 w-3.5" aria-hidden="true" />
       </button>

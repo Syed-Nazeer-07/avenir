@@ -28,7 +28,7 @@ export default function PhotoCreditsPage() {
                       <p className="mt-1 text-xs text-ink-secondary">{credit.caption ?? credit.title.replace(/^File:/, "")}</p>
                       <p className="mt-1 text-xs text-ink-secondary">{credit.artist}</p>
                     </div>
-                    <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-forest">
+                    <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-accent">
                       <a href={credit.commonsUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">Original photo</a>
                       {credit.licenseUrl ? <a href={credit.licenseUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">{credit.license}</a> : <span>{credit.license}</span>}
                     </div>

@@ -10,15 +10,15 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const VARIANT_CLASSES: Record<NonNullable<ButtonProps["variant"]>, string> = {
   primary:
-    "bg-[#8A263F] text-[#F6F5F7] border border-[#8A263F] shadow-[0_1px_2px_rgba(34,34,34,0.18)] hover:bg-[#6C1E32] hover:border-[#6C1E32] active:bg-[#53182A]",
+    "bg-brand text-white border border-brand shadow-[0_1px_2px_rgba(34,34,34,0.18)] hover:bg-brand-hover hover:border-brand-hover active:bg-brand-pressed",
   secondary:
-    "bg-[#FFFFFF] text-[#1B1720] border border-[#C6C0C9] shadow-[0_1px_2px_rgba(24,24,24,0.04)] hover:bg-[#F0EDF1] hover:border-[#A197A3] active:bg-[#EDE7EC]",
+    "bg-white text-ink border border-hairline-strong shadow-[0_1px_2px_rgba(24,24,24,0.04)] hover:bg-subtle hover:border-[#99A3AD] active:bg-[#EFF1F3]",
   outline:
-    "bg-transparent text-[#1B1720] border border-[#C6C0C9] hover:bg-[#FFFFFF] hover:border-[#8A263F]",
+    "bg-transparent text-ink border border-hairline-strong hover:bg-white hover:border-accent",
   ghost:
-    "bg-transparent text-[#3E3843] border border-transparent hover:bg-[#F0EDF1] hover:text-[#1B1720]",
+    "bg-transparent text-ink-secondary border border-transparent hover:bg-subtle hover:text-ink",
   danger:
-    "bg-[#9E342D] text-[#FFFFFF] border border-[#9E342D] hover:bg-[#822923] active:bg-[#6E221D]",
+    "bg-[#9E342D] text-white border border-[#9E342D] hover:bg-[#822923] active:bg-[#6E221D]",
 };
 
 const SIZE_CLASSES: Record<NonNullable<ButtonProps["size"]>, string> = {

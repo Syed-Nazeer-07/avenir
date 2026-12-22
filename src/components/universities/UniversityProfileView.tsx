@@ -147,7 +147,7 @@ export function UniversityProfileView({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/discover"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#47414C] hover:text-[#8A263F]"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-secondary hover:text-accent"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           Back to university directory
@@ -155,7 +155,7 @@ export function UniversityProfileView({
 
         <Link
           href={`/destinations/${country.slug}`}
-          className="text-xs font-medium text-[#8A263F] hover:underline"
+          className="text-xs font-medium text-accent hover:underline"
         >
           {country.name} Destination Guide →
         </Link>
@@ -163,8 +163,8 @@ export function UniversityProfileView({
 
       {/* University-Wide Profile Header */}
       <section className="grid gap-6 lg:grid-cols-12 items-stretch">
-        <div className="lg:col-span-7 flex flex-col overflow-hidden rounded-xl border border-[#DDD8DF] bg-[#FFFFFF]">
-          <div className="relative aspect-[16/10] w-full bg-[#F0EDF1]">
+        <div className="lg:col-span-7 flex flex-col overflow-hidden rounded-xl border border-hairline bg-white">
+          <div className="relative aspect-[16/10] w-full bg-subtle">
             <CampusImage
               src={university.heroImage}
               alt={`${university.name} campus architecture`}
@@ -175,7 +175,7 @@ export function UniversityProfileView({
             />
           </div>
           {photoAttribution ? (
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#DDD8DF] px-4 py-2 text-[11px] text-[#56505A]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-hairline px-4 py-2 text-[11px] text-ink-muted">
               <span>
                 Photo: {photoAttribution.artist} ({photoAttribution.license})
               </span>
@@ -183,7 +183,7 @@ export function UniversityProfileView({
                 href={photoAttribution.commonsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline hover:text-[#1B1720]"
+                className="underline hover:text-ink"
               >
                 Wikimedia Commons
               </a>
@@ -195,33 +195,33 @@ export function UniversityProfileView({
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <VerificationBadge status={university.verificationStatus} />
-              <span className="font-mono text-[11px] text-[#56505A]">
+              <span className="font-mono text-[11px] text-ink-muted">
                 Verified {university.lastVerifiedDate} · {university.academicYear}
               </span>
             </div>
 
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#684657]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-ink-secondary">
                 {university.city}, {country.name}
               </p>
-              <h2 className="mt-1 font-serif text-3xl sm:text-4xl leading-tight text-[#1B1720]">
+              <h2 className="mt-1 font-serif text-3xl sm:text-4xl leading-tight text-ink">
                 {university.name}
               </h2>
             </div>
 
-            <p className="text-sm leading-relaxed text-[#47414C]">{university.overview}</p>
+            <p className="text-sm leading-relaxed text-ink-secondary">{university.overview}</p>
           </div>
 
-          <div className="space-y-2.5 border-t border-[#DDD8DF] pt-4 text-xs">
+          <div className="space-y-2.5 border-t border-hairline pt-4 text-xs">
             <div className="flex justify-between gap-3">
-              <span className="text-[#56505A]">Institution governance</span>
-              <span className="font-medium text-[#1B1720] capitalize">
+              <span className="text-ink-muted">Institution governance</span>
+              <span className="font-medium text-ink capitalize">
                 {university.institutionType.replace("_", " ")} · Est. {university.foundedYear}
               </span>
             </div>
             <div className="flex justify-between gap-3">
-              <span className="text-[#56505A]">Est. annual living cost</span>
-              <span className="font-mono font-medium text-[#1B1720]">
+              <span className="text-ink-muted">Est. annual living cost</span>
+              <span className="font-mono font-medium text-ink">
                 {formatMoney(university.estimatedLivingAnnual, university.livingCurrency)} (Estimate)
               </span>
             </div>
@@ -230,7 +230,7 @@ export function UniversityProfileView({
                 href={university.officialWebsiteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-[#8A263F] hover:underline"
+                className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
               >
                 Official website
                 <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -239,7 +239,7 @@ export function UniversityProfileView({
                 href={university.admissionsPortalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-[#8A263F] hover:underline"
+                className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
               >
                 Admissions portal
                 <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -248,7 +248,7 @@ export function UniversityProfileView({
                 href={university.tuitionScheduleUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-[#8A263F] hover:underline"
+                className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
               >
                 Tuition schedule
                 <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -261,39 +261,39 @@ export function UniversityProfileView({
       {/* University-Wide Living & Ranking Context (explicitly separated from program requirements) */}
       <section className="grid gap-4 md:grid-cols-3">
         <Card className="p-5 space-y-1.5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#56505A]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
             University-Wide Living Estimate
           </p>
-          <p className="font-mono text-lg font-semibold text-[#1B1720]">
+          <p className="font-mono text-lg font-semibold text-ink">
             {formatMoney(university.estimatedLivingAnnual, university.livingCurrency)} / year
           </p>
-          <p className="text-xs text-[#47414C] leading-relaxed">{university.livingCostNotes}</p>
+          <p className="text-xs text-ink-secondary leading-relaxed">{university.livingCostNotes}</p>
         </Card>
 
         <Card className="p-5 space-y-1.5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#56505A]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
             Published Ranking Reference
           </p>
-          <p className="text-sm font-bold text-[#1B1720]">
+          <p className="text-sm font-bold text-ink">
             {university.rankingSummary ?? "Not listed"}
           </p>
-          <p className="text-xs text-[#47414C] leading-relaxed">
+          <p className="text-xs text-ink-secondary leading-relaxed">
             {university.rankingMethodologyNote ??
               "Evaluate departmental curriculum and faculty fit directly."}
           </p>
         </Card>
 
         <Card className="p-5 space-y-1.5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#56505A]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
             Institutional Source Record
           </p>
-          <p className="text-sm font-bold text-[#1B1720]">{university.sourceOrganization}</p>
-          <p className="text-xs text-[#47414C] leading-relaxed">{university.campusNotes}</p>
+          <p className="text-sm font-bold text-ink">{university.sourceOrganization}</p>
+          <p className="text-xs text-ink-secondary leading-relaxed">{university.campusNotes}</p>
           <a
             href={university.sourceUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-medium text-[#8A263F] hover:underline pt-1"
+            className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline pt-1"
           >
             Verify university source
             <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -303,13 +303,13 @@ export function UniversityProfileView({
 
       {/* Program-Specific Requirements Section */}
       {activeProgram ? (
-        <section className="space-y-5 border-t border-[#DDD8DF] pt-8">
+        <section className="space-y-5 border-t border-hairline pt-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold tracking-normal text-[#684657]">
+              <p className="text-xs font-semibold tracking-normal text-ink-secondary">
                 Program-Specific Admissions & Fees
               </p>
-              <h3 className="mt-1 font-serif text-2xl sm:text-3xl text-[#1B1720]">
+              <h3 className="mt-1 font-serif text-2xl sm:text-3xl text-ink">
                 Select an academic program
               </h3>
             </div>
@@ -322,13 +322,13 @@ export function UniversityProfileView({
                   onClick={() => setSelectedSlug(prog.slug)}
                   className={`rounded-md border px-3 py-2 text-xs font-medium transition-colors text-left ${
                     prog.slug === activeProgram.slug
-                      ? "border-[#8A263F] bg-[#8A263F] text-[#F6F5F7]"
-                      : "border-[#DDD8DF] bg-[#FFFFFF] text-[#47414C] hover:border-[#C6C0C9]"
+                      ? "border-accent bg-brand text-workspace"
+                      : "border-hairline bg-white text-ink-secondary hover:border-hairline-strong"
                   }`}
                 >
                   <span
                     className={`uppercase font-mono text-[10px] mr-1.5 ${
-                      prog.slug === activeProgram.slug ? "text-[#F1E4E9]" : "text-[#56505A]"
+                      prog.slug === activeProgram.slug ? "text-subtle" : "text-ink-muted"
                     }`}
                   >
                     {prog.degreeLevel}
@@ -340,7 +340,7 @@ export function UniversityProfileView({
           </div>
 
           <Card className="p-6 sm:p-8 space-y-6">
-            <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5 border-b border-[#DDD8DF] pb-6">
+            <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5 border-b border-hairline pb-6">
               <div className="space-y-2 max-w-2xl">
                 <div className="flex flex-wrap items-center gap-2">
                   <VerificationBadge status={activeProgram.verificationStatus} />
@@ -353,13 +353,13 @@ export function UniversityProfileView({
                   <Badge tone="forest">{activeProgram.deliveryLanguage}</Badge>
                   <Badge tone="neutral">{activeProgram.durationMonths} months</Badge>
                 </div>
-                <h4 className="font-serif text-3xl text-[#1B1720]">{activeProgram.name}</h4>
-                <p className="text-sm text-[#47414C]">
+                <h4 className="font-serif text-3xl text-ink">{activeProgram.name}</h4>
+                <p className="text-sm text-ink-secondary">
                   {activeProgram.department} · {activeProgram.subject} ·{" "}
                   {activeProgram.specialization}{" "}
                   <Link
                     href={`/programs/${activeProgram.slug}`}
-                    className="ml-1 font-medium text-[#8A263F] hover:underline"
+                    className="ml-1 font-medium text-accent hover:underline"
                   >
                     Open full program page →
                   </Link>
@@ -408,76 +408,76 @@ export function UniversityProfileView({
 
             {/* Program Metrics Grid */}
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-lg border border-[#DDD8DF] bg-[#F6F5F7] p-4 space-y-1">
-                <p className="text-xs font-semibold text-[#56505A]">Published Tuition</p>
-                <p className="font-mono text-xl font-semibold text-[#1B1720]">
+              <div className="rounded-lg border border-hairline bg-workspace p-4 space-y-1">
+                <p className="text-xs font-semibold text-ink-muted">Published Tuition</p>
+                <p className="font-mono text-xl font-semibold text-ink">
                   {formatMoney(activeProgram.tuitionAnnualAmount, activeProgram.currency)}
                 </p>
-                <p className="text-[11px] font-medium text-[#684657]">{activeProgram.feeCategory}</p>
-                <p className="text-[11px] text-[#47414C] pt-1">{activeProgram.tuitionNotes}</p>
+                <p className="text-[11px] font-medium text-ink-secondary">{activeProgram.feeCategory}</p>
+                <p className="text-[11px] text-ink-secondary pt-1">{activeProgram.tuitionNotes}</p>
               </div>
 
-              <div className="rounded-lg border border-[#DDD8DF] bg-[#F6F5F7] p-4 space-y-1">
-                <p className="text-xs font-semibold text-[#56505A]">Deadlines & Intakes</p>
-                <p className="font-mono text-xl font-semibold text-[#1B1720]">
+              <div className="rounded-lg border border-hairline bg-workspace p-4 space-y-1">
+                <p className="text-xs font-semibold text-ink-muted">Deadlines & Intakes</p>
+                <p className="font-mono text-xl font-semibold text-ink">
                   {deadline?.formattedDate}
                 </p>
-                <p className="text-[11px] font-medium text-[#8A263F]">
+                <p className="text-[11px] font-medium text-accent">
                   {deadline?.label} · {activeProgram.intakeTerms.join(", ")}
                 </p>
-                <p className="text-[11px] text-[#47414C] pt-1">{activeProgram.deadlineNotes}</p>
+                <p className="text-[11px] text-ink-secondary pt-1">{activeProgram.deadlineNotes}</p>
               </div>
 
-              <div className="rounded-lg border border-[#DDD8DF] bg-[#F6F5F7] p-4 space-y-1">
-                <p className="text-xs font-semibold text-[#56505A]">Academic Threshold</p>
-                <p className="font-mono text-xl font-semibold text-[#1B1720]">
+              <div className="rounded-lg border border-hairline bg-workspace p-4 space-y-1">
+                <p className="text-xs font-semibold text-ink-muted">Academic Threshold</p>
+                <p className="font-mono text-xl font-semibold text-ink">
                   {activeProgram.minGpa4Scale !== null
                     ? `~${activeProgram.minGpa4Scale.toFixed(2)} / 4.0`
                     : "Not published (Holistic)"}
                 </p>
-                <p className="text-[11px] text-[#47414C] pt-1">
+                <p className="text-[11px] text-ink-secondary pt-1">
                   {activeProgram.academicRequirementSummary}
                 </p>
               </div>
 
-              <div className="rounded-lg border border-[#DDD8DF] bg-[#F6F5F7] p-4 space-y-1">
-                <p className="text-xs font-semibold text-[#56505A]">Language & Standardized Tests</p>
-                <p className="font-mono text-sm font-bold text-[#1B1720]">
+              <div className="rounded-lg border border-hairline bg-workspace p-4 space-y-1">
+                <p className="text-xs font-semibold text-ink-muted">Language & Standardized Tests</p>
+                <p className="font-mono text-sm font-bold text-ink">
                   {activeProgram.ieltsMin ? `IELTS ${activeProgram.ieltsMin}` : "IELTS: Not published"}
                   {" · "}
                   {activeProgram.toeflMin ? `TOEFL ${activeProgram.toeflMin}` : "TOEFL: Not published"}
                 </p>
-                <p className="text-[11px] font-medium text-[#8A263F] capitalize">
+                <p className="text-[11px] font-medium text-accent capitalize">
                   GRE: {activeProgram.grePolicy.replace("_", " ")}
                 </p>
-                <p className="text-[11px] text-[#47414C] pt-1">{activeProgram.languagePolicyNotes}</p>
-                <p className="text-[11px] text-[#47414C]">{activeProgram.greNotes}</p>
+                <p className="text-[11px] text-ink-secondary pt-1">{activeProgram.languagePolicyNotes}</p>
+                <p className="text-[11px] text-ink-secondary">{activeProgram.greNotes}</p>
               </div>
             </div>
 
             {/* Inline Eligibility Breakdown */}
             {eligibility ? (
-              <div className="rounded-lg border border-[#DDD8DF] bg-[#FFFFFF] p-5 space-y-3">
+              <div className="rounded-lg border border-hairline bg-white p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="h-4 w-4 text-[#8A263F]" aria-hidden="true" />
-                    <h5 className="text-sm font-bold text-[#1B1720]">
+                    <ShieldCheck className="h-4 w-4 text-ink-secondary" aria-hidden="true" />
+                    <h5 className="text-sm font-bold text-ink">
                       Your Profile Eligibility Preview
                     </h5>
                   </div>
                   <EligibilityBadge status={eligibility.status} />
                 </div>
-                <p className="text-xs text-[#47414C] leading-relaxed">
+                <p className="text-xs text-ink-secondary leading-relaxed">
                   {eligibility.qualitativeGuidance}
                 </p>
                 <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 pt-1">
                   {eligibility.criteria.map((c) => (
                     <div
                       key={c.criterion}
-                      className="rounded border border-[#DDD8DF] bg-[#F6F5F7] p-3 space-y-1"
+                      className="rounded border border-hairline bg-workspace p-3 space-y-1"
                     >
-                      <p className="text-[11px] font-semibold text-[#1B1720]">{c.criterion}</p>
-                      <p className="text-[11px] text-[#47414C] leading-relaxed">{c.explanation}</p>
+                      <p className="text-[11px] font-semibold text-ink">{c.criterion}</p>
+                      <p className="text-[11px] text-ink-secondary leading-relaxed">{c.explanation}</p>
                     </div>
                   ))}
                 </div>
@@ -488,12 +488,12 @@ export function UniversityProfileView({
             ) : null}
 
             {/* Linked Scholarships & Cost Estimator Shortcut */}
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#DDD8DF] pt-5 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-5 text-xs">
               <div className="space-y-1">
-                <p className="font-semibold text-[#1B1720]">
+                <p className="font-semibold text-ink">
                   Official Program Source: {activeProgram.sourceOrganization}
                 </p>
-                <p className="font-mono text-[#56505A]">
+                <p className="font-mono text-ink-muted">
                   Academic year {activeProgram.academicYear} · Last verified {activeProgram.lastVerifiedDate} · App fee:{" "}
                   {activeProgram.applicationFeeAmount !== null && activeProgram.applicationFeeCurrency
                     ? formatMoney(activeProgram.applicationFeeAmount, activeProgram.applicationFeeCurrency)
@@ -512,7 +512,7 @@ export function UniversityProfileView({
                   href={activeProgram.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-[#8A263F] hover:underline"
+                  className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
                 >
                   Open official program page
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -521,28 +521,28 @@ export function UniversityProfileView({
             </div>
 
             {linkedScholarships.length > 0 ? (
-              <div className="border-t border-[#DDD8DF] pt-5 space-y-3">
-                <h5 className="text-sm font-bold text-[#1B1720]">
+              <div className="border-t border-hairline pt-5 space-y-3">
+                <h5 className="text-sm font-bold text-ink">
                   Applicable & Associated Scholarships
                 </h5>
                 <div className="grid gap-3 md:grid-cols-2">
                   {linkedScholarships.map((sch) => (
                     <div
                       key={sch.id}
-                      className="rounded-md border border-[#DDD8DF] bg-[#F6F5F7] p-4 space-y-1.5"
+                      className="rounded-md border border-hairline bg-workspace p-4 space-y-1.5"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-semibold text-[#1B1720]">{sch.name}</span>
+                        <span className="text-xs font-semibold text-ink">{sch.name}</span>
                         <Badge tone={sch.fundingCoverage === "fully_funded" ? "verified" : "gold"}>
                           {sch.fundingCoverage.replace("_", " ")}
                         </Badge>
                       </div>
-                      <p className="text-xs text-[#47414C]">{sch.amountSummary}</p>
+                      <p className="text-xs text-ink-secondary">{sch.amountSummary}</p>
                       <a
                         href={sch.sourceUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[11px] font-medium text-[#8A263F] hover:underline"
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-accent hover:underline"
                       >
                         Official award terms
                         <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
