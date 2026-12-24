@@ -1,5 +1,6 @@
 import React from "react";
 import { redirect } from "next/navigation";
+import { getDocumentStoragePolicy } from "@/lib/storage/mode";
 import { DocumentVault } from "@/components/documents/DocumentVault";
 import { AppShell } from "@/components/layout/AppShell";
 import { getCurrentUser } from "@/lib/auth/session";
@@ -29,6 +30,7 @@ export default async function DocumentsPage() {
         initialDocuments={documents}
         applications={applications}
         programs={programs}
+        storagePolicy={getDocumentStoragePolicy()}
       />
     </AppShell>
   );

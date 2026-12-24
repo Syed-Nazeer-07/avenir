@@ -19,6 +19,8 @@ export function AuthWorkspace({
   demoCredentials = null,
   resetSuccess,
   oauthError,
+  oauthConflict,
+  passwordResetAvailable,
 }: {
   nextPath: string;
   initialMode?: AuthMode;
@@ -27,6 +29,8 @@ export function AuthWorkspace({
   demoCredentials?: { email: string; password: string } | null;
   resetSuccess?: boolean;
   oauthError?: boolean;
+  oauthConflict?: boolean;
+  passwordResetAvailable: boolean;
 }) {
   const router = useRouter();
   const [mode, setMode] = useState<AuthMode>(initialMode);
@@ -35,7 +39,7 @@ export function AuthWorkspace({
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(
-    oauthError ? "Google OAuth could not be completed. Use email and password below." : null,
+    oauthConflict ? "This email already has an Avenir account. Sign in with your password, then connect Google in Profile & Settings." : oauthError ? "Google sign-in could not be completed. Try again or use email and password." : null,
   );
   const [infoMessage, setInfoMessage] = useState<string | null>(
     resetSuccess ? "Your password has been updated. Sign in with your new credentials." : null,
@@ -145,7 +149,7 @@ export function AuthWorkspace({
                 ? "Sign in to continue planning your international education."
                 : mode === "register"
                   ? "Save programs, compare universities and manage your applications."
-                  : "Enter the email associated with your Avenir account to receive a secure reset link."}
+                  : passwordResetAvailable ? "Enter the email associated with your Avenir account to receive a secure reset link." : "Password reset email is temporarily unavailable. If you connected Google, return to sign in and use Google."}
             </p>
           </div>
 
@@ -253,7 +257,7 @@ export function AuthWorkspace({
               />
             ) : null}
 
-            <Input
+            {mode !== "reset" || passwordResetAvailable ? <Input
               label="Email address"
               name="email"
               type="email"
@@ -262,7 +266,7 @@ export function AuthWorkspace({
               placeholder="you@university.edu"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-            />
+            /> : null}
 
             {mode !== "reset" ? (
               <div className="space-y-1.5">
@@ -293,7 +297,7 @@ export function AuthWorkspace({
               </div>
             ) : null}
 
-            <Button type="submit" size="lg" loading={loading} className="w-full mt-2">
+            {mode !== "reset" || passwordResetAvailable ? <Button type="submit" size="lg" loading={loading} className="w-full mt-2">
               {mode === "signin" ? (
                 <>
                   <Lock className="h-4 w-4" aria-hidden="true" />
@@ -310,7 +314,7 @@ export function AuthWorkspace({
                   Request reset link
                 </>
               )}
-            </Button>
+            </Button> : null}
 
             {mode === "reset" ? (
               <button
@@ -369,7 +373,7 @@ export function AuthWorkspace({
             priority
             fetchPriority="high"
             quality={82}
-            sizes="(min-width: 1024px) 85vw, 1px"
+            sizes="(min-width: 1024px) 50vw, 1px"
             className="object-cover object-[52%_52%]"
           />
           <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(19,23,28,0.98)_0%,rgba(19,23,28,0.83)_20%,rgba(19,23,28,0.30)_50%,transparent_75%)]" aria-hidden="true" />

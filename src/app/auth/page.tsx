@@ -2,7 +2,7 @@ import React from "react";
 import { redirect } from "next/navigation";
 import { AuthWorkspace } from "@/components/auth/AuthWorkspace";
 import { getCurrentUser, sanitizeRedirectPath } from "@/lib/auth/session";
-import { isDemoModeEnabled, isGoogleOAuthConfigured } from "@/lib/config/env";
+import { isDemoModeEnabled, isGoogleOAuthConfigured, isPasswordResetAvailable } from "@/lib/config/env";
 
 export default async function AuthPage({
   searchParams,
@@ -35,6 +35,8 @@ export default async function AuthPage({
       }
       resetSuccess={params.reset === "success"}
       oauthError={params.error === "oauth_unavailable"}
+      oauthConflict={params.error === "account_link_required"}
+      passwordResetAvailable={isPasswordResetAvailable()}
     />
   );
 }

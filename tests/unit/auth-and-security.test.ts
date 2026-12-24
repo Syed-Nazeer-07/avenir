@@ -14,7 +14,7 @@ import { syncExchangeRates, getLatestFxSyncRun } from "@/lib/currency/sync";
 import { invalidateCatalogueCache } from "@/lib/db/cache";
 import { resetSeedStateForTests } from "@/lib/db/seed";
 import { resetDbCacheForTests } from "@/lib/db/sqlite";
-import { createUserAccount, updateUserProfile } from "@/lib/db/repositories/users";
+import { createUserAccount, ensureLocalUserForExternalAuth, ExternalAccountConflictError, hasExternalSignIn, updateUserProfile } from "@/lib/db/repositories/users";
 import {
   createApplication,
   createRoadmapMilestone,
@@ -80,6 +80,32 @@ describe("Password hashing, reset tokens, and document security", () => {
       hashPassword("AnotherPass88!"),
     );
     expect(secondUse).toBe(false);
+  });
+
+  it("requires explicit same-account linking instead of merging password accounts by email", async () => {
+    const local = await createUserAccount({
+      email: "link-test@avenir.edu", password: "LinkPass123!", fullName: "Link test",
+    });
+    const identity = { id: "google-link-test", email: local.email, fullName: "Google test" };
+    await expect(ensureLocalUserForExternalAuth(identity)).rejects.toBeInstanceOf(ExternalAccountConflictError);
+    await expect(ensureLocalUserForExternalAuth({ ...identity, linkToUserId: "another-user" })).rejects.toBeInstanceOf(ExternalAccountConflictError);
+    expect(await hasExternalSignIn(local.id)).toBe(false);
+    expect((await ensureLocalUserForExternalAuth({...identity, linkToUserId: local.id})).id).toBe(local.id);
+    expect(await hasExternalSignIn(local.id)).toBe(true);
+    expect((await ensureLocalUserForExternalAuth(identity)).id).toBe(local.id);
+    await expect(ensureLocalUserForExternalAuth({...identity, linkToUserId: "another-user"})).rejects.toBeInstanceOf(ExternalAccountConflictError);
+    const newUser = await ensureLocalUserForExternalAuth({ id: "google-new-test", email: "new-google@avenir.edu", fullName: "New Google" });
+    expect(newUser.password_hash).toBeNull();
+    expect(await createPasswordResetToken(newUser.email)).toBeNull();
+  });
+
+  it("invalidates all outstanding reset links after a successful reset", async () => {
+    const local = await createUserAccount({ email: "reset-concurrent@avenir.edu", password: "InitialPass123!", fullName: "Reset tests" });
+    const one = await createPasswordResetToken(local.email);
+    const two = await createPasswordResetToken(local.email);
+    expect(one && two).toBeTruthy();
+    const outcomes = await Promise.all([one, two].map((token) => consumePasswordResetToken(token!.rawToken, hashPassword("NewPassword123!"))));
+    expect(outcomes.filter(Boolean)).toHaveLength(1);
   });
 
   it("validates uploaded document extensions and magic bytes strictly", () => {

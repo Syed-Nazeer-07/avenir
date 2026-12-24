@@ -22,7 +22,7 @@ import {
   getProgramBySlug,
   searchProgramsPaginated,
 } from "@/lib/db/repositories/catalogue";
-import { createUserAccount, getUserProfile, updateUserProfile } from "@/lib/db/repositories/users";
+import { createUserAccount, ensureLocalUserForExternalAuth, ExternalAccountConflictError, getUserProfile, updateUserProfile } from "@/lib/db/repositories/users";
 import {
   addApplicationTask,
   createApplication,
@@ -36,6 +36,7 @@ import {
   deleteStudentDocumentRecord,
   getOwnedDocumentRecord,
   insertStudentDocument,
+  readOwnedDocumentPayload,
   listApplications,
   listFinancialPlans,
   listRoadmapMilestones,
@@ -88,12 +89,13 @@ beforeAll(async () => {
   await pg.exec(readMigration("0008_catalogue_accuracy_and_urls.sql"));
   await pg.exec(readMigration("0009_catalogue_global_expansion.sql"));
   await pg.exec(readMigration("0010_catalogue_photo_coverage.sql"));
+  await pg.exec(readMigration("20261224131652_secure_identity_and_document_storage.sql"));
 
   await pg.exec(`
     GRANT USAGE ON SCHEMA public TO avenir_student;
     GRANT USAGE ON SCHEMA auth TO avenir_student;
     GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO avenir_student;
-    REVOKE ALL ON TABLE public.rate_limit_entries FROM avenir_student;
+    REVOKE ALL ON TABLE public.rate_limit_entries, public.external_auth_identities, public.document_payloads FROM avenir_student;
   `);
 
   process.env.AVENIR_DB_DRIVER = "postgres";
@@ -139,6 +141,28 @@ describe("PostgreSQL runtime & RLS integration suite (PGlite)", () => {
     expect(scholarships.length).toBeGreaterThanOrEqual(64);
     expect(paginated.total).toBeGreaterThan(30);
     expect(paginated.items).toHaveLength(15);
+  });
+
+  it("persists owner-scoped document bytes atomically and binds only explicitly linked identities", async () => {
+    const owner = await createUserAccount({email: "vault-owner@example.test", password: "OwnerPass123!", fullName: "Vault owner"});
+    const other = await createUserAccount({email: "vault-other@example.test", password: "OtherPass123!", fullName: "Other user"});
+    const identity = {id: "google-vault-owner", email: owner.email, fullName: "Owner"};
+    await expect(ensureLocalUserForExternalAuth(identity)).rejects.toBeInstanceOf(ExternalAccountConflictError);
+    expect((await ensureLocalUserForExternalAuth({...identity, linkToUserId: owner.id})).id).toBe(owner.id);
+    expect((await ensureLocalUserForExternalAuth(identity)).id).toBe(owner.id);
+
+    const payload = Buffer.from("%PDF-1.7\nSynthetic test document");
+    const id = crypto.randomUUID();
+    const input = {id, userId: owner.id, applicationId: null, category: "transcript" as const, originalFilename: "test.pdf", storagePath: `db:${id}`, mimeType: "application/pdf", sizeBytes: payload.length, notes: ""};
+    await insertStudentDocument(input, payload);
+    expect(await readOwnedDocumentPayload(owner.id, id)).toEqual(payload);
+    expect(await readOwnedDocumentPayload(other.id, id)).toBeNull();
+    expect(await deleteStudentDocumentRecord(other.id, id)).toBeNull();
+    expect(await deleteStudentDocumentRecord(owner.id, id)).toBe(`db:${id}`);
+    expect(await readOwnedDocumentPayload(owner.id, id)).toBeNull();
+    const oversizedId = crypto.randomUUID();
+    await expect(insertStudentDocument({...input, id: oversizedId, storagePath: `db:${oversizedId}`, sizeBytes: 4194305}, Buffer.alloc(4194305))).rejects.toThrow("Invalid document payload or size");
+    expect(await getOwnedDocumentRecord(owner.id, oversizedId)).toBeNull();
   });
 
   it("executes full repository CRUD, atomic transactions, CHECK constraints, and DB rate limiting on PostgreSQL", async () => {

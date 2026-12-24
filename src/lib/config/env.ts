@@ -54,6 +54,11 @@ export function isSmtpConfigured(): boolean {
   return Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
 }
 
+/** Email password reset needs a real delivery channel (or an explicit local-only demo). */
+export function isPasswordResetAvailable(): boolean {
+  return isSmtpConfigured() || isDevResetLinkAllowed();
+}
+
 export function isDirectGoogleOAuthConfigured(): boolean {
   return Boolean(
     process.env.GOOGLE_CLIENT_ID?.trim() && process.env.GOOGLE_CLIENT_SECRET?.trim(),

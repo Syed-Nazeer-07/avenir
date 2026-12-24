@@ -7,7 +7,6 @@ import {
   extractClientIdentifier,
   rateLimitErrorResponse,
 } from "@/lib/security/rate-limit";
-import { createSupabaseServerClient, isSupabaseServerConfigured } from "@/lib/supabase/server";
 import { registerSchema } from "@/lib/validation/schemas";
 
 export async function POST(request: Request) {
@@ -28,21 +27,6 @@ export async function POST(request: Request) {
   const existing = await findUserByEmail(parsed.data.email);
   if (existing) {
     return jsonError("An account with this email address already exists.", 409);
-  }
-
-  if (isSupabaseServerConfigured()) {
-    try {
-      const supabase = await createSupabaseServerClient();
-      await supabase.auth.signUp({
-        email: parsed.data.email,
-        password: parsed.data.password,
-        options: {
-          data: { full_name: parsed.data.fullName, role: "student" },
-        },
-      });
-    } catch {
-      // Configured database registration remains authoritative fallback
-    }
   }
 
   const created = await createUserAccount({

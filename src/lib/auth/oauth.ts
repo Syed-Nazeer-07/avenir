@@ -3,6 +3,7 @@ import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 export const OAUTH_STATE_COOKIE = "avenir_oauth_state";
 export const OAUTH_NEXT_COOKIE = "avenir_oauth_next";
 export const OAUTH_VERIFIER_COOKIE = "avenir_oauth_verifier";
+export const OAUTH_LINK_COOKIE = "avenir_oauth_link";
 
 export function createPkcePair(): {
   codeVerifier: string;

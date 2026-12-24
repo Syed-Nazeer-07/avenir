@@ -32,10 +32,12 @@ export function DocumentVault({
   initialDocuments,
   applications,
   programs,
+  storagePolicy,
 }: {
   initialDocuments: StudentDocument[];
   applications: ApplicationRecord[];
   programs: EnrichedProgram[];
+  storagePolicy: { mode: string; maximumBytes: number; accountQuota: number | null };
 }) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [documents, setDocuments] = useState<StudentDocument[]>(initialDocuments);
@@ -45,6 +47,9 @@ export function DocumentVault({
   const [notes, setNotes] = useState("");
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const usedBytes = documents.reduce((sum, doc) => sum + doc.sizeBytes, 0);
 
   const programMap = useMemo(
     () => new Map(programs.map((p) => [p.program.id, p])),
@@ -73,12 +78,17 @@ export function DocumentVault({
   async function handleUpload(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    setNotice(null);
     const file = fileInputRef.current?.files?.[0];
     if (!file) {
       setError("Please select a PDF, DOCX, PNG, or JPG file.");
       return;
     }
 
+    if (file.size > storagePolicy.maximumBytes) {
+      setError(`This file exceeds the ${formatBytes(storagePolicy.maximumBytes)} limit.`);
+      return;
+    }
     setUploading(true);
     try {
       const formData = new FormData();
@@ -91,13 +101,14 @@ export function DocumentVault({
         method: "POST",
         body: formData,
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         setError(data.error ?? "Upload failed.");
         return;
       }
       setDocuments((prev) => [data.item, ...prev]);
       setNotes("");
+      setNotice("Document uploaded successfully.");
       if (fileInputRef.current) fileInputRef.current.value = "";
     } catch {
       setError("Network error uploading document.");
@@ -107,10 +118,21 @@ export function DocumentVault({
   }
 
   async function handleDelete(docId: string) {
-    const res = await fetch(`/api/documents/${docId}`, { method: "DELETE" });
-    if (res.ok) {
+    setError(null);
+    setNotice(null);
+    setDeletingId(docId);
+    try {
+      const res = await fetch(`/api/documents/${docId}`, { method: "DELETE" });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(data.error ?? "Could not delete the file.");
+        return;
+      }
       setDocuments((prev) => prev.filter((d) => d.id !== docId));
-    }
+      setNotice("Document removed.");
+    } catch {
+      setError("Could not delete the file. Check your connection and try again.");
+    } finally { setDeletingId(null); }
   }
 
   return (
@@ -122,9 +144,20 @@ export function DocumentVault({
         </div>
         <h2 className="mt-1 font-serif text-3xl text-ink">Document Workspace</h2>
         <p className="mt-1 text-sm text-ink-secondary">
-          Files are verified by signature, stored outside public directories, and accessible exclusively to your account.
+          Your application files are private and are never served from the public website.
         </p>
       </div>
+
+      {storagePolicy.accountQuota ? (
+        <div className="rounded-lg border border-hairline bg-white p-4">
+          <div className="flex justify-between gap-2 text-sm"><span className="font-semibold text-ink">Storage used</span><span className="tabular-nums text-ink-secondary">{formatBytes(usedBytes)} / {formatBytes(storagePolicy.accountQuota)}</span></div>
+          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-subtle" role="progressbar" aria-label="Storage used" aria-valuenow={Math.min(100, Math.round(100 * usedBytes / storagePolicy.accountQuota))} aria-valuemin={0} aria-valuemax={100}>
+            <div className="h-full rounded-full bg-brand" style={{width: `${Math.min(100, 100 * usedBytes / storagePolicy.accountQuota)}%`}} />
+          </div>
+        </div>
+      ) : null}
+      {notice ? <p role="status" className="rounded-lg border border-hairline bg-white p-3 text-sm text-ink">{notice}</p> : null}
+      {storagePolicy.mode === "unavailable" ? <p role="alert" className="rounded-lg border border-hairline bg-white p-3 text-sm text-ink">Private storage is temporarily unavailable.</p> : null}
 
       {/* Upload Form */}
       <Card className="p-6">
@@ -135,12 +168,13 @@ export function DocumentVault({
                 htmlFor="doc-upload-file"
                 className="block text-xs font-medium tracking-wide text-ink-secondary mb-1.5"
               >
-                Select file (PDF, DOCX, PNG, JPG · max 10 MB)
+                Select file (PDF, DOCX, PNG, JPG · max {formatBytes(storagePolicy.maximumBytes)})
               </label>
               <input
                 ref={fileInputRef}
                 id="doc-upload-file"
                 type="file"
+                disabled={storagePolicy.mode === "unavailable"}
                 accept=".pdf,.docx,.png,.jpg,.jpeg"
                 className="block w-full text-xs text-ink-secondary file:mr-3 file:rounded-md file:border file:border-hairline-strong file:bg-workspace file:px-3 file:py-2 file:text-xs file:font-medium file:text-ink hover:file:bg-subtle"
               />
@@ -181,7 +215,7 @@ export function DocumentVault({
                 onChange={(e) => setNotes(e.target.value)}
               />
             </div>
-            <Button type="submit" loading={uploading} className="shrink-0">
+            <Button type="submit" loading={uploading} disabled={storagePolicy.mode === "unavailable"} className="shrink-0">
               <Upload className="h-4 w-4" aria-hidden="true" />
               Upload securely
             </Button>
@@ -260,17 +294,16 @@ export function DocumentVault({
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                <a href={`/api/documents/${doc.id}/download`}>
-                  <Button type="button" variant="secondary" size="sm">
-                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                    Download
-                  </Button>
+                <a href={`/api/documents/${doc.id}/download`} className="inline-flex min-h-9 items-center gap-2 rounded-md border border-hairline-strong bg-white px-3 text-xs font-semibold text-ink hover:bg-subtle">
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" /> Download
                 </a>
                 <Button
                   type="button"
                   variant="ghost"
                   size="sm"
                   aria-label={`Delete document ${doc.originalFilename}`}
+                  disabled={deletingId !== null}
+                  loading={deletingId === doc.id}
                   onClick={() => handleDelete(doc.id)}
                   className="text-ink-muted hover:text-[#9E342D]"
                 >

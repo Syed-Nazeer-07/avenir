@@ -2,17 +2,19 @@ import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import {
+  OAUTH_LINK_COOKIE,
   OAUTH_NEXT_COOKIE,
   OAUTH_STATE_COOKIE,
   OAUTH_VERIFIER_COOKIE,
   verifyOAuthStateEqual,
 } from "@/lib/auth/oauth";
-import { createSessionForUser, sanitizeRedirectPath } from "@/lib/auth/session";
+import { createSessionForUser, getCurrentUser, sanitizeRedirectPath } from "@/lib/auth/session";
 import { isDirectGoogleOAuthConfigured } from "@/lib/config/env";
-import { ensureLocalUserForExternalAuth } from "@/lib/db/repositories/users";
+import { ExternalAccountConflictError, ensureLocalUserForExternalAuth } from "@/lib/db/repositories/users";
 import { createSupabaseServerClient, isSupabaseServerConfigured } from "@/lib/supabase/server";
 
 function clearOAuthCookies(response: NextResponse): NextResponse {
+  response.cookies.delete(OAUTH_LINK_COOKIE);
   response.cookies.delete(OAUTH_STATE_COOKIE);
   response.cookies.delete(OAUTH_NEXT_COOKIE);
   response.cookies.delete(OAUTH_VERIFIER_COOKIE);
@@ -25,28 +27,39 @@ export async function GET(request: Request) {
   const state = requestUrl.searchParams.get("state");
   const cookieStore = await cookies();
   const nextPath = sanitizeRedirectPath(
-    requestUrl.searchParams.get("next") ?? cookieStore.get(OAUTH_NEXT_COOKIE)?.value,
+    cookieStore.get(OAUTH_NEXT_COOKIE)?.value,
   );
   const origin = process.env.NEXT_PUBLIC_APP_URL || requestUrl.origin;
+
+  const linkUserId = cookieStore.get(OAUTH_LINK_COOKIE)?.value;
+  if (linkUserId && (await getCurrentUser())?.id !== linkUserId) {
+    return clearOAuthCookies(NextResponse.redirect(new URL("/auth?next=/profile", origin)));
+  }
+  const fail = (error?: unknown) => clearOAuthCookies(NextResponse.redirect(new URL(
+    linkUserId ? "/profile?provider=error" :
+    error instanceof ExternalAccountConflictError ? "/auth?error=account_link_required" : "/auth?error=oauth_unavailable",
+    origin,
+  )));
 
   // 1. Supabase OAuth PKCE callback
   if (code && !state && isSupabaseServerConfigured()) {
     try {
       const supabase = await createSupabaseServerClient();
       const { data, error } = await supabase.auth.exchangeCodeForSession(code);
-      if (!error && data.user?.email) {
+      if (!error && data.user?.email && data.user.email_confirmed_at) {
         const localUser = await ensureLocalUserForExternalAuth({
           id: data.user.id,
           email: data.user.email,
           fullName:
             (data.user.user_metadata?.full_name as string | undefined) ?? "Student",
           role: data.user.app_metadata?.role === "admin" ? "admin" : "student",
+          linkToUserId: linkUserId,
         });
         await createSessionForUser(localUser.id);
         return clearOAuthCookies(NextResponse.redirect(new URL(nextPath, origin)));
       }
-    } catch {
-      // fall through to direct Google check or error redirect
+    } catch (error) {
+      return fail(error);
     }
   }
 
@@ -88,15 +101,16 @@ export async function GET(request: Request) {
                 email_verified?: boolean;
                 name?: string;
               };
-              if (userInfo.email && userInfo.email_verified === true) {
+              if (userInfo.sub && userInfo.email && userInfo.email_verified === true) {
                 const deterministicId = `google-${createHash("sha256")
-                  .update(userInfo.sub ?? userInfo.email)
+                  .update(userInfo.sub)
                   .digest("hex")
                   .slice(0, 24)}`;
                 const localUser = await ensureLocalUserForExternalAuth({
                   id: deterministicId,
                   email: userInfo.email,
                   fullName: userInfo.name ?? userInfo.email.split("@")[0] ?? "Student",
+                  linkToUserId: linkUserId,
                 });
                 await createSessionForUser(localUser.id);
                 return clearOAuthCookies(NextResponse.redirect(new URL(nextPath, origin)));
@@ -104,11 +118,11 @@ export async function GET(request: Request) {
             }
           }
         }
-      } catch {
-        // fall through to auth error
+      } catch (error) {
+        return fail(error);
       }
     }
   }
 
-  return clearOAuthCookies(NextResponse.redirect(new URL("/auth?error=oauth_unavailable", origin)));
+  return fail();
 }

@@ -80,5 +80,5 @@ export async function deletePrivateSupabaseDocument(storagePath: string): Promis
     method: "DELETE",
     headers: getSupabaseStorageHeaders(),
   });
-  return res.ok;
+  return res.ok || res.status === 404;
 }

@@ -7,6 +7,7 @@ import {
   isSupabaseConfigured,
   isSupabaseStorageConfigured,
 } from "@/lib/config/env";
+import { getDocumentStoragePolicy } from "@/lib/storage/mode";
 import { getActiveDbDriverName } from "@/lib/db/adapter";
 import { checkPostgresHealth, verifyPostgresSchema } from "@/lib/db/postgres";
 import {
@@ -40,7 +41,7 @@ export async function GET() {
       ]);
 
     return NextResponse.json({
-      status: "ok",
+      status: activeDriver === "postgres" && !pgSchema.valid ? "degraded" : "ok",
       driver: activeDriver,
       catalogue: {
         countries: countries.length,
@@ -56,17 +57,18 @@ export async function GET() {
         supabaseAuth: isSupabaseConfigured(),
         googleOAuth: isGoogleOAuthConfigured(),
         supabaseStorage: isSupabaseStorageConfigured(),
+        documentStorage: getDocumentStoragePolicy().mode,
         smtpEmail: isSmtpConfigured(),
         cronConfigured: Boolean(process.env.CRON_SECRET),
         fxRateDate: rates.USD.rateDate,
         demoMode: isDemoModeEnabled(),
       },
-    });
-  } catch (err) {
+    }, {status: activeDriver === "postgres" && !pgSchema.valid ? 503 : 200, headers: {"Cache-Control": "no-store"}});
+  } catch {
     return NextResponse.json(
       {
         status: "error",
-        error: err instanceof Error ? err.message : "Database initialization failed",
+        error: "Database initialization failed",
       },
       { status: 500 },
     );

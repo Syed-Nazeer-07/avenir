@@ -81,46 +81,95 @@ export async function createUserAccount(params: {
   };
 }
 
+export class ExternalAccountConflictError extends Error {
+  constructor() {
+    super("This email belongs to an existing account. Sign in with your password and connect Google in Profile & Settings.");
+    this.name = "ExternalAccountConflictError";
+  }
+}
+
+export async function hasExternalSignIn(userId: string): Promise<boolean> {
+  await ensureSeeded();
+  const db = getDbClient();
+  const user = await findUserById(userId);
+  if (!user) return false;
+  if (user.password_hash === null) return true;
+  return Boolean(await db.queryOne(
+    "SELECT identity_id FROM external_auth_identities WHERE user_id = $1 LIMIT 1",
+    [userId],
+  ));
+}
+
+/** Call only with a stable, authenticated provider identity and verified email. */
 export async function ensureLocalUserForExternalAuth(params: {
   id: string;
   email: string;
   fullName: string;
   role?: "student" | "admin";
+  linkToUserId?: string;
 }): Promise<DbUserRow> {
   await ensureSeeded();
   const db = getDbClient();
   const normalizedEmail = params.email.toLowerCase().trim();
-  const existingById = await db.queryOne<DbUserRow>(
-    "SELECT id, email, password_hash, full_name, role FROM users WHERE id = $1",
-    [params.id],
-  );
-  if (existingById) return existingById;
-
-  const existingByEmail = await db.queryOne<DbUserRow>(
-    "SELECT id, email, password_hash, full_name, role FROM users WHERE email = $1",
-    [normalizedEmail],
-  );
-  if (existingByEmail) return existingByEmail;
-
-  const role = params.role ?? "student";
-  await db.transaction(async (tx) => {
-    await tx.execute(
-      "INSERT INTO users (id, email, password_hash, full_name, role) VALUES ($1, $2, NULL, $3, $4) ON CONFLICT (id) DO NOTHING",
-      [params.id, normalizedEmail, params.fullName.trim() || "Student", role],
+  return db.transaction(async (tx) => {
+    const linked = await tx.queryOne<DbUserRow>(
+      `SELECT u.id, u.email, u.password_hash, u.full_name, u.role
+       FROM external_auth_identities e JOIN users u ON u.id = e.user_id
+       WHERE e.identity_id = $1`, [params.id],
     );
+    const existingById = linked ?? await tx.queryOne<DbUserRow>(
+      "SELECT id, email, password_hash, full_name, role FROM users WHERE id = $1",
+      [params.id],
+    );
+    if (existingById) {
+      if (params.linkToUserId && existingById.id !== params.linkToUserId) {
+        throw new ExternalAccountConflictError();
+      }
+      return existingById;
+    }
+
+    const existingByEmail = await tx.queryOne<DbUserRow>(
+      "SELECT id, email, password_hash, full_name, role FROM users WHERE email = $1",
+      [normalizedEmail],
+    );
+    if (params.linkToUserId) {
+      if (!existingByEmail || existingByEmail.id !== params.linkToUserId) {
+        throw new ExternalAccountConflictError();
+      }
+      await tx.execute(
+        "INSERT INTO external_auth_identities (identity_id, user_id) VALUES ($1, $2) ON CONFLICT (identity_id) DO NOTHING",
+        [params.id, existingByEmail.id],
+      );
+      const binding = await tx.queryOne<{ user_id: string }>(
+        "SELECT user_id FROM external_auth_identities WHERE identity_id = $1", [params.id],
+      );
+      if (binding?.user_id !== existingByEmail.id) throw new ExternalAccountConflictError();
+      return existingByEmail;
+    }
+
+    // Email alone is not proof that a password account belongs to this identity.
+    if (existingByEmail) throw new ExternalAccountConflictError();
+
+    const fullName = params.fullName.trim() || "Student";
+    const role = params.role ?? "student";
+    const inserted = await tx.execute(
+      "INSERT INTO users (id, email, password_hash, full_name, role) VALUES ($1, $2, NULL, $3, $4) ON CONFLICT DO NOTHING",
+      [params.id, normalizedEmail, fullName, role],
+    );
+    if (!inserted.rowCount) {
+      const concurrent = await tx.queryOne<DbUserRow>(
+        "SELECT id, email, password_hash, full_name, role FROM users WHERE id = $1",
+        [params.id],
+      );
+      if (!concurrent) throw new ExternalAccountConflictError();
+      return concurrent;
+    }
     await tx.execute(
       "INSERT INTO profiles (user_id, onboarding_completed) VALUES ($1, $2) ON CONFLICT (user_id) DO NOTHING",
       [params.id, false],
     );
+    return { id: params.id, email: normalizedEmail, password_hash: null, full_name: fullName, role };
   });
-
-  return {
-    id: params.id,
-    email: normalizedEmail,
-    password_hash: null,
-    full_name: params.fullName.trim() || "Student",
-    role,
-  };
 }
 
 export async function getUserProfile(userId: string): Promise<UserProfile | null> {

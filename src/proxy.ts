@@ -38,11 +38,8 @@ export function proxy(request: NextRequest) {
   }
 
   const hasLocalSession = Boolean(request.cookies.get("avenir_session")?.value);
-  const hasSupabaseSession = request.cookies
-    .getAll()
-    .some((cookie) => cookie.name.startsWith("sb-") && cookie.name.includes("auth-token"));
 
-  if (!hasLocalSession && !hasSupabaseSession) {
+  if (!hasLocalSession) {
     const loginUrl = new URL("/auth", request.url);
     loginUrl.searchParams.set("next", `${pathname}${search}`);
     return NextResponse.redirect(loginUrl);

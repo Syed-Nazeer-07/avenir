@@ -23,7 +23,7 @@ import {
   getProgramBySlug,
   searchProgramsPaginated,
 } from "@/lib/db/repositories/catalogue";
-import { createUserAccount, getUserProfile, updateUserProfile } from "@/lib/db/repositories/users";
+import { createUserAccount, ensureLocalUserForExternalAuth, ExternalAccountConflictError, getUserProfile, updateUserProfile } from "@/lib/db/repositories/users";
 import {
   addApplicationTask,
   createApplication,
@@ -37,6 +37,7 @@ import {
   deleteStudentDocumentRecord,
   getOwnedDocumentRecord,
   insertStudentDocument,
+  readOwnedDocumentPayload,
   listApplications,
   listFinancialPlans,
   listRoadmapMilestones,
@@ -107,6 +108,7 @@ describe.skipIf(!nativePgUrl)("Native PostgreSQL pg.Pool TCP integration suite",
         "0008_catalogue_accuracy_and_urls.sql",
         "0009_catalogue_global_expansion.sql",
         "0010_catalogue_photo_coverage.sql",
+        "20261224131652_secure_identity_and_document_storage.sql",
       ]) {
         await bootstrapClient.query(readMigrationVerbatim(migration));
       }
@@ -115,7 +117,7 @@ describe.skipIf(!nativePgUrl)("Native PostgreSQL pg.Pool TCP integration suite",
         GRANT USAGE ON SCHEMA public TO avenir_student;
         GRANT USAGE ON SCHEMA auth TO avenir_student;
         GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO avenir_student;
-        REVOKE ALL ON TABLE public.rate_limit_entries FROM avenir_student;
+        REVOKE ALL ON TABLE public.rate_limit_entries, public.external_auth_identities, public.document_payloads FROM avenir_student;
       `);
     } finally {
       await bootstrapClient.end();
@@ -149,7 +151,7 @@ describe.skipIf(!nativePgUrl)("Native PostgreSQL pg.Pool TCP integration suite",
     }
   }, 30_000);
 
-  it("routes all queries through real pg.Pool TCP and passes full 23-table schema verification", async () => {
+  it("routes all queries through real pg.Pool TCP and passes full 25-table schema verification", async () => {
     expect(getTestPgExecutor()).toBeNull();
     expect(getPgPool()).not.toBeNull();
     expect(getDatabaseDriver(true)).toBe("postgres");
@@ -174,6 +176,28 @@ describe.skipIf(!nativePgUrl)("Native PostgreSQL pg.Pool TCP integration suite",
     expect(scholarships).toHaveLength(64);
     expect(paginated.total).toBeGreaterThan(30);
     expect(paginated.items).toHaveLength(15);
+  });
+
+  it("persists owner-scoped document bytes atomically and binds only explicitly linked identities", async () => {
+    const owner = await createUserAccount({email: "vault-owner@example.test", password: "OwnerPass123!", fullName: "Vault owner"});
+    const other = await createUserAccount({email: "vault-other@example.test", password: "OtherPass123!", fullName: "Other user"});
+    const identity = {id: "google-vault-owner", email: owner.email, fullName: "Owner"};
+    await expect(ensureLocalUserForExternalAuth(identity)).rejects.toBeInstanceOf(ExternalAccountConflictError);
+    expect((await ensureLocalUserForExternalAuth({...identity, linkToUserId: owner.id})).id).toBe(owner.id);
+    expect((await ensureLocalUserForExternalAuth(identity)).id).toBe(owner.id);
+
+    const payload = Buffer.from("%PDF-1.7\nSynthetic test document");
+    const id = crypto.randomUUID();
+    const input = {id, userId: owner.id, applicationId: null, category: "transcript" as const, originalFilename: "test.pdf", storagePath: `db:${id}`, mimeType: "application/pdf", sizeBytes: payload.length, notes: ""};
+    await insertStudentDocument(input, payload);
+    expect(await readOwnedDocumentPayload(owner.id, id)).toEqual(payload);
+    expect(await readOwnedDocumentPayload(other.id, id)).toBeNull();
+    expect(await deleteStudentDocumentRecord(other.id, id)).toBeNull();
+    expect(await deleteStudentDocumentRecord(owner.id, id)).toBe(`db:${id}`);
+    expect(await readOwnedDocumentPayload(owner.id, id)).toBeNull();
+    const oversizedId = crypto.randomUUID();
+    await expect(insertStudentDocument({...input, id: oversizedId, storagePath: `db:${oversizedId}`, sizeBytes: 4194305}, Buffer.alloc(4194305))).rejects.toThrow("Invalid document payload or size");
+    expect(await getOwnedDocumentRecord(owner.id, oversizedId)).toBeNull();
   });
 
   it("executes CRUD, notifications, FX sync, concurrent writes, transactions, and rate limiting over pg.Pool", async () => {

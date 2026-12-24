@@ -3,7 +3,6 @@ import { jsonError, safeJson } from "@/lib/api/http";
 import { verifyPassword } from "@/lib/auth/password";
 import { createSessionForUser } from "@/lib/auth/session";
 import {
-  ensureLocalUserForExternalAuth,
   findUserByEmail,
   getUserProfile,
 } from "@/lib/db/repositories/users";
@@ -12,7 +11,6 @@ import {
   extractClientIdentifier,
   rateLimitErrorResponse,
 } from "@/lib/security/rate-limit";
-import { createSupabaseServerClient, isSupabaseServerConfigured } from "@/lib/supabase/server";
 import { loginSchema } from "@/lib/validation/schemas";
 
 export async function POST(request: Request) {
@@ -44,39 +42,6 @@ export async function POST(request: Request) {
       },
       onboardingCompleted: profile?.onboardingCompleted ?? false,
     });
-  }
-
-  if (isSupabaseServerConfigured()) {
-    try {
-      const supabase = await createSupabaseServerClient();
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email: parsed.data.email,
-        password: parsed.data.password,
-      });
-
-      if (!error && data.user) {
-        const localUser = await ensureLocalUserForExternalAuth({
-          id: data.user.id,
-          email: data.user.email ?? parsed.data.email,
-          fullName:
-            (data.user.user_metadata?.full_name as string | undefined) ?? "Student",
-          role: data.user.app_metadata?.role === "admin" ? "admin" : "student",
-        });
-        await createSessionForUser(localUser.id);
-        const profile = await getUserProfile(localUser.id);
-        return NextResponse.json({
-          user: {
-            id: localUser.id,
-            email: localUser.email,
-            fullName: localUser.full_name,
-            role: localUser.role,
-          },
-          onboardingCompleted: profile?.onboardingCompleted ?? false,
-        });
-      }
-    } catch {
-      // fall through to uniform 401
-    }
   }
 
   return jsonError("Email or password does not match our records.", 401);

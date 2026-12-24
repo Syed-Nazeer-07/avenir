@@ -14,6 +14,7 @@ import {
 } from "@/lib/db/repositories/catalogue";
 import { getUserProfile } from "@/lib/db/repositories/users";
 import { ensureSeeded } from "@/lib/db/seed";
+import { DATABASE_DOCUMENT_COUNT, DATABASE_DOCUMENT_QUOTA, DATABASE_TOTAL_COUNT, DATABASE_TOTAL_QUOTA, DocumentQuotaError, HOSTED_DOCUMENT_BYTES } from "@/lib/storage/policy";
 import { generateRoadmapMilestones } from "@/lib/roadmap/generator";
 import type {
   ApplicationRecord,
@@ -555,41 +556,65 @@ export async function insertStudentDocument(input: {
   mimeType: string;
   sizeBytes: number;
   notes: string;
-}): Promise<StudentDocument> {
+}, payload?: Buffer): Promise<StudentDocument> {
   await ensureSeeded();
   const db = getDbClient();
-
-  if (input.applicationId) {
-    const ownedApp = await db.queryOne<{ id: string }>(
-      "SELECT id FROM applications WHERE id = $1 AND user_id = $2",
-      [input.applicationId, input.userId],
-    );
-    if (!ownedApp) {
-      throw new Error("Referenced application not found");
+  const createdAt = new Date().toISOString();
+  return db.transaction(async (tx) => {
+    if (input.applicationId) {
+      const ownedApp = await tx.queryOne<{ id: string }>(
+        "SELECT id FROM applications WHERE id = $1 AND user_id = $2",
+        [input.applicationId, input.userId],
+      );
+      if (!ownedApp) throw new Error("Referenced application not found");
     }
-  }
 
-  await db.execute(
-    `INSERT INTO documents (
-      id, user_id, application_id, category, original_filename,
-      storage_path, mime_type, size_bytes, notes, created_at
-    ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
-    [
-      input.id,
-      input.userId,
-      input.applicationId,
-      input.category,
-      input.originalFilename,
-      input.storagePath,
-      input.mimeType,
-      input.sizeBytes,
-      input.notes,
-      new Date().toISOString(),
-    ],
+    if (payload) {
+      if (payload.length !== input.sizeBytes || payload.length === 0 || payload.length > HOSTED_DOCUMENT_BYTES || input.storagePath !== `db:${input.id}`) {
+        throw new DocumentQuotaError("Invalid document payload or size.");
+      }
+      // Serialize quota checks across function instances; bytes and metadata
+      // are written atomically. SQLite transactions already serialize writers.
+      if (tx.driver === "postgres") await tx.query("SELECT pg_advisory_xact_lock(48211623)");
+      const usage = await tx.queryOne<{ total_bytes: unknown; user_bytes: unknown; total_count: unknown; user_count: unknown }>(
+        `SELECT COALESCE(SUM(d.size_bytes), 0) AS total_bytes,
+         (SELECT COALESCE(SUM(size_bytes), 0) FROM documents WHERE user_id = $1) AS user_bytes,
+         COUNT(*) AS total_count,
+         (SELECT COUNT(*) FROM documents WHERE user_id = $1) AS user_count
+         FROM documents d JOIN document_payloads p ON p.document_id = d.id`, [input.userId],
+      );
+      if (toNumber(usage?.user_bytes) + payload.length > DATABASE_DOCUMENT_QUOTA || toNumber(usage?.user_count) >= DATABASE_DOCUMENT_COUNT) {
+        throw new DocumentQuotaError("Your private storage is full. Delete an older file before uploading.");
+      }
+      if (toNumber(usage?.total_bytes) + payload.length > DATABASE_TOTAL_QUOTA || toNumber(usage?.total_count) >= DATABASE_TOTAL_COUNT) {
+        throw new DocumentQuotaError("Private storage is at capacity. Try again later.");
+      }
+    }
+
+    await tx.execute(
+      `INSERT INTO documents (
+        id, user_id, application_id, category, original_filename,
+        storage_path, mime_type, size_bytes, notes, created_at
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+      [input.id, input.userId, input.applicationId, input.category, input.originalFilename,
+       input.storagePath, input.mimeType, input.sizeBytes, input.notes, createdAt],
+    );
+    if (payload) {
+      await tx.execute("INSERT INTO document_payloads (document_id, payload) VALUES ($1, $2)", [input.id, payload]);
+    }
+    const { storagePath: _storagePath, ...doc } = input;
+    void _storagePath;
+    return { ...doc, createdAt };
+  });
+}
+
+export async function readOwnedDocumentPayload(userId: string, docId: string): Promise<Buffer | null> {
+  await ensureSeeded();
+  const row = await getDbClient().queryOne<{ payload: Uint8Array }>(
+    `SELECT p.payload FROM document_payloads p JOIN documents d ON d.id = p.document_id
+     WHERE d.id = $1 AND d.user_id = $2`, [docId, userId],
   );
-
-  const docs = await listStudentDocuments(input.userId);
-  return docs.find((d) => d.id === input.id)!;
+  return row ? Buffer.from(row.payload) : null;
 }
 
 export async function getOwnedDocumentRecord(

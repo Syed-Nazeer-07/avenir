@@ -54,3 +54,6 @@ next-env.d.ts
 
 # Build-generated responsive campus photography
 /public/images/optimized-v*/
+
+# Supabase CLI transient workspace
+/supabase/.temp/

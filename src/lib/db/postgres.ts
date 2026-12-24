@@ -127,6 +127,8 @@ export const REQUIRED_PG_TABLES = [
   "schema_meta",
   "notification_deliveries",
   "fx_sync_runs",
+  "external_auth_identities",
+  "document_payloads",
 ] as const;
 
 export async function verifyPostgresSchema(): Promise<{

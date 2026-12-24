@@ -3,7 +3,6 @@ import { cookies } from "next/headers";
 import { cache } from "react";
 import { getSessionSecret } from "@/lib/config/env";
 import { getDbClient, toIsoTimestamp } from "@/lib/db/adapter";
-import { ensureLocalUserForExternalAuth } from "@/lib/db/repositories/users";
 import { ensureSeeded } from "@/lib/db/seed";
 import { createSupabaseServerClient, isSupabaseServerConfigured } from "@/lib/supabase/server";
 
@@ -142,35 +141,8 @@ export const getCurrentUser = cache(async (): Promise<AuthenticatedUser | null> 
     if (localUser) return localUser;
   }
 
-  // Do not create an auth client or check the provider for public visitors without a session.
-  // Cookie presence is only a fast-path check; existing sessions are still verified by the provider.
-  const hasSupabaseSession = cookieStore.getAll().some(({ name, value }) =>
-    name.startsWith("sb-") && /-auth-token(?:\.\d+)?$/.test(name) && Boolean(value),
-  );
-  if (hasSupabaseSession && isSupabaseServerConfigured()) {
-    try {
-      const supabase = await createSupabaseServerClient();
-      const { data } = await supabase.auth.getUser();
-      if (data?.user?.email) {
-        const localUser = await ensureLocalUserForExternalAuth({
-          id: data.user.id,
-          email: data.user.email,
-          fullName:
-            (data.user.user_metadata?.full_name as string | undefined) ?? "Student",
-          role: data.user.app_metadata?.role === "admin" ? "admin" : "student",
-        });
-        return {
-          id: localUser.id,
-          email: localUser.email,
-          fullName: localUser.full_name,
-          role: localUser.role,
-        };
-      }
-    } catch {
-      return null;
-    }
-  }
-
+  // The provider callback explicitly establishes a local session after identity
+  // verification. Provider cookies alone never authorize access to workspace data.
   return null;
 });
 
@@ -180,7 +152,7 @@ export async function createPasswordResetToken(
   await ensureSeeded();
   const db = getDbClient();
   const user = await db.queryOne<{ id: string }>(
-    "SELECT id FROM users WHERE email = $1",
+    "SELECT id FROM users WHERE email = $1 AND password_hash IS NOT NULL",
     [email.toLowerCase()],
   );
   if (!user) return null;
@@ -206,30 +178,28 @@ export async function consumePasswordResetToken(
   const tokenHash = hashToken(rawToken);
 
   return db.transaction(async (tx) => {
-    const row = await tx.queryOne<{
-      id: string;
-      user_id: string;
-      expires_at: unknown;
-      consumed_at: unknown;
-    }>(
-      `SELECT id, user_id, expires_at, consumed_at
-       FROM password_reset_tokens
-       WHERE token_hash = $1`,
+    const row = await tx.queryOne<{ id: string; user_id: string }>(
+      "SELECT id, user_id FROM password_reset_tokens WHERE token_hash = $1",
       [tokenHash],
     );
-
-    if (!row || row.consumed_at) return false;
-    if (new Date(toIsoTimestamp(row.expires_at)).getTime() <= Date.now()) return false;
+    if (!row) return false;
 
     const nowIso = new Date().toISOString();
+    // Serialize concurrent resets for the same account. Then atomically claim the
+    // token before touching credentials; competing requests cannot both succeed.
+    if (tx.driver === "postgres") {
+      await tx.queryOne("SELECT id FROM users WHERE id = $1 FOR UPDATE", [row.user_id]);
+    }
+    const claimed = await tx.execute(
+      "UPDATE password_reset_tokens SET consumed_at = $1 WHERE id = $2 AND consumed_at IS NULL AND expires_at > $1",
+      [nowIso, row.id],
+    );
+    if (claimed.rowCount !== 1) return false;
     await tx.execute(
       "UPDATE users SET password_hash = $1, updated_at = $2 WHERE id = $3",
       [newPasswordHash, nowIso, row.user_id],
     );
-    await tx.execute(
-      "UPDATE password_reset_tokens SET consumed_at = $1 WHERE id = $2",
-      [nowIso, row.id],
-    );
+    await tx.execute("UPDATE password_reset_tokens SET consumed_at = $1 WHERE user_id = $2 AND consumed_at IS NULL", [nowIso, row.user_id]);
     await tx.execute("DELETE FROM sessions WHERE user_id = $1", [row.user_id]);
 
     return true;

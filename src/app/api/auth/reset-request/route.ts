@@ -1,14 +1,13 @@
 import { NextResponse } from "next/server";
 import { jsonError, safeJson } from "@/lib/api/http";
 import { createPasswordResetToken } from "@/lib/auth/session";
-import { isDevResetLinkAllowed, isSmtpConfigured } from "@/lib/config/env";
+import { isDevResetLinkAllowed, isPasswordResetAvailable, isSmtpConfigured } from "@/lib/config/env";
 import { sendPasswordResetEmail } from "@/lib/email/mailer";
 import {
   checkRateLimit,
   extractClientIdentifier,
   rateLimitErrorResponse,
 } from "@/lib/security/rate-limit";
-import { createSupabaseServerClient, isSupabaseServerConfigured } from "@/lib/supabase/server";
 import { resetRequestSchema } from "@/lib/validation/schemas";
 
 export async function POST(request: Request) {
@@ -26,6 +25,10 @@ export async function POST(request: Request) {
     return jsonError(parsed.error.issues[0]?.message ?? "Invalid email address.", 400);
   }
 
+  if (!isPasswordResetAvailable()) {
+    return jsonError("Password reset email is not configured. If you connected Google, you can sign in with Google instead.", 503);
+  }
+
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
   const created = await createPasswordResetToken(parsed.data.email);
   const smtpEnabled = isSmtpConfigured();
@@ -41,24 +44,13 @@ export async function POST(request: Request) {
     }
   }
 
-  if (isSupabaseServerConfigured()) {
-    try {
-      const supabase = await createSupabaseServerClient();
-      await supabase.auth.resetPasswordForEmail(parsed.data.email, {
-        redirectTo: `${baseUrl}/auth/reset-password`,
-      });
-    } catch {
-      // ignore; response stays generic so account existence is never leaked
-    }
-  }
-
   const devResetUrl =
     resetUrl && !smtpEnabled && isDevResetLinkAllowed() ? resetUrl : undefined;
 
   return NextResponse.json({
     ok: true,
     message:
-      "If an account exists for that email address, password reset instructions have been prepared.",
+      "If an account exists for that email address, password reset instructions will be sent when email delivery is available.",
     devResetUrl,
   });
 }
